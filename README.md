@@ -6,6 +6,8 @@ Predict recorded session starts for each ChargePlace Scotland charging device on
 
 ## Start here
 
+Launch the historical device explorer after installation with `python -m streamlit run app.py`. Select a device, date and method to inspect the September replay.
+
 | Task | Entry point |
 |---|---|
 | Inspect cleaning and EDA | [Notebook](notebooks/01_data_quality_and_eda.ipynb) |
