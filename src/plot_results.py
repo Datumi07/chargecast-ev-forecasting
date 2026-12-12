@@ -1,4 +1,4 @@
-"""Generate report figures and their numerical source tables from tracked inputs."""
+"""Generate report figures from tracked inputs."""
 from pathlib import Path
 import json
 import matplotlib
@@ -16,11 +16,9 @@ LABELS = {"poisson_local90": "Poisson local 90d", "ridge": "Ridge",
 COLORS = ["#5268a0", "#c17d26", "#208572", "#9c6688", "#78858d"]
 
 
-def save(fig, name, table):
+def save(fig, name):
     fig.tight_layout()
     fig.savefig(OUT / f"{name}.png", dpi=180, bbox_inches="tight")
-    fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None}, bbox_inches="tight")
-    table.to_csv(OUT / f"{name}.csv", index=False)
     plt.close(fig)
 
 
@@ -41,7 +39,7 @@ def main():
         ax.set_xlabel("")
     axes[1].tick_params(axis="x", rotation=45)
     fig.suptitle("Before cleaning — source workbook sizes from ingestion audits")
-    save(fig, "01_input_sizes", monthly.reset_index())
+    save(fig, "01_input_sizes")
 
     quality = json.loads((ROOT / "reports/data_quality/session_quality_summary.json").read_text())
     counts = pd.Series(quality).sort_values()
@@ -51,7 +49,7 @@ def main():
     ax.set_xlim(0, counts.max() * 1.2)
     ax.set_xlabel("Flagged records across all cleaned session records")
     ax.set_title("Session quality flags — categories can overlap")
-    save(fig, "02_session_flags", counts.rename("rows").rename_axis("flag").reset_index())
+    save(fig, "02_session_flags")
 
     coverage = panel.assign(month=panel.reported_date.dt.strftime("%Y-%m")).groupby(
         ["month", "coverage_status"]).size().unstack(fill_value=0)
@@ -62,7 +60,7 @@ def main():
     ax.set_title("After cleaning — usable and masked labels by month")
     ax.tick_params(axis="x", rotation=45)
     ax.legend(title="Coverage status", bbox_to_anchor=(1.02, 1))
-    save(fig, "03_label_coverage", coverage.reset_index())
+    save(fig, "03_label_coverage")
 
     train = panel.loc[panel.recommended_period & panel.target_valid & panel.split.eq("train")]
     dist = train.sessions_target.clip(upper=10).value_counts().sort_index()
@@ -77,9 +75,7 @@ def main():
     axes[1].set_xticks(range(7), ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
     axes[1].set_ylabel("Mean sessions per usable device-day")
     axes[1].set_title("Weekday pattern")
-    save(fig, "04_training_patterns", pd.concat([
-        dist.rename("rows").rename_axis("sessions_capped_at_10").reset_index(),
-        weekdays.rename_axis("weekday").reset_index()], axis=1))
+    save(fig, "04_training_patterns")
 
     matched, _, names = load_matched_forecasts()
     rows = []
@@ -99,7 +95,7 @@ def main():
         ax.set_xlabel("Sessions per device-day")
         ax.invert_yaxis()
     fig.suptitle(f"RQ1 — identical {len(matched):,} September device-days")
-    save(fig, "05_model_comparison", scores[["mae", "rmse"]].reset_index())
+    save(fig, "05_model_comparison")
 
     rq2 = pd.read_csv(ROOT / "reports/poisson/metrics.csv").query("split == 'test'")
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
@@ -111,7 +107,7 @@ def main():
         ax.set_ylabel(metric.upper())
         ax.set_title(metric.upper() + " — lower is better")
     fig.suptitle("RQ2 — paired Poisson comparison; matched keys within each window")
-    save(fig, "06_shared_local", rq2)
+    save(fig, "06_shared_local")
 
     fig, axes = plt.subplots(1, 3, figsize=(15, 5))
     for ax, metric, title in zip(axes, ["busy_rmse", "busy_bias", "underprediction"],
@@ -121,7 +117,7 @@ def main():
         ax.axvline(0, color="#333333", linewidth=.6)
         ax.invert_yaxis()
     fig.suptitle("RQ3 — actual sessions ≥ 4; selecting high realized counts emphasizes upward surprises")
-    save(fig, "07_busy_day_errors", scores[["busy_rmse", "busy_bias", "underprediction"]].reset_index())
+    save(fig, "07_busy_day_errors")
 
     calibration = matched.assign(actual_group=matched.y_true.clip(upper=8)).groupby("actual_group")[
         ["y_true"] + names].agg(["mean", "size"])
@@ -134,9 +130,7 @@ def main():
     ax.set_ylabel("Mean prediction")
     ax.set_title("Prediction versus realized count — descriptive groups, September")
     ax.legend()
-    table = calibration.copy()
-    table.columns = ["_".join(c) for c in table.columns]
-    save(fig, "08_actual_groups", table.reset_index())
+    save(fig, "08_actual_groups")
 
     # Choose by complete matched-date coverage, then median actual volume.
     by_device = matched.groupby("com_id").y_true.agg(["size", "mean"])
@@ -154,7 +148,7 @@ def main():
     ax.set_ylabel("Recorded sessions")
     ax.legend(ncol=4)
     fig.autofmt_xdate()
-    save(fig, "09_device_example", example)
+    save(fig, "09_device_example")
 
 
 if __name__ == "__main__":

@@ -26,9 +26,9 @@ def main():
     if refit:
         run("src/check_features.py")
         run("src/build_features.py")
-        run("src/poisson_forecast.py")
-        run("src/run_ridge.py")
-        run("team_b_lightgbm/training/fixed_train/evaluate_final_test.py")
+        run("src/models/poisson.py")
+        run("src/models/ridge.py")
+        run("src/models/lightgbm/fixed_train/evaluate_final_test.py")
     run("src/compare_models.py")
     run("src/plot_results.py")
     run("src/build_report.py")

@@ -1,4 +1,4 @@
-"""Runnable leakage, window, failure and scoring checks: python src/check_poisson.py."""
+"""Runnable leakage, window, failure and scoring checks: python -m src.check_poisson."""
 from datetime import timedelta
 import json
 import subprocess
@@ -7,8 +7,8 @@ import tempfile
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from build_features import build_features
-from run_poisson import FEATURES, experiment, fit_predict, metrics
+from src.build_features import build_features
+from src.models.poisson_alternative import FEATURES, experiment, fit_predict, metrics
 from threadpoolctl import threadpool_limits
 
 
@@ -63,7 +63,7 @@ def main():
     with tempfile.TemporaryDirectory() as temporary:
         folder = Path(temporary)
         panel.to_csv(folder/'panel.csv', index=False)
-        subprocess.run([sys.executable, str(Path(__file__).with_name('run_poisson.py')),
+        subprocess.run([sys.executable, '-m', 'src.models.poisson_alternative',
                         '--input', str(folder/'panel.csv'), '--output', str(folder/'output'),
                         '--validation-only', '--jobs', '1'], check=True, capture_output=True, text=True)
         settings = json.loads((folder/'output/settings.json').read_text())
@@ -76,7 +76,7 @@ def main():
 
 
 def check_delivery():
-    folder = Path('reports/group_a')
+    folder = Path('reports/poisson/alternative')
     if not (folder/'forecasts.csv').exists():
         return
     forecast = pd.read_csv(folder/'forecasts.csv', dtype={'com_id': 'string'}, parse_dates=['reported_date'])

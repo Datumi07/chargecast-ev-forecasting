@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from src.poisson_forecast import forecast_origin, roll, weekly_levels
+from src.models.poisson import forecast_origin, roll, weekly_levels
 
 
 class PoissonForecastTests(unittest.TestCase):
