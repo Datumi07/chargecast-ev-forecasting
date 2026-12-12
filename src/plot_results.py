@@ -19,7 +19,7 @@ COLORS = ["#5268a0", "#c17d26", "#208572", "#9c6688", "#78858d"]
 def save(fig, name, table):
     fig.tight_layout()
     fig.savefig(OUT / f"{name}.png", dpi=180, bbox_inches="tight")
-    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
+    fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None}, bbox_inches="tight")
     table.to_csv(OUT / f"{name}.csv", index=False)
     plt.close(fig)
 
@@ -99,7 +99,7 @@ def main():
         ax.set_xlabel("Sessions per device-day")
         ax.invert_yaxis()
     fig.suptitle(f"RQ1 — identical {len(matched):,} September device-days")
-    save(fig, "05_model_comparison", scores.reset_index())
+    save(fig, "05_model_comparison", scores[["mae", "rmse"]].reset_index())
 
     rq2 = pd.read_csv(ROOT / "reports/poisson/metrics.csv").query("split == 'test'")
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
@@ -121,7 +121,7 @@ def main():
         ax.axvline(0, color="#333333", linewidth=.6)
         ax.invert_yaxis()
     fig.suptitle("RQ3 — actual sessions ≥ 4; selecting high realized counts emphasizes upward surprises")
-    save(fig, "07_busy_day_errors", scores.reset_index())
+    save(fig, "07_busy_day_errors", scores[["busy_rmse", "busy_bias", "underprediction"]].reset_index())
 
     calibration = matched.assign(actual_group=matched.y_true.clip(upper=8)).groupby("actual_group")[
         ["y_true"] + names].agg(["mean", "size"])

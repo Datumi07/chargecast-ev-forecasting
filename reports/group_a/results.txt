@@ -2,7 +2,7 @@ GROUP A - POISSON REGRESSION
 
 Daily refits; 30/90 calendar-day bounds; identical features and forecast dates.
 All four alpha settings selected on validation before running test.
-Read README.md (Group A section) for commands, features and exclusions.
+Read README.md (Supplementary experiments) for commands, features and exclusions.
 
 MATCHED-ROW RESULTS (sessions/day)
  history_days      split  training_scope population  n_total  n_scored  n_excluded          mae         rmse  high_usage_threshold  n_high  high_mean_shortfall  high_underprediction_rate

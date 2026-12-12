@@ -8,7 +8,7 @@ Run from the repository root with Python 3.10 or later and the supplied Clean v1
 
 ```sh
 python -m pip install "numpy>=1.26" "pandas>=2.2,<3"
-python -m unittest discover -s tests
+python -m unittest discover -s tests -p test_poisson_forecast.py
 python src/poisson_forecast.py
 ```
 
