@@ -5,6 +5,7 @@ from pathlib import Path
 import altair as alt
 import pandas as pd
 import streamlit as st
+from src.dashboard_metrics import alerts, compare, precision_recall
 from src.compare_models import load_matched_forecasts
 
 st.set_page_config(page_title="ChargeCast | Scotland", page_icon="⚡", layout="wide")
@@ -43,74 +44,175 @@ st.html("""
     .cc-mobile {display:block; margin-top:8px; font-size:.88rem}
     .cc-banner, .st-key-trend, .st-key-methods {padding:16px}
 }
+[data-testid="stVerticalBlockBorderWrapper"] {background: white; border-radius: 15px}
 </style>
 """)
+
 data = load()
 models = list(NAMES.values())
+calendar = pd.to_datetime(data.reported_date)
+bounds = (calendar.min().date(), calendar.max().date())
+
 with st.sidebar:
-    st.header("ChargeCast", anchor=False, divider="green")
+    st.header("⚡ ChargeCast", anchor=False)
     st.caption("SCOTLAND  /  HISTORICAL REPLAY")
+    view = st.radio("Workspace", ["Overview", "Devices", "Models", "Busy days"])
+    st.divider()
+    mode = st.selectbox("Time filter", ["Full period", "Single day", "Custom range"])
+    if mode == "Single day":
+        selected = st.date_input("Evaluation day", bounds[0], min_value=bounds[0], max_value=bounds[1])
+        period = (selected, selected)
+    elif mode == "Custom range":
+        period = st.date_input("Evaluation dates", bounds, min_value=bounds[0], max_value=bounds[1])
+        if len(period) != 2:
+            st.info("Select an end date to complete the range.")
+            st.stop()
+    else:
+        period = bounds
+    model = st.selectbox("Forecast method", models)
     with st.expander("How the models work"):
-        st.markdown("""
-- **LightGBM** combines decision trees to capture nonlinear patterns.
-- **Ridge** fits a linear model with a penalty on large coefficients.
-- **Local Poisson** estimates session counts from recent device activity and weekday patterns.
-- **Seven-day mean** uses the previous week's average.
-- **Same weekday last week** repeats the count from seven days earlier.
-""")
+        st.write("LightGBM uses decision trees. Ridge fits a regularized linear model. "
+                 "Poisson uses recent activity and weekday effects. The baselines use "
+                 "the last seven days or the same weekday one week earlier.")
     report = Path(__file__).parent / "reports/report.pdf"
     if report.is_file():
         st.download_button("Full study · PDF", report.read_bytes(), "ChargeCast.pdf",
                            "application/pdf", icon=":material/download:", width="stretch")
 
-view = st.segmented_control("View", ["Device", "Network"], default="Device",
-                            required=True, label_visibility="collapsed")
-dates = pd.to_datetime(data.reported_date)
-if view == "Network":
-    st.html('<div class="cc-banner"><strong>CHARGECAST / SCOTLAND</strong>'
-            '<h1>Network overview</h1><span>Only device-days with all five forecasts '
-            'and a recorded or inferred count are included.</span></div>')
-    bounds = (dates.min().date(), dates.max().date())
-    period = st.date_input("Evaluation dates", bounds, min_value=bounds[0], max_value=bounds[1])
-    if len(period) != 2:
-        st.info("Select an end date to complete the range.")
-        st.stop()
-    sample = data[dates.between(*map(pd.Timestamp, period))]
-    if sample.empty:
-        st.info("No matched forecasts in this range.")
-        st.stop()
+sample = data[calendar.between(*map(pd.Timestamp, period))]
+if sample.empty:
+    st.info("No matched forecasts for these dates. Choose a different day or range.")
+    st.stop()
+
+if view != "Devices":
+    st.sidebar.download_button("Download sample · CSV", sample.to_csv(index=False),
+                               "chargecast.csv", "text/csv", width="stretch")
+    title = {"Overview": "Network overview", "Models": "Model performance",
+             "Busy days": "Busy day analysis"}[view]
+    st.html(f'<div class="cc-banner"><strong>CHARGECAST / SCOTLAND</strong>'
+            f'<h1>{title}</h1><span>{period[0]:%d %b} – {period[1]:%d %b %Y} · '
+            f'{model} · {len(sample):,} matched device-days</span></div>')
+    st.caption("Historical replay · All five methods share the same device-days. "
+               "Counts include inferred zeros. Coverage varies by date.")
+
+scores = compare(sample, models)
+if view == "Overview":
     with st.container(key="summary"):
-        a, b, c = st.columns(3)
+        a, b, c, d = st.columns(4)
         a.metric("Devices", f"{sample.com_id.nunique():,}")
-        b.metric("Matched device-days", f"{len(sample):,}")
-        c.metric("Actual starts", f"{sample.y_true.sum():,.0f}")
-    with st.container(key="methods"):
-        st.subheader("Forecast accuracy", anchor=False)
-        st.caption("Lower is better. MAE is the average absolute error. RMSE gives larger misses more weight.")
-        errors = sample[models].sub(sample.y_true, axis=0)
-        scores = pd.DataFrame({"MAE": errors.abs().mean(), "RMSE": errors.pow(2).mean().pow(.5)})
-        scores = scores.sort_values("MAE").rename_axis("Method")
-        st.bar_chart(scores, horizontal=True, stack=False, color=["#00796b", "#5277ce"])
-        st.dataframe(scores.round(4))
-    with st.container(key="trend"):
+        b.metric("Session starts", f"{sample.y_true.sum():,.0f}")
+        c.metric("MAE", f"{scores.loc[model, 'MAE']:.3f}")
+        d.metric("RMSE", f"{scores.loc[model, 'RMSE']:.3f}")
+
+    left, right = st.columns([2, 1])
+    with left.container(border=True):
+        st.subheader("Daily charging sessions", anchor=False)
+        daily = sample.groupby("reported_date").agg(
+            Actual=("y_true", "sum"), Forecast=(model, "sum"), Devices=("com_id", "size"))
+        daily.index = pd.to_datetime(daily.index)
+        daily = daily.reindex(pd.date_range(*period)).rename_axis("Date").reset_index()
+        daily["segment"] = daily.Actual.isna().cumsum()
+        long = daily.melt(["Date", "Devices", "segment"], var_name="Series", value_name="Starts")
+        chart = alt.Chart(long).encode(
+            y=alt.Y("Starts:Q", title="Sessions"),
+            color=alt.Color("Series:N", scale=alt.Scale(domain=["Actual", "Forecast"],
+                            range=["#5277ce", "#008675"]), legend=alt.Legend(orient="top")),
+            tooltip=["Date:T", "Series:N", "Starts:Q", "Devices:Q"])
+        if len(daily) == 1:
+            chart = chart.mark_bar(size=65).encode(x=alt.X("Series:N", title=None))
+        else:
+            chart = chart.mark_line(point=True).encode(
+                x=alt.X("Date:T", title=None, axis=alt.Axis(format="%d %b")),
+                detail="segment:N", strokeDash=alt.StrokeDash("Series:N", legend=None))
+        st.altair_chart(chart.properties(height=220), width="stretch")
+        st.caption(f"{daily.Actual.count()} of {len(daily)} days matched. Gaps are unscored.")
+    with right.container(border=True):
+        st.subheader("Usage distribution", anchor=False)
+        labels = ["0 starts", "1 start", "2–3 starts", "4+ starts"]
+        counts = pd.cut(sample.y_true, [-1, 0, 1, 3, float("inf")], labels=labels)
+        dist = counts.value_counts(sort=False).rename_axis("Usage").reset_index(name="Rows")
+        dist["Share"] = dist.Rows / len(sample)
+        ring = alt.Chart(dist).mark_arc(innerRadius=52).encode(
+            theta="Rows:Q", color=alt.Color("Usage:N", scale=alt.Scale(domain=labels,
+            range=["#afc5d9", "#5277ce", "#008675", "#d68a23"]),
+            legend=alt.Legend(orient="bottom", columns=2)),
+            tooltip=["Usage:N", "Rows:Q", alt.Tooltip("Share:Q", format=".1%")])
+        st.altair_chart(ring.properties(height=200), width="stretch")
+        st.caption(f"{sample.y_true.ge(4).mean():.1%} of device-days had 4+ starts.")
+    left, right = st.columns(2)
+    with left.container(border=True):
+        st.subheader("Model comparison", anchor=False)
+        st.dataframe(scores[["MAE", "RMSE"]].round(4))
+    with right.container(border=True):
         st.subheader("Busiest devices", anchor=False)
-        st.caption("Top 10 by total session starts. Coverage varies by device.")
         ranking = sample.groupby("com_id").y_true.agg(["sum", "size", "mean"])
         ranking.columns = ["Starts", "Matched days", "Starts per matched day"]
         st.dataframe(ranking.nlargest(10, "Starts").round(2).rename_axis("Device ID"))
     st.stop()
 
+if view == "Models":
+    with st.container(border=True):
+        st.subheader("Errors by method", anchor=False)
+        st.caption("Lower MAE and RMSE are better. Bias is forecast minus actual. "
+                   "Busy RMSE uses only device-days with at least four starts.")
+        st.dataframe(scores.round(4), width="stretch")
+    left, right = st.columns(2)
+    with left.container(border=True):
+        st.subheader("Mean absolute error", anchor=False)
+        st.bar_chart(scores["MAE"], horizontal=True, color="#008675")
+    with right.container(border=True):
+        st.subheader("Forecast errors", anchor=False)
+        err = (sample[model] - sample.y_true).to_frame("Error")
+        hist = alt.Chart(err).mark_bar(color="#5277ce").encode(
+            x=alt.X("Error:Q", bin=alt.Bin(maxbins=30), title="Forecast − actual"),
+            y=alt.Y("count():Q", title="Device-days"), tooltip=["count():Q"])
+        st.altair_chart(hist.properties(height=270), width="stretch")
+    st.stop()
+
+if view == "Busy days":
+    with st.container(border=True):
+        st.subheader("Alert threshold", anchor=False)
+        st.caption("A busy day always means at least 4 actual starts. "
+                   "Move the slider to explore alert decisions on this sample.")
+        cutoff = st.slider("Alert when predicted starts reach", 1.0, 5.0, 4.0, .1)
+    (tp, fp, fn, tn), metrics = alerts(sample, model, cutoff)
+    for col, (name, value) in zip(st.columns(4), metrics.items()):
+        col.metric(name, f"{value:.2%}" if value is not None else "—")
+    left, right = st.columns(2)
+    with left.container(border=True):
+        st.subheader("Confusion matrix", anchor=False)
+        st.dataframe(pd.DataFrame([[tp, fp], [fn, tn]], columns=["Actual busy", "Actual normal"],
+                                  index=["Alert", "No alert"]), width="stretch")
+        st.write(f"Detected **{tp:,} of {tp+fn:,}** busy device-days. "
+                 f"**{fp:,}** false alerts and **{fn:,}** missed busy days.")
+        st.caption("Precision measures correct alerts. Recall measures busy days detected. "
+                   "F2 gives recall more weight. A dash means the ratio is undefined.")
+    with right.container(border=True):
+        st.subheader("Precision vs recall", anchor=False)
+        curve = precision_recall(sample, model)
+        if curve.empty:
+            st.info("No busy days in this period.")
+        else:
+            # Keep the highest cutoff per recall bin for a compact chart.
+            curve = curve.drop_duplicates("Recall").copy()
+            curve = curve.loc[~curve.Recall.round(3).duplicated()]
+            def axes(frame):
+                return alt.Chart(frame).encode(**{
+                    axis: constructor(name+":Q", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format=".0%"))
+                    for axis, constructor, name in [("x", alt.X, "Recall"), ("y", alt.Y, "Precision")]})
+            line = axes(curve).mark_line(color="#008675")
+            if metrics["Precision"] is not None:
+                line += axes(pd.DataFrame([metrics])).mark_circle(size=130, color="#d68a23")
+            st.altair_chart(line.properties(height=220), width="stretch")
+    st.stop()
+
 with st.sidebar:
-    device = st.selectbox("Device ID", data.com_id.unique())
-    history = data[data.com_id == device].set_index("reported_date")
+    device = st.selectbox("Device ID", sample.com_id.unique())
+    history = sample[sample.com_id == device].set_index("reported_date")
     day = st.selectbox("Target date", history.index, index=len(history)-1)
-    model = st.radio("Forecast method", models)
     st.download_button("Download history · CSV", history.to_csv(), f"device-{device}.csv",
                        "text/csv", icon=":material/download:", width="stretch")
-    with st.expander("About this replay"):
-        st.write("Each forecast uses history through the previous day. Actual starts may be "
-                 "recorded or inferred. Only days with all five forecasts and an actual "
-                 "count are selectable. A site may have several devices.")
+dates = pd.Series(pd.to_datetime(period))
 
 row = history.loc[day]
 st.html(f"""
@@ -149,9 +251,10 @@ with st.container(key="trend"):
         y=alt.Y("Actual:Q", title=None, axis=alt.Axis(tickMinStep=1)))
     dots = base.mark_circle(color="#00796b", size=85, opacity=1, stroke="white").encode(
         y=alt.Y(f"{model}:Q", title=None))
-    st.altair_chart((missing + selected + bars + dots).properties(height=240)
+    limit = alt.Chart(pd.DataFrame({"limit": [4]})).mark_rule(color="#d68a23", strokeDash=[6, 4]).encode(y="limit:Q")
+    st.altair_chart((missing + selected + bars + dots + limit).properties(height=240)
                     .configure_view(stroke=None), width="stretch")
-    st.caption(f"{dates.min():%d %b %Y} – {dates.max():%d %b %Y} · {len(history)} of {len(chart)} days matched. Grey bands indicate missing data.")
+    st.caption(f"{dates.min():%d %b %Y} – {dates.max():%d %b %Y} · {len(history)} of {len(chart)} days matched. Grey bands indicate unmatched dates. Orange marks four starts.")
 
 with st.container(key="methods"):
     st.subheader("Compare forecast methods", anchor=False)
@@ -164,4 +267,12 @@ with st.container(key="methods"):
     st.dataframe(scores, column_config={
         name: st.column_config.NumberColumn(format="%.3f") for name in scores.columns
     })
+with st.container(border=True):
+    st.subheader("Weekday pattern", anchor=False)
+    st.caption("Mean actual starts in the selected period, including days after the selected date.")
+    weekday = pd.to_datetime(history.index).day_name()
+    avg = history.y_true.groupby(weekday).mean().rename("Starts").rename_axis("Weekday").reset_index()
+    st.altair_chart(alt.Chart(avg).mark_bar(color="#008675").encode(
+        x=alt.X("Weekday:N", sort=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]),
+        y="Starts:Q", tooltip=["Weekday:N","Starts:Q"]).properties(height=160), width="stretch")
 st.caption("Session forecasts cannot determine live availability or waiting time.")

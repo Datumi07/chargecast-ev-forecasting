@@ -7,5 +7,7 @@ textColor = "#142D47"
 borderColor = "#D9E3EE"
 
 [theme.sidebar]
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F6FA"
+backgroundColor = "#102A40"
+secondaryBackgroundColor = "#1A394F"
+textColor = "#F3F6FA"
+primaryColor = "#58D6BB"
