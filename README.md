@@ -21,26 +21,30 @@ Launch the historical device explorer after installation with `python -m streaml
 
 ## Run from the repository root
 
-Use Python 3.10 or later.
+Use Python 3.12 for the tested configuration. Read the [analysis](reports/report.md), [PDF](reports/report.pdf) or [data guide](data/README.md).
 
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests
-python src/check_features.py
-python src/build_features.py
-python src/run_ridge.py
-python src/compare_models.py
+python reproduce.py
+python -m streamlit run app.py
 ```
 
-The comparison reads the committed forecasts. Refit the primary Poisson experiment with `python src/poisson_forecast.py`. See each experiment's guide for its training protocol.
+Run one of these commands to regenerate the report. Use a clean checkout because refitting overwrites model outputs.
 
-For fixed LightGBM, generate canonical features first, then run:
+| Command | Starting point |
+|---|---|
+| `python reproduce.py` | Saved predictions, recomputes matched metrics, nine charts and both report formats |
+| `python reproduce.py --refit` | Daily panel, rebuilds features, primary Poisson, Ridge and fixed LightGBM with both baselines |
+| `python reproduce.py --raw data/raw` | The 26 original workbooks, rebuilds the panel and runs the refit workflow |
 
-```bash
-python team_b_lightgbm/training/fixed_train/evaluate_final_test.py
-```
+The published baselines require at least seven valid observations in the prior 90 calendar days. The mean then uses valid observations from the previous seven days. Lag-7 requires the exact prior weekday.
 
-This script uses a locally tuned configuration in `reports/modeling/` when present, otherwise the bundled configuration. The full LightGBM refit has not been independently reproduced in the integration review. For the published forecast scores, run `python scripts/evaluate.py` from `team_b_lightgbm/`.
+Refits use the bundled LightGBM configuration unless a local reports/modeling/best_lgbm_config.json exists. The refit workflow scores the new reports/modeling/replay.csv.gz. The standalone comparison and app use the Team B archive by default. Set CHARGECAST_REFIT=1 to use the new replay there too. Restart the app after refitting. The report uses Times New Roman when installed at the Windows system font path and Times-Roman otherwise.
+
+### Supplementary experiments
+
+The alternative four-feature Poisson and daily-refitted LightGBM are sensitivity analyses outside the five-method table. Run `python src/check_poisson.py` to audit the alternative exports or `python src/run_poisson.py` to regenerate them, including the large intermediate trial files. See the [rolling protocol](team_b_lightgbm/training/README.md) for the second experiment. The historical Group A environment is documented separately in requirements-group-a.txt.
 
 ## Report figures
 
@@ -102,13 +106,9 @@ Rebuild the panel with `python src/prepare_data.py --raw /path/to/workbooks`. Ex
 See [the cleaning methodology](docs/data_cleaning.md), [daily data dictionary](docs/data_dictionary.csv) and [session/registry dictionary](docs/session_registry_dictionary.csv).
 
 
-## Remaining deliverables
+## Submission notes
 
-- Independently reproduce complete model training from the cleaned panel.
-- Complete the historical device-selection pilot and final report.
-- Document permitted AI assistance according to the course requirements.
-
-The historical panel supports recorded-session forecasting. Transfer to Vietnam requires local data and validation.
+The analysis covers historical evaluation in Scotland. Transfer to Vietnam requires local validation. Before submission, the team should verify the narrative, document actual contributions and individual reflections, and review course requirements for AI use. AI assistance included code, testing, visualization and report drafting.
 
 ## Team
 

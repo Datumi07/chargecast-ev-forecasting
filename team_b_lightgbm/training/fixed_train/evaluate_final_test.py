@@ -309,6 +309,11 @@ def main() -> None:
             primary_y_pred = pred_tuned_tv
             primary_threshold = threshold
 
+    # Use the same eligibility rule as the published rolling 90-day baselines.
+    keys = ["com_id", "reported_date"]
+    eligible = df_test[keys + ["rolling_count_90"]]
+    replay = replay.merge(eligible, how="left", on=keys, validate="one_to_one")
+    replay.loc[~replay.pop("rolling_count_90").ge(7), ["lag7", "mean7"]] = np.nan
     out_dir = Path("reports/modeling")
     fig_dir = out_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)

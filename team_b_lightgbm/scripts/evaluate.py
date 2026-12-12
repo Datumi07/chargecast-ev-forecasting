@@ -109,7 +109,7 @@ def main() -> int:
     parser.add_argument(
         "--input",
         type=Path,
-        default=Path("data/forecasts_september.csv.gz"),
+        default=Path(__file__).resolve().parents[1] / Path("data/forecasts_september.csv.gz"),
         help="Path to Team B unified forecast file.",
     )
     parser.add_argument(
@@ -121,7 +121,7 @@ def main() -> int:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("results"),
+        default=Path(__file__).resolve().parents[1] / Path("results"),
         help="Output directory for evaluation CSV tables (default: results).",
     )
     args = parser.parse_args()

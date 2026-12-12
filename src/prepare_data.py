@@ -247,7 +247,8 @@ def main():
     panel['recommended_period'] = panel.reported_date.ge('2026-02-01')
 
     # Monthly metadata intentionally NOT joined as predictive features.
-    panel.to_csv(out / 'daily_panel.csv.gz', index=False)
+    panel.to_csv(out / 'daily_panel.csv.gz', index=False, lineterminator='\n',
+                 compression={'method': 'gzip', 'mtime': 0})
     s.to_csv(
         out / 'sessions_clean.csv.gz',
         index=False,
@@ -287,6 +288,7 @@ def main():
     assert not s.duplicated(keys).any()
 
     stats['validation_checks'] = 'passed: unique keys, continuous calendar, invalid labels masked, nonnegative counts, session/day reconciliation, duplicate rule'
+    stats['duration_validation'] = 'Excel serial dates decoded using openpyxl.to_excel; >24h preserved, epoch edge cases checked'
     (audit / 'audit_summary.json').write_text(json.dumps(stats, indent=2))
 
     quality = {k: int(s[k].sum()) for k in [

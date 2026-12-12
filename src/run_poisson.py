@@ -1,4 +1,4 @@
-"""Daily rolling Poisson experiments. Run from repository root; see README.md, Group A section."""
+"""Daily rolling Poisson experiments. Run from repository root; see README.md, Supplementary experiments."""
 import argparse
 import hashlib
 import json
@@ -119,7 +119,7 @@ def write_report(result, summary, folder):
     lines = ['GROUP A - POISSON REGRESSION', '',
              'Daily refits; 30/90 calendar-day bounds; identical features and forecast dates.',
              'All four alpha settings selected on validation before running test.',
-             'Read README.md (Group A section) for commands, features and exclusions.', '',
+             'Read README.md (Supplementary experiments) for commands, features and exclusions.', '',
              'MATCHED-ROW RESULTS (sessions/day)', matched.to_string(index=False), '',
              'DOES SHARING HELP?']
     for (days, split), group in matched.groupby(['history_days', 'split']):

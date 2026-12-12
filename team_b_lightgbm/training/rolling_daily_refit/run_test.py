@@ -7,7 +7,7 @@ import lightgbm as lgb
 from experiment import load_panel, evaluate_many, read_forecasts, score, COMMIT, SHA256
 from analyze_results import baseline_forecasts
 
-def run(data='data/daily_panel.csv.gz', output='outputs_test'):
+def run(data=Path(__file__).resolve().parents[3] / 'data/processed/daily_panel.csv.gz', output='outputs_test'):
     out=Path(output);out.mkdir(parents=True,exist_ok=True)
     settings=Path(__file__).parent/'settings'
     locked={label:json.loads((settings/name).read_text()) for label,name in [('lightgbm_l1','locked_july_settings.json'),('lightgbm_poisson','locked_july_poisson_comparison.json')]}
@@ -57,4 +57,4 @@ def run(data='data/daily_panel.csv.gz', output='outputs_test'):
 
 if __name__=='__main__':
     import argparse
-    p=argparse.ArgumentParser();p.add_argument('--data',default='data/daily_panel.csv.gz');p.add_argument('--output',default='outputs_test');a=p.parse_args();run(a.data,a.output)
+    p=argparse.ArgumentParser();p.add_argument('--data',default=Path(__file__).resolve().parents[3] / 'data/processed/daily_panel.csv.gz');p.add_argument('--output',default='outputs_test');a=p.parse_args();run(a.data,a.output)

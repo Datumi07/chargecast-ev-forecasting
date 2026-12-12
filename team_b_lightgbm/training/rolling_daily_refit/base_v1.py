@@ -1,22 +1,24 @@
 """Independent ChargeCast Model B. Validation only; no repository writes."""
 from pathlib import Path
-import argparse, hashlib, json, platform, time, urllib.request
+import argparse, gzip, hashlib, json, platform, time
 import numpy as np
 import pandas as pd
 import lightgbm as lgb
 
 COMMIT = '90bbc04b9cde3e168ff347de0875df0c973a15e7'
-SHA256 = 'bb8bf9c4623ba71e1c1455093491af6bbacd8a9709496ed86c6fa05227a00dd5'
-URL = f'https://raw.githubusercontent.com/Datumi07/chargecast-ev-forecasting/{COMMIT}/data/processed/daily_panel.csv.gz'
+# Hash decoded CSV bytes so gzip headers and compressor versions can differ.
+SHA256 = '4de681ed850bc31bedb76cb649d11fb20f9cd58ff412ea89337a4bf43822efe1'
 CANDIDATES = [dict(name=f'{size}_{"id" if use_id else "no_id"}', use_id=use_id, n_estimators=trees, num_leaves=leaves, min_child_samples=minimum)
               for size, trees, leaves, minimum in [('small',80,15,50),('medium',140,31,100)] for use_id in [False,True]]
 
 def load_panel(path):
     path=Path(path)
-    if not path.exists():
-        path.parent.mkdir(parents=True,exist_ok=True)
-        urllib.request.urlretrieve(URL,path)
-    assert hashlib.sha256(path.read_bytes()).hexdigest()==SHA256, 'Unexpected dataset version'
+    with gzip.open(path, 'rb') as handle:
+        digest = hashlib.sha256()
+        for block in iter(lambda: handle.read(1024 * 1024), b''):
+            digest.update(block)
+    if digest.hexdigest() != SHA256:
+        raise ValueError('Unexpected daily panel contents')
     d=pd.read_csv(path,dtype={'com_id':'string'},parse_dates=['reported_date'])
     assert not d.duplicated(['com_id','reported_date']).any()
     assert d.loc[~d.target_valid,'sessions_target'].isna().all()
@@ -62,7 +64,7 @@ def score(g):
         n_busy=len(busy),busy_underprediction=float((busy.y_true-busy.y_pred).clip(lower=0).mean()),
         busy_underprediction_rate=float((busy.y_pred<busy.y_true).mean()) if len(busy) else None)
 
-def run(data='data/daily_panel.csv.gz',output='outputs',smoke=False):
+def run(data=Path(__file__).resolve().parents[3] / 'data/processed/daily_panel.csv.gz',output='outputs',smoke=False):
     out=Path(output);out.mkdir(parents=True,exist_ok=True)
     d,wide=load_panel(data);ids=wide.columns.tolist();m=len(ids)
     dates=pd.date_range('2026-07-01','2026-08-31')
@@ -129,4 +131,4 @@ def run(data='data/daily_panel.csv.gz',output='outputs',smoke=False):
     return metrics
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--data',default='data/daily_panel.csv.gz');p.add_argument('--output',default='outputs');p.add_argument('--smoke',action='store_true');a=p.parse_args();run(a.data,a.output,a.smoke)
+    p=argparse.ArgumentParser();p.add_argument('--data',default=Path(__file__).resolve().parents[3] / 'data/processed/daily_panel.csv.gz');p.add_argument('--output',default='outputs');p.add_argument('--smoke',action='store_true');a=p.parse_args();run(a.data,a.output,a.smoke)

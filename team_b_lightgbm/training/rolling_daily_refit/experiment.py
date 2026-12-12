@@ -135,4 +135,4 @@ def run(data,output):
     print('Complete. July settings frozen; August only for stability. No September evaluation.',flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--data',default='data/daily_panel.csv.gz');p.add_argument('--output',default='outputs');a=p.parse_args();run(a.data,a.output)
+    p=argparse.ArgumentParser();p.add_argument('--data',default=Path(__file__).resolve().parents[3] / 'data/processed/daily_panel.csv.gz');p.add_argument('--output',default='outputs');a=p.parse_args();run(a.data,a.output)

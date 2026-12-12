@@ -58,4 +58,4 @@ def verify(data,output):
 
 if __name__=='__main__':
     import argparse
-    p=argparse.ArgumentParser();p.add_argument('--data',default='data/daily_panel.csv.gz');p.add_argument('--output',default='outputs_test');a=p.parse_args();verify(a.data,a.output)
+    p=argparse.ArgumentParser();p.add_argument('--data',default=Path(__file__).resolve().parents[3] / 'data/processed/daily_panel.csv.gz');p.add_argument('--output',default='outputs_test');a=p.parse_args();verify(a.data,a.output)

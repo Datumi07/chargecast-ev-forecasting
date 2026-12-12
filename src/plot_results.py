@@ -99,7 +99,7 @@ def main():
         ax.set_xlabel("Sessions per device-day")
         ax.invert_yaxis()
     fig.suptitle(f"RQ1 — identical {len(matched):,} September device-days")
-    save(fig, "05_model_comparison", scores.reset_index())
+    save(fig, "05_model_comparison", scores[["mae", "rmse"]].reset_index())
 
     rq2 = pd.read_csv(ROOT / "reports/poisson/metrics.csv").query("split == 'test'")
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
@@ -121,7 +121,7 @@ def main():
         ax.axvline(0, color="#333333", linewidth=.6)
         ax.invert_yaxis()
     fig.suptitle("RQ3 — actual sessions ≥ 4; selecting high realized counts emphasizes upward surprises")
-    save(fig, "07_busy_day_errors", scores.reset_index())
+    save(fig, "07_busy_day_errors", scores[["busy_rmse", "busy_bias", "underprediction"]].reset_index())
 
     calibration = matched.assign(actual_group=matched.y_true.clip(upper=8)).groupby("actual_group")[
         ["y_true"] + names].agg(["mean", "size"])
