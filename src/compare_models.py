@@ -8,11 +8,15 @@ ROOT = Path(__file__).resolve().parents[1]
 KEYS = ["com_id", "reported_date"]
 
 
+def report_dir():
+    return ROOT / ("reports/modeling" if os.environ.get("CHARGECAST_REFIT") == "1" else "reports")
+
+
 def load_matched_forecasts():
-    poisson = pd.read_csv(ROOT / "reports/poisson/forecasts.csv", dtype={"com_id": str})
+    poisson = pd.read_csv(report_dir() / "poisson/forecasts.csv", dtype={"com_id": str})
     poisson = poisson.loc[(poisson.split == "test") & (poisson.history_days == 90) &
                           (poisson.training_scope == "device_specific")]
-    ridge = pd.read_csv(ROOT / "reports/ridge/forecasts.csv.gz", dtype={"com_id": str})
+    ridge = pd.read_csv(report_dir() / "ridge/forecasts.csv.gz", dtype={"com_id": str})
     candidates = {"poisson_local90": poisson, "ridge": ridge}
     if os.environ.get("CHARGECAST_REFIT") == "1":
         replay = pd.read_csv(ROOT / "reports/modeling/replay.csv.gz", dtype={"com_id": str})
@@ -51,7 +55,7 @@ def main():
                         "rmse": np.sqrt(error.pow(2).mean()), "busy_rows": len(busy),
                         "busy_rmse": np.sqrt(busy.pow(2).mean()), "busy_bias": busy.mean(),
                         "busy_under_rate": (busy < 0).mean()})
-    output = ROOT / "reports/comparison"
+    output = report_dir() / "comparison"
     output.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(results).to_csv(output / "metrics.csv", index=False)
     pd.DataFrame(coverage).to_csv(output / "coverage.csv", index=False)

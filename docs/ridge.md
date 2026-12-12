@@ -1,6 +1,6 @@
 # Shared Ridge regression
 
-From the repository root, install the project requirements and run `python src/models/ridge.py`. The script regenerates the three files in `reports/ridge/` from the daily panel and the merged LightGBM forecast export.
+From the repository root, install `requirements-full.txt` and run `python src/models/ridge.py`. The script regenerates the three files in `reports/modeling/ridge/` from the daily panel and the merged LightGBM forecast export.
 
 Each forecast estimates next-day session starts for one device. A pooled linear model uses weekday indicators, device-specific lags (1, 7, 14, 28 days) and trailing means (7, 28, 90 days). The device ID groups history. Trailing means exclude the target day and omit unavailable prior labels. Historical features assume that eligible previous-day counts are available by forecast time and inherit the panel's retrospective zero-coverage assumptions.
 

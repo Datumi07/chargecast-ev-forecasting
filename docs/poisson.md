@@ -12,6 +12,8 @@ python -m unittest discover -s tests -p test_poisson_forecast.py
 python src/models/poisson.py
 ```
 
+New runs write to `reports/modeling/poisson/`. Published results remain in `reports/poisson/`.
+
 For a validation-only cross-check, run `python src/models/poisson.py --validation-only`. It writes to `reports/poisson_validation/`. Use `--output DIRECTORY` to select another destination. Read the CSVs with `dtype={"com_id": "string"}` to preserve identifiers.
 
 | Output | Contents |

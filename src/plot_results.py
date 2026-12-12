@@ -6,10 +6,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from compare_models import load_matched_forecasts
+from compare_models import load_matched_forecasts, report_dir
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "reports/figures"
+OUT = report_dir() / "figures"
 LABELS = {"poisson_local90": "Poisson local 90d", "ridge": "Ridge",
           "lightgbm_fixed": "LightGBM fixed", "lag7": "Same weekday last week",
           "mean7": "Previous 7-day mean"}
@@ -97,7 +97,7 @@ def main():
     fig.suptitle(f"RQ1 — identical {len(matched):,} September device-days")
     save(fig, "05_model_comparison")
 
-    rq2 = pd.read_csv(ROOT / "reports/poisson/metrics.csv").query("split == 'test'")
+    rq2 = pd.read_csv(report_dir() / "poisson/metrics.csv").query("split == 'test'")
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     for ax, metric in zip(axes, ["mae", "rmse"]):
         pivot = rq2.pivot(index="history_days", columns="training_scope", values=metric)

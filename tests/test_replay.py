@@ -17,10 +17,18 @@ class ReplayTest(TestCase):
     @skipUnless((ROOT / "reports/modeling/replay.csv.gz").exists(), "Run --refit first")
     def test_rebuilt_forecasts(self):
         with patch.dict(os.environ, CHARGECAST_REFIT="0"):
-            _, original, _ = load_matched_forecasts()
+            published, original, _ = load_matched_forecasts()
         with patch.dict(os.environ, CHARGECAST_REFIT="1"):
-            _, rebuilt, _ = load_matched_forecasts()
+            refitted, rebuilt, _ = load_matched_forecasts()
         self.assertEqual(original, rebuilt)
+        pd.testing.assert_frame_equal(
+            published.set_index(KEYS).sort_index(), refitted.set_index(KEYS).sort_index(),
+            check_dtype=False, atol=1e-6, rtol=0,
+        )
+        for path in ("ridge/forecasts.csv.gz", "poisson/forecasts.csv"):
+            frames = [pd.read_csv(ROOT / folder / path, dtype={"com_id": str})
+                      for folder in ("reports", "reports/modeling")]
+            pd.testing.assert_frame_equal(*frames, check_dtype=False, atol=1e-6, rtol=0)
         archive = pd.read_csv(ROOT / "reports/lightgbm/data/forecasts_september.csv.gz",
                               dtype={"com_id": str})
         replay = pd.read_csv(ROOT / "reports/modeling/replay.csv.gz", dtype={"com_id": str})

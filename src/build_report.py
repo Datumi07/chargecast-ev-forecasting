@@ -3,7 +3,7 @@ from io import BytesIO
 from pathlib import Path
 import json
 import pandas as pd
-from compare_models import load_matched_forecasts
+from compare_models import load_matched_forecasts, report_dir
 from PIL import Image
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader
@@ -15,12 +15,12 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "reports"
+OUT = report_dir()
 FIG = OUT / "figures"
 
 
 def sections():
-    audit = json.loads((OUT / "data_quality/audit_summary.json").read_text())
+    audit = json.loads((ROOT / "reports/data_quality/audit_summary.json").read_text())
     m = pd.read_csv(OUT / "comparison/metrics.csv").set_index("model")
     b = m.loc["lightgbm_fixed"]
     mean = m.loc["mean7"]

@@ -15,7 +15,13 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-The app replays saved September forecasts by device and date. Stop it with Ctrl+C before running other commands in the same terminal.
+The app replays saved forecasts by device and date. Select **Network** for matched device counts, MAE and RMSE by model, and the busiest devices in a date range. The PDF covers the full published evaluation.
+
+![Network overview with matched device counts and model errors](docs/network.png)
+
+For Streamlit Community Cloud, select `main`, `app.py` and Python 3.12. The root requirements install only the dashboard dependencies.
+
+Before running tests, notebooks or the reproduction commands below, install the full environment with `python -m pip install -r requirements-full.txt`.
 
 ## Reproduce the analysis
 
@@ -26,7 +32,7 @@ The app replays saved September forecasts by device and date. Stop it with Ctrl+
 | `python reproduce.py --raw data/raw` | Original workbooks. Rebuild the panel first, then refit. |
 | `python -m unittest discover -s tests` | Run checks, including forecast parity when a refit exists. |
 
-Refitting overwrites model outputs. Use a clean checkout. For the full workflow, see [reproduce.py](reproduce.py).
+Refitting writes predictions, comparison tables, figures and reports to `reports/modeling/`. Repeat runs replace that directory’s generated files. Published forecasts remain separate. Use a clean checkout for `--raw` because it rebuilds the panel. For the full workflow, see [reproduce.py](reproduce.py).
 
 ## Where to find things
 
