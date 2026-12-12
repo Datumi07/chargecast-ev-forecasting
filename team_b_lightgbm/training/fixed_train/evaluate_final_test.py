@@ -1,26 +1,4 @@
-"""Chặng 5: Đánh giá chốt hạ 1 lần duy nhất trên tập Test (tháng 9/2026) & vẽ 3 biểu đồ báo cáo.
-
-Quy ước chống rò rỉ dữ liệu:
-- Siêu tham số và số cây dừng (`best_iteration`) được khóa cố định từ kết quả Chặng 4
-  (`reports/modeling/best_lgbm_config.json`) — tuyệt đối không tinh chỉnh lại trên Test.
-- Ngưỡng ngày cao điểm (top 10% = 4.0 phiên) vẫn tính duy nhất trên tập Train.
-- Báo cáo song song cả 2 chế độ huấn luyện cho mô hình LightGBM chiến thắng:
-  1. `lgbm_tuned_train_only`: Train trên tháng 2–6 (so sòng phẳng nếu nhóm khác chỉ train 2–6).
-  2. `lgbm_tuned_trainval`: Train lại trên tháng 2–8 với cùng `best_iteration` đã chốt
-     (thực hành chuẩn trong dự báo chuỗi thời gian để mô hình có dữ liệu hè tháng 7–8 sát tháng 9).
-
-Đầu ra:
-- reports/modeling/final_test_metrics.csv
-- reports/modeling/final_test_feature_importance.csv
-- reports/modeling/final_test_usage_buckets.csv
-- reports/modeling/figures/01_test_model_comparison.png
-- reports/modeling/figures/02_top10_feature_importance.png
-- reports/modeling/figures/03_high_usage_error_analysis.png
-
-Cách chạy từ thư mục gốc của repo:
-    python team_b_lightgbm/training/fixed_train/evaluate_final_test.py
-"""
-
+"""Refit fixed LightGBM candidates and export the primary 30-day replay."""
 from __future__ import annotations
 
 import json
@@ -60,7 +38,7 @@ def fit_lgbm_fixed_trees(
     model = lgb.LGBMRegressor(
         n_estimators=int(n_trees),
         random_state=42,
-        n_jobs=-1,
+        n_jobs=3,
         verbose=-1,
         **clean_params,
     )
@@ -103,14 +81,14 @@ def compute_usage_bucket_breakdown(
 
 
 def plot_model_comparison(test_df: pd.DataFrame, out_path: Path) -> None:
-    """Biểu đồ 1: So sánh MAE & RMSE trên tập Test (cửa sổ 90d, all_eligible)."""
+    """Biểu đồ 1: So sánh MAE & RMSE trên tập Test (cửa sổ 30d, all_eligible)."""
     sub = test_df[
-        (test_df["window_days"] == 90) & (test_df["subset"] == "all_eligible")
+        (test_df["window_days"] == 30) & (test_df["subset"] == "all_eligible")
     ].copy()
 
     label_map = {
         "baseline_same_weekday_last_week": "Baseline:\nSame Weekday",
-        "baseline_historical_average_90d": "Baseline:\nHist. Avg 90d",
+        "baseline_historical_average_30d": "Baseline:\nHist. Avg 30d",
         "lgbm_shared_default": "LightGBM Shared\n(Default)",
         "lgbm_tuned_train_only": "LightGBM Tuned\n(Train 2-6)",
         "lgbm_tuned_trainval": "LightGBM Tuned\n(Train+Val 2-8)",
@@ -139,7 +117,7 @@ def plot_model_comparison(test_df: pd.DataFrame, out_path: Path) -> None:
             )
 
     ax.set_ylabel("Error (sessions / device-day, lower is better)", fontsize=10)
-    ax.set_title("Test Set Performance Comparison (Sep 2026 | 90-day Window | All Eligible)", fontsize=12, fontweight="bold", pad=12)
+    ax.set_title("Test Set Performance Comparison (Sep 2026 | 30-day Window | All Eligible)", fontsize=12, fontweight="bold", pad=12)
     ax.set_xticks(x)
     ax.set_xticklabels(sub["label"], fontsize=9.5)
     ax.set_ylim(0, max(sub["rmse"].max() * 1.18, 1.0))
@@ -172,7 +150,7 @@ def plot_feature_importance(feat_imp: pd.DataFrame, out_path: Path) -> None:
         )
 
     ax.set_xlabel("Share of Total Gain (%)", fontsize=10)
-    ax.set_title("Top 10 Most Important Features — Final Tuned LightGBM (90d)", fontsize=12, fontweight="bold", pad=12)
+    ax.set_title("Top 10 Most Important Features — Final Tuned LightGBM (30d)", fontsize=12, fontweight="bold", pad=12)
     ax.set_xlim(0, top10["gain_pct"].max() * 1.18)
     ax.grid(axis="x", linestyle="--", alpha=0.4)
     ax.spines["top"].set_visible(False)
@@ -223,7 +201,7 @@ def plot_usage_buckets(bucket_df: pd.DataFrame, out_path: Path) -> None:
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    fig.suptitle("RQ3 Error Analysis on Test Set (Sep 2026) — Final Tuned LightGBM (90d)", fontsize=12.5, fontweight="bold", y=1.02)
+    fig.suptitle("RQ3 Error Analysis on Test Set (Sep 2026) — Final Tuned LightGBM (30d)", fontsize=12.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     fig.savefig(out_path, dpi=150, bbox_inches="tight")
     plt.close(fig)
@@ -263,11 +241,11 @@ def main() -> None:
     tuned_iters = {30: best_iter_30, 90: best_iter_90}
 
     all_rows: list[dict[str, Any]] = []
-    final_90_model: lgb.LGBMRegressor | None = None
-    final_90_cols: list[str] = []
-    final_90_y_true: np.ndarray | None = None
-    final_90_y_pred: np.ndarray | None = None
-    final_90_threshold = 4.0
+    primary_model: lgb.LGBMRegressor | None = None
+    primary_cols: list[str] = []
+    primary_y_true: np.ndarray | None = None
+    primary_y_pred: np.ndarray | None = None
+    primary_threshold = 4.0
 
     for window in (30, 90):
         df, predictors = load_feature_dataset(window)
@@ -320,27 +298,33 @@ def main() -> None:
             )
         )
 
-        if window == 90:
-            final_90_model = model_tv
-            final_90_cols = cols_tv
-            final_90_y_true = df_test["sessions_target"].to_numpy(dtype=float)
-            final_90_y_pred = pred_tuned_tv
-            final_90_threshold = threshold
+        if window == 30:
+            replay = df_test[["com_id", "reported_date", "sessions_target", "lag_7",
+                              "rolling_mean_7"]].copy().rename(columns={
+                "sessions_target": "y_true", "lag_7": "lag7", "rolling_mean_7": "mean7"})
+            replay["lightgbm_fixed"] = pred_tuned_tv
+            primary_model = model_tv
+            primary_cols = cols_tv
+            primary_y_true = df_test["sessions_target"].to_numpy(dtype=float)
+            primary_y_pred = pred_tuned_tv
+            primary_threshold = threshold
 
     out_dir = Path("reports/modeling")
     fig_dir = out_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
 
+    replay.to_csv(out_dir / "replay.csv.gz", index=False, float_format="%.6f",
+                  compression={"method": "gzip", "mtime": 0})
     test_df = pd.DataFrame(all_rows)
     test_csv = out_dir / "final_test_metrics.csv"
     test_df.to_csv(test_csv, index=False)
 
-    # Feature importance của mô hình cuối cùng (90d tuned train+val)
-    assert final_90_model is not None and final_90_y_true is not None and final_90_y_pred is not None
-    gains = final_90_model.booster_.feature_importance(importance_type="gain")
+    # Feature importance của mô hình cuối cùng (30d tuned train+val)
+    assert primary_model is not None and primary_y_true is not None and primary_y_pred is not None
+    gains = primary_model.booster_.feature_importance(importance_type="gain")
     feat_imp = pd.DataFrame(
         {
-            "feature": final_90_cols,
+            "feature": primary_cols,
             "gain": gains,
             "gain_pct": 100.0 * gains / max(gains.sum(), 1e-12),
         }
@@ -350,7 +334,7 @@ def main() -> None:
 
     # Phân tích lỗi theo nhóm mức sử dụng (RQ3)
     bucket_df = compute_usage_bucket_breakdown(
-        final_90_y_true, final_90_y_pred, final_90_threshold
+        primary_y_true, primary_y_pred, primary_threshold
     )
     bucket_csv = out_dir / "final_test_usage_buckets.csv"
     bucket_df.to_csv(bucket_csv, index=False)
@@ -373,7 +357,7 @@ def main() -> None:
     ]
     print("\n=== BẢNG ĐIỂM CHỐT HẠ TRÊN TẬP TEST (THÁNG 9/2026) ===")
     print(test_df[display_cols].to_string(index=False))
-    print("\n=== PHÂN TÍCH LỖI THEO MỨC SỬ DỤNG (RQ3 — 90d Tuned Train+Val) ===")
+    print("\n=== PHÂN TÍCH LỖI THEO MỨC SỬ DỤNG (RQ3 — 30d Tuned Train+Val) ===")
     print(bucket_df.to_string(index=False))
     print(f"\nĐã lưu CSV tại: {test_csv}")
     print(f"Đã lưu 3 biểu đồ tại: {fig_dir}")

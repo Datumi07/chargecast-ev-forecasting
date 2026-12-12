@@ -19,7 +19,7 @@ COLORS = ["#5268a0", "#c17d26", "#208572", "#9c6688", "#78858d"]
 def save(fig, name, table):
     fig.tight_layout()
     fig.savefig(OUT / f"{name}.png", dpi=180, bbox_inches="tight")
-    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
+    fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None}, bbox_inches="tight")
     table.to_csv(OUT / f"{name}.csv", index=False)
     plt.close(fig)
 

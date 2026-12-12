@@ -1,4 +1,5 @@
 """Score the exported models on identical September device-day keys."""
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -12,13 +13,19 @@ def load_matched_forecasts():
     poisson = poisson.loc[(poisson.split == "test") & (poisson.history_days == 90) &
                           (poisson.training_scope == "device_specific")]
     ridge = pd.read_csv(ROOT / "reports/ridge/forecasts.csv.gz", dtype={"com_id": str})
-    lightgbm = pd.read_csv(ROOT / "team_b_lightgbm/data/forecasts_september.csv.gz",
-                          dtype={"com_id": str})
-    candidates = {"poisson_local90": poisson, "ridge": ridge,
-                  "lightgbm_fixed": lightgbm.loc[(lightgbm.model == "lightgbm_l2") &
-                      (lightgbm.training_mode == "fixed_train_feb_aug") & (lightgbm.window_days == 30)],
-                  "lag7": lightgbm.loc[lightgbm.model == "baseline_lag7"],
-                  "mean7": lightgbm.loc[lightgbm.model == "baseline_mean7"]}
+    candidates = {"poisson_local90": poisson, "ridge": ridge}
+    if os.environ.get("CHARGECAST_REFIT") == "1":
+        replay = pd.read_csv(ROOT / "reports/modeling/replay.csv.gz", dtype={"com_id": str})
+        for name in ("lightgbm_fixed", "lag7", "mean7"):
+            candidates[name] = replay.rename(columns={name: "y_pred"})
+    else:
+        archive = pd.read_csv(ROOT / "team_b_lightgbm/data/forecasts_september.csv.gz",
+                              dtype={"com_id": str})
+        candidates["lightgbm_fixed"] = archive.loc[
+            (archive.model == "lightgbm_l2") & (archive.training_mode == "fixed_train_feb_aug")
+            & (archive.window_days == 30)]
+        for name in ("lag7", "mean7"):
+            candidates[name] = archive.loc[archive.model == "baseline_" + name]
     combined = None
     coverage = []
     for name, frame in candidates.items():
