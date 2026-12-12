@@ -4,7 +4,7 @@ DATA2010 · VinUniversity
 
 Predict recorded session starts for each ChargePlace Scotland charging device on the next day. The cleaned panel contains 1,678 devices across September 2025–September 2026. Main experiments evaluate July–August validation and September test forecasts in 2026.
 
-## Start here
+## Quick start
 
 [Read the report](reports/report.pdf) · [View the nine figures](reports/figures) · [Compare scores](reports/comparison/metrics.csv) · [Understand the data](data/README.md)
 
