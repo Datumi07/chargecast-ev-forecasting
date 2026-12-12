@@ -13,5 +13,10 @@ class ExplorerTest(unittest.TestCase):
         app.radio[0].set_value("Ridge").run(timeout=60)
         self.assertFalse(app.exception)
         self.assertIn("Ridge", app.metric[0].label)
+        scores = app.dataframe[0].value
+        self.assertEqual(len(scores), 5)
+        self.assertTrue(scores["Absolute error"].is_monotonic_increasing)
+        self.assertAlmostEqual(scores.loc["Ridge", "Forecast"], float(app.metric[0].value), places=2)
+        self.assertTrue(scores["September MAE"].ge(0).all())
         self.assertAlmostEqual(float(app.metric[0].value) - float(app.metric[1].value),
                                float(app.metric[2].value), places=2)
