@@ -19,7 +19,7 @@ def load_matched_forecasts():
         for name in ("lightgbm_fixed", "lag7", "mean7"):
             candidates[name] = replay.rename(columns={name: "y_pred"})
     else:
-        archive = pd.read_csv(ROOT / "team_b_lightgbm/data/forecasts_september.csv.gz",
+        archive = pd.read_csv(ROOT / "reports/lightgbm/data/forecasts_september.csv.gz",
                               dtype={"com_id": str})
         candidates["lightgbm_fixed"] = archive.loc[
             (archive.model == "lightgbm_l2") & (archive.training_mode == "fixed_train_feb_aug")

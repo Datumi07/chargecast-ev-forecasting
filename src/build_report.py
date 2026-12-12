@@ -3,6 +3,7 @@ from io import BytesIO
 from pathlib import Path
 import json
 import pandas as pd
+from compare_models import load_matched_forecasts
 from PIL import Image
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader
@@ -23,8 +24,9 @@ def sections():
     m = pd.read_csv(OUT / "comparison/metrics.csv").set_index("model")
     b = m.loc["lightgbm_fixed"]
     mean = m.loc["mean7"]
-    groups = pd.read_csv(FIG / "08_actual_groups.csv").iloc[-1]
-    q = pd.read_csv(FIG / "06_shared_local.csv")
+    matched, _, _ = load_matched_forecasts()
+    peaks = matched.loc[matched.y_true >= 8]
+    q = pd.read_csv(OUT / "poisson/metrics.csv").query("split == 'test'")
     pairs = []
     for window, group in q.groupby("history_days"):
         pair = group.set_index("training_scope")
@@ -112,9 +114,9 @@ def sections():
         "If shortages are especially costly, a future evaluation could define the relative costs "
         "of under- and overprediction before fitting and test an upper quantile forecast."]
     yield "What the pilot can support", "08_actual_groups", [
-        f"On the {int(groups.y_true_size):,} matched days with at least eight starts, the average "
-        f"observed count reached {groups.y_true_mean:.2f}. LightGBM predicted "
-        f"{groups.lightgbm_fixed_mean:.2f} on average. Grouping by actual outcomes highlights "
+        f"On the {int(len(peaks)):,} matched days with at least eight starts, the average "
+        f"observed count reached {peaks.y_true.mean():.2f}. LightGBM predicted "
+        f"{peaks.lightgbm_fixed.mean():.2f} on average. Grouping by actual outcomes highlights "
         "missed peaks. Calibration would instead group by forecast value.",
         "The Streamlit pilot lets a user select a device and date, compare five forecasts and "
         "inspect the recorded or inferred outcome. Missing dates remain blank. A fractional forecast "

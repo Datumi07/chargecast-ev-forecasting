@@ -39,4 +39,4 @@ Use `sessions_target` as the outcome and apply `target_valid` when selecting lab
 
 Keep the audit fields out of the predictor set. `observed_session_rows` reveals the same-day count and `month_session_rows` includes activity later in the reporting month. During evaluation, report the number of devices and days retained, the share of missing labels and the share of inferred zeros.
 
-See the [processed data README](../data/processed/README.md) for file roles, the [raw data README](../data/raw/README.md) for source setup and the [root README](../README.md) for the rebuild command. The [audit summary](../reports/data_quality/audit_summary.json) records the validation checks.
+See the [data guide](../data/README.md) and the [root README](../README.md) for the rebuild command. The [audit summary](../reports/data_quality/audit_summary.json) records the validation checks.

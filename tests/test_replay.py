@@ -21,7 +21,7 @@ class ReplayTest(TestCase):
         with patch.dict(os.environ, CHARGECAST_REFIT="1"):
             _, rebuilt, _ = load_matched_forecasts()
         self.assertEqual(original, rebuilt)
-        archive = pd.read_csv(ROOT / "team_b_lightgbm/data/forecasts_september.csv.gz",
+        archive = pd.read_csv(ROOT / "reports/lightgbm/data/forecasts_september.csv.gz",
                               dtype={"com_id": str})
         replay = pd.read_csv(ROOT / "reports/modeling/replay.csv.gz", dtype={"com_id": str})
         primary = ((archive.model == "lightgbm_l2") & (archive.window_days == 30)

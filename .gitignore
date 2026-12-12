@@ -32,7 +32,7 @@ Thumbs.db
 
 # Regenerated diagnostics and validation trial details
 /reports/modeling/
-/reports/group_a/validation_*_forecasts.csv
+/reports/poisson/alternative/validation_*_forecasts.csv
 /reports/poisson_validation/
 outputs/
 outputs_test/
