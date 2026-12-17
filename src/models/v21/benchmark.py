@@ -36,8 +36,8 @@ def check_freeze(folder, scenario):
         raise ValueError("Snapshot not approved for controlled benchmark")
     # The original loader is a frozen source file, not a reimplementation.
     source = "src/model_data_v21.py"
-    if sha256(ROOT / source) != freeze["source_files"][source]:
-        raise ValueError("Restore the exact original model_data_v21.py from the audit")
+    if not (ROOT / source).is_file() or sha256(ROOT / source) != freeze["source_files"][source]:
+        raise ValueError("Restore the exact original model_data_v21.py from the audit (see scripts/restore_v21_sources.py)")
     for w in WINDOWS:
         for name in (f"features_{w}d.csv.gz", f"predictors_{w}d.json"):
             rel = f"{scenario}/{name}"
@@ -62,6 +62,8 @@ def key_frame(value):
         raise ValueError("Null device/date key")
     out["com_id"] = out["com_id"].astype(str)
     out["reported_date"] = pd.to_datetime(out["reported_date"]).dt.normalize()
+    if out[KEYS].isna().any().any():
+        raise ValueError("Invalid normalized device/date key")
     if out.duplicated(KEYS).any():
         raise ValueError("Duplicate device/date keys")
     return out
@@ -120,27 +122,43 @@ def prediction_table(candidates, evaluation_keys, pred):
 
 
 def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
-               factory, grid, shared):
+               factory, grid, shared, raw_predictor=None):
     origin, end = PERIODS[period]
     dates = pd.date_range(origin, end)
     train, candidates, _, X_train, X_predict, eval_keys = loader.prepare_origin(
         frame, manifest, fit_origin=pd.Timestamp(origin), prediction_dates=dates,
-        training_days=None, model=model, target_policy=policy)
+        training_days=None, model="ridge" if raw_predictor else model, target_policy=policy)
     train_dates = pd.to_datetime(train["reported_date"])
     ready = pd.to_datetime(train["label_ready_at"])
     if train.empty or train_dates.isna().any() or ready.isna().any():
         raise ValueError("Invalid training dates")
     if (train_dates >= pd.Timestamp(origin)).any() or (ready > pd.Timestamp(origin)).any():
         raise ValueError("Training label leakage")
+    if (train_dates < pd.Timestamp("2026-02-01")).any():
+        raise ValueError("Pre-February targets are outside the frozen training contract")
+    key_frame(train)
+    candidate_keys = key_frame(candidates)[KEYS]
+    if not candidate_keys["reported_date"].isin(dates).all():
+        raise ValueError("Forecast candidate outside prediction period")
+    if len(X_train) != len(train) or len(X_predict) != len(candidates):
+        raise ValueError("Loader returned inconsistent matrix lengths")
+    if not grid:
+        raise ValueError("Empty hyperparameter grid")
     y_train = train["y_selected"].to_numpy(dtype=float)
     if not np.isfinite(y_train).all() or (y_train < 0).any():
         raise ValueError("Invalid training targets")
     trials, best = [], None
     for params in grid:
         start = time.perf_counter()
-        estimator = factory(params)
-        estimator.fit(X_train, y_train)
-        out = prediction_table(candidates, eval_keys, estimator.predict(X_predict))
+        if raw_predictor:
+            pred, sources = raw_predictor(train, candidates, frame, manifest, params)
+            out = prediction_table(candidates, eval_keys, pred)
+            origins = candidate_keys.assign(prediction_source=np.asarray(sources))
+            out = out.merge(origins, on=KEYS, how="left", validate="one_to_one")
+        else:
+            estimator = factory(params)
+            estimator.fit(X_train, y_train)
+            out = prediction_table(candidates, eval_keys, estimator.predict(X_predict))
         score = score_on_keys(out, shared)
         trial = {"params": params, "seconds": time.perf_counter() - start, **score}
         trials.append(trial)
@@ -169,31 +187,47 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
         raise ValueError("Predictions exceed candidate population")
     all_score = metrics(out.loc[out.y_true.notna(), "y_true"],
                         out.loc[out.y_true.notna(), "y_pred"])
-    return chosen["params"], out, {"matched": score_on_keys(out, shared),
-        "all_eligible": all_score, "coverage": coverage, "train_rows": len(train),
+    summary = {"matched": score_on_keys(out, shared), "all_eligible": all_score,
+        "coverage": coverage, "train_rows": len(train),
+        "train_first_date": str(train_dates.min().date()),
+        "train_last_date": str(train_dates.max().date()),
+        "latest_label_ready_at": str(ready.max()),
         "predictors": manifest["predictors"], "trials": trials}
+    if raw_predictor:
+        matched_out = out.loc[out.matched]
+        direct = matched_out.loc[matched_out.prediction_source.eq("direct")]
+        summary["baseline_sources_all"] = {str(k): int(v) for k, v in out.prediction_source.value_counts().items()}
+        summary["baseline_sources_matched"] = {str(k): int(v) for k, v in matched_out.prediction_source.value_counts().items()}
+        summary["direct_only_matched"] = metrics(direct.y_true, direct.y_pred) if len(direct) else None
+        summary["direct_coverage_matched"] = len(direct) / len(matched_out)
+    return chosen["params"], out, summary
 
 
-def run(model, factory, grid, args):
-    try:
-        from src import model_data_v21 as loader
-    except ImportError as exc:
-        raise SystemExit("Missing frozen src/model_data_v21.py; restore audit sources first") from exc
+def load_context(args):
     folder = Path(args.data).resolve()
     freeze_hash = check_freeze(folder, args.scenario)
+    from src import model_data_v21 as loader
     frames = {w: loader.load_features(folder, args.scenario, w) for w in WINDOWS}
     # Both lookbacks must use an identical scored population per period.
     shared = {p: loader.shared_evaluation_keys(list(frames.values()),
                    pd.date_range(*PERIODS[p]), target_policy=args.target_policy)
               for p in PERIODS}
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    return loader, frames, shared, freeze_hash, commit
+
+
+def run(model, factory, grid, args, raw_predictor=None, context=None):
+    loader, frames, shared, freeze_hash, commit = context if context is not None else load_context(args)
     selected = {}
     for w in WINDOWS:
         frame, manifest = frames[w]
         dest = Path(args.output) / model / args.scenario / args.target_policy / f"{w}d"
         dest.mkdir(parents=True, exist_ok=True)
         selected[w], out, summary = fit_period(loader, frame, manifest, "validation",
-                model, args.scenario, w, args.target_policy, factory, grid, shared["validation"])
+                model, args.scenario, w, args.target_policy, factory, grid, shared["validation"], raw_predictor)
+        summary.update(selected_params=selected[w], freeze_sha256=freeze_hash, git_commit=commit,
+                       sklearn_version=sklearn.__version__, scenario=args.scenario,
+                       target_policy=args.target_policy, window=w)
         out.to_csv(dest / "validation_predictions.csv.gz", index=False)
         (dest / "validation_metrics.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     # All window-specific choices are fixed before any test model is scored.
@@ -201,7 +235,7 @@ def run(model, factory, grid, args):
         frame, manifest = frames[w]
         dest = Path(args.output) / model / args.scenario / args.target_policy / f"{w}d"
         _, out, summary = fit_period(loader, frame, manifest, "test",
-                model, args.scenario, w, args.target_policy, factory, [selected[w]], shared["test"])
+                model, args.scenario, w, args.target_policy, factory, [selected[w]], shared["test"], raw_predictor)
         out.to_csv(dest / "test_predictions.csv.gz", index=False)
         summary.update(selected_params=selected[w], freeze_sha256=freeze_hash, git_commit=commit,
                        sklearn_version=sklearn.__version__, scenario=args.scenario,
