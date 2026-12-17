@@ -26,7 +26,8 @@ class P0Tests(unittest.TestCase):
         self.candidates = pd.DataFrame({
             "com_id": ["001", "002", "003", "004"],
             "reported_date": pd.to_datetime(["2026-07-01"] * 4),
-            "y_selected": [4., 0., 1., np.nan],
+            "sessions_target": [4., 0., 1., np.nan],
+            "target_conservative": [4., np.nan, 1., np.nan],
             "forecast_candidate": [True] * 4,
             "forecast_eligible": [True] * 4,
             "lag_7": [5., 0., 0., 0.],
