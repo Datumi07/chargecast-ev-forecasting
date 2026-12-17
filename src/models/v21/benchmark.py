@@ -125,9 +125,20 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
                factory, grid, shared, raw_predictor=None):
     origin, end = PERIODS[period]
     dates = pd.date_range(origin, end)
-    train, candidates, _, X_train, X_predict, eval_keys = loader.prepare_origin(
+    print(f"[{model} {window}d {period}] Preparing origin {origin}", flush=True)
+    prepared = loader.prepare_origin(
         frame, manifest, fit_origin=pd.Timestamp(origin), prediction_dates=dates,
         training_days=None, model="ridge" if raw_predictor else model, target_policy=policy)
+    required = {"training", "candidates", "preprocessor", "X_train", "X_predict", "evaluation_keys"}
+    if not isinstance(prepared, dict) or not required.issubset(prepared):
+        raise TypeError("Audited prepare_origin must return a dictionary with training, candidates, preprocessor, X_train, X_predict, evaluation_keys")
+    train = prepared["training"]
+    candidates = prepared["candidates"]
+    X_train = prepared["X_train"]
+    X_predict = prepared["X_predict"]
+    eval_keys = prepared["evaluation_keys"]
+    if not isinstance(train, pd.DataFrame) or not isinstance(candidates, pd.DataFrame):
+        raise TypeError("Audited loader training and candidates must be DataFrames")
     train_dates = pd.to_datetime(train["reported_date"])
     ready = pd.to_datetime(train["label_ready_at"])
     if train.empty or train_dates.isna().any() or ready.isna().any():
@@ -161,6 +172,7 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
             out = prediction_table(candidates, eval_keys, estimator.predict(X_predict))
         score = score_on_keys(out, shared)
         trial = {"params": params, "seconds": time.perf_counter() - start, **score}
+        print(f"[{model} {window}d {period}] {params}: RMSE={score['rmse']:.6f}, n={score['n']}", flush=True)
         trials.append(trial)
         if best is None or score["rmse"] < best[0]["rmse"]:
             best = (trial, out)
@@ -205,9 +217,14 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
 
 def load_context(args):
     folder = Path(args.data).resolve()
+    print(f"Verifying frozen inputs: {args.scenario}", flush=True)
     freeze_hash = check_freeze(folder, args.scenario)
     from src import model_data_v21 as loader
-    frames = {w: loader.load_features(folder, args.scenario, w) for w in WINDOWS}
+    frames = {}
+    for w in WINDOWS:
+        print(f"Loading {args.scenario} {w}d features", flush=True)
+        frames[w] = loader.load_features(folder, args.scenario, w)
+    print("Computing shared validation/test keys", flush=True)
     # Both lookbacks must use an identical scored population per period.
     shared = {p: loader.shared_evaluation_keys(list(frames.values()),
                    pd.date_range(*PERIODS[p]), target_policy=args.target_policy)
