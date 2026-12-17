@@ -1,0 +1,123 @@
+{
+  "matched": {
+    "n": 39512,
+    "rmse": 1.5626647090382584,
+    "mae": 0.9701267481039614,
+    "bias": 0.05103058883213306,
+    "busy_n": 3585,
+    "busy_rmse": 3.139402078283843,
+    "busy_underprediction_rate": 0.6889818688981869
+  },
+  "all_eligible": {
+    "n": 39512,
+    "rmse": 1.5626647090382584,
+    "mae": 0.9701267481039614,
+    "bias": 0.05103058883213306,
+    "busy_n": 3585,
+    "busy_rmse": 3.139402078283843,
+    "busy_underprediction_rate": 0.6889818688981869
+  },
+  "coverage": {
+    "period_device_days": 124410,
+    "predictions": 44800,
+    "scored_eligible": 39512,
+    "scored_matched": 39512,
+    "forecast_candidate": 124410,
+    "forecast_eligible": 44800,
+    "candidate_without_prediction": 79610
+  },
+  "train_rows": 279366,
+  "train_first_date": "2026-02-02",
+  "train_last_date": "2026-07-30",
+  "latest_label_ready_at": "2026-08-02 00:00:00",
+  "predictors": [
+    "weekday",
+    "month",
+    "lag_1",
+    "lag_1_missing",
+    "lag_7",
+    "lag_7_missing",
+    "lag_14",
+    "lag_14_missing",
+    "lag_28",
+    "lag_28_missing",
+    "valid_days_7",
+    "coverage_ratio_7",
+    "missing_days_7",
+    "mean_sessions_7",
+    "demand_std_7",
+    "zero_day_ratio_7",
+    "positive_day_ratio_7",
+    "valid_days_30",
+    "coverage_ratio_30",
+    "missing_days_30",
+    "mean_sessions_30",
+    "demand_std_30",
+    "zero_day_ratio_30",
+    "positive_day_ratio_30",
+    "months_present",
+    "months_with_sessions",
+    "months_since_first_observation",
+    "historical_presence_ratio",
+    "recent_presence_count",
+    "consecutive_missing_months",
+    "status_active",
+    "status_new",
+    "status_inactive",
+    "status_unknown",
+    "days_since_last_available_session",
+    "fault_tickets_7d",
+    "fault_tickets_30d",
+    "communication_faults_7d",
+    "communication_faults_30d",
+    "days_since_last_reported_fault",
+    "faults_without_known_closure",
+    "recent_reported_uptime",
+    "uptime_age_days",
+    "ticket_history_available"
+  ],
+  "trials": [
+    {
+      "params": {
+        "method": "lag7"
+      },
+      "seconds": 0.7155893999733962,
+      "n": 39512,
+      "rmse": 1.5626647090382584,
+      "mae": 0.9701267481039614,
+      "bias": 0.05103058883213306,
+      "busy_n": 3585,
+      "busy_rmse": 3.139402078283843,
+      "busy_underprediction_rate": 0.6889818688981869
+    }
+  ],
+  "baseline_sources_all": {
+    "direct": 37217,
+    "device_train_mean": 7422,
+    "global_train_mean": 161
+  },
+  "baseline_sources_matched": {
+    "direct": 34150,
+    "device_train_mean": 5275,
+    "global_train_mean": 87
+  },
+  "direct_only_matched": {
+    "n": 34150,
+    "rmse": 1.6004940672026264,
+    "mae": 0.9974231332357247,
+    "bias": 0.022371888726207906,
+    "busy_n": 3302,
+    "busy_rmse": 3.1602658806023483,
+    "busy_underprediction_rate": 0.6744397334948516
+  },
+  "direct_coverage_matched": 0.8642943915772423,
+  "selected_params": {
+    "method": "lag7"
+  },
+  "freeze_sha256": "30c392e8e45dbbda03757c5041aeee1f1ffd22ff85e0bd8566e4012e1f90a6ac",
+  "git_commit": "e10771b20b3def64fd7d33539925a1002190d0a1",
+  "sklearn_version": "1.8.0",
+  "scenario": "daily_feed",
+  "target_policy": "baseline",
+  "window": 30
+}

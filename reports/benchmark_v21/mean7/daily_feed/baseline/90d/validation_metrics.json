@@ -1,0 +1,132 @@
+{
+  "matched": {
+    "n": 82590,
+    "rmse": 1.2568975415830388,
+    "mae": 0.8526813809422,
+    "bias": 0.04809508227762945,
+    "busy_n": 7803,
+    "busy_rmse": 2.6689989988909195,
+    "busy_underprediction_rate": 0.7946943483275664
+  },
+  "all_eligible": {
+    "n": 83822,
+    "rmse": 1.2604025848718015,
+    "mae": 0.8514115738002159,
+    "bias": 0.056318186928819534,
+    "busy_n": 7811,
+    "busy_rmse": 2.66911638854001,
+    "busy_underprediction_rate": 0.794648572525925
+  },
+  "coverage": {
+    "period_device_days": 257114,
+    "predictions": 107218,
+    "scored_eligible": 83822,
+    "scored_matched": 82590,
+    "forecast_candidate": 257114,
+    "forecast_eligible": 107218,
+    "candidate_without_prediction": 149896
+  },
+  "train_rows": 195787,
+  "train_first_date": "2026-02-02",
+  "train_last_date": "2026-05-30",
+  "latest_label_ready_at": "2026-06-02 00:00:00",
+  "predictors": [
+    "weekday",
+    "month",
+    "lag_1",
+    "lag_1_missing",
+    "lag_7",
+    "lag_7_missing",
+    "lag_14",
+    "lag_14_missing",
+    "lag_28",
+    "lag_28_missing",
+    "valid_days_7",
+    "coverage_ratio_7",
+    "missing_days_7",
+    "mean_sessions_7",
+    "demand_std_7",
+    "zero_day_ratio_7",
+    "positive_day_ratio_7",
+    "valid_days_30",
+    "coverage_ratio_30",
+    "missing_days_30",
+    "mean_sessions_30",
+    "demand_std_30",
+    "zero_day_ratio_30",
+    "positive_day_ratio_30",
+    "valid_days_90",
+    "coverage_ratio_90",
+    "missing_days_90",
+    "mean_sessions_90",
+    "demand_std_90",
+    "zero_day_ratio_90",
+    "positive_day_ratio_90",
+    "months_present",
+    "months_with_sessions",
+    "months_since_first_observation",
+    "historical_presence_ratio",
+    "recent_presence_count",
+    "consecutive_missing_months",
+    "status_active",
+    "status_new",
+    "status_inactive",
+    "status_unknown",
+    "days_since_last_available_session",
+    "fault_tickets_7d",
+    "fault_tickets_30d",
+    "fault_tickets_90d",
+    "communication_faults_7d",
+    "communication_faults_30d",
+    "communication_faults_90d",
+    "days_since_last_reported_fault",
+    "faults_without_known_closure",
+    "recent_reported_uptime",
+    "uptime_age_days",
+    "ticket_history_available"
+  ],
+  "trials": [
+    {
+      "params": {
+        "method": "mean7"
+      },
+      "seconds": 0.6933884000172839,
+      "n": 82590,
+      "rmse": 1.2568975415830388,
+      "mae": 0.8526813809422,
+      "bias": 0.04809508227762945,
+      "busy_n": 7803,
+      "busy_rmse": 2.6689989988909195,
+      "busy_underprediction_rate": 0.7946943483275664
+    }
+  ],
+  "baseline_sources_all": {
+    "direct": 85768,
+    "device_train_mean": 21084,
+    "global_train_mean": 366
+  },
+  "baseline_sources_matched": {
+    "direct": 77711,
+    "device_train_mean": 4809,
+    "global_train_mean": 70
+  },
+  "direct_only_matched": {
+    "n": 77711,
+    "rmse": 1.2650380604133358,
+    "mae": 0.8641366271000428,
+    "bias": 0.01993144930759938,
+    "busy_n": 7789,
+    "busy_rmse": 2.665747113192983,
+    "busy_underprediction_rate": 0.7944537167800745
+  },
+  "direct_coverage_matched": 0.9409250514590144,
+  "selected_params": {
+    "method": "mean7"
+  },
+  "freeze_sha256": "30c392e8e45dbbda03757c5041aeee1f1ffd22ff85e0bd8566e4012e1f90a6ac",
+  "git_commit": "e10771b20b3def64fd7d33539925a1002190d0a1",
+  "sklearn_version": "1.8.0",
+  "scenario": "daily_feed",
+  "target_policy": "baseline",
+  "window": 90
+}

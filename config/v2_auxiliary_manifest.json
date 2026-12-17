@@ -1,0 +1,132 @@
+[
+  {
+    "file": "TICKETS-SEP-25.csv",
+    "month": "2025-09",
+    "kind": "tickets"
+  },
+  {
+    "file": "TICKETS-Oct-25.csv",
+    "month": "2025-10",
+    "kind": "tickets"
+  },
+  {
+    "file": "TICKETS-Nov-25.xlsx",
+    "month": "2025-11",
+    "kind": "tickets"
+  },
+  {
+    "file": "TICKETS-Dec-25.xlsx",
+    "month": "2025-12",
+    "kind": "tickets"
+  },
+  {
+    "file": "TICKETS-Jan-26.xlsx",
+    "month": "2026-01",
+    "kind": "tickets"
+  },
+  {
+    "file": "TICKETS-Feb-26.xlsx",
+    "month": "2026-02",
+    "kind": "tickets"
+  },
+  {
+    "file": "TICKETS-Mar-26.xlsx",
+    "month": "2026-03",
+    "kind": "tickets"
+  },
+  {
+    "file": "TICKETS-Apr-26.xlsx",
+    "month": "2026-04",
+    "kind": "tickets"
+  },
+  {
+    "file": "TICKETS-May-26a.xlsx",
+    "month": "2026-05",
+    "kind": "tickets"
+  },
+  {
+    "file": "TICKETS-June-26.xlsx",
+    "month": "2026-06",
+    "kind": "tickets"
+  },
+  {
+    "file": "TICKETS-July-26-1.xlsx",
+    "month": "2026-07",
+    "kind": "tickets"
+  },
+  {
+    "file": "TICKETS-Aug-26-1.xlsx",
+    "month": "2026-08",
+    "kind": "tickets"
+  },
+  {
+    "file": "September-Tickets.xlsx",
+    "month": "2026-09",
+    "kind": "tickets"
+  },
+  {
+    "file": "CPS-CP-Report-September-2025.xlsx",
+    "month": "2025-09",
+    "kind": "network"
+  },
+  {
+    "file": "Network-Performane-Summary-October-2025.xlsx",
+    "month": "2025-10",
+    "kind": "network"
+  },
+  {
+    "file": "Network-Performance-Summary-November-2025.xlsx",
+    "month": "2025-11",
+    "kind": "network"
+  },
+  {
+    "file": "Network-Performance-Summary-December-2025.xlsx",
+    "month": "2025-12",
+    "kind": "network"
+  },
+  {
+    "file": "Network-Performance-Summary-January-2026.xlsx",
+    "month": "2026-01",
+    "kind": "network"
+  },
+  {
+    "file": "Network-Performance-Summary-February-2026.xlsx",
+    "month": "2026-02",
+    "kind": "network"
+  },
+  {
+    "file": "Network-Performance-Summary-March-2026.xlsx",
+    "month": "2026-03",
+    "kind": "network"
+  },
+  {
+    "file": "Network-Performance-Summary-April-2026.xlsx",
+    "month": "2026-04",
+    "kind": "network"
+  },
+  {
+    "file": "Network-Performance-Summary-May-2026.xlsx",
+    "month": "2026-05",
+    "kind": "network"
+  },
+  {
+    "file": "Network-Performance-Summary-June-2026.xlsx",
+    "month": "2026-06",
+    "kind": "network"
+  },
+  {
+    "file": "Network-Performance-Summary-July-2026.xlsx",
+    "month": "2026-07",
+    "kind": "network"
+  },
+  {
+    "file": "Network-Performance-Summary-Aug-2026.xlsx",
+    "month": "2026-08",
+    "kind": "network"
+  },
+  {
+    "file": "September-Network-Performance-Summary.xlsx",
+    "month": "2026-09",
+    "kind": "network"
+  }
+]
