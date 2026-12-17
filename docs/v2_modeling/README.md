@@ -36,7 +36,7 @@ July 1 fit cannot see June labels published July 2. September 1 fit cannot see A
 ## 4. Loader contract (read the source)
 
 - load_features(folder, scenario, window) -> (frame, manifest). Use manifest['predictors'] only. It checks feature/manifest hashes when FREEZE.json exists.
-- prepare_origin(f, manifest, fit_origin, prediction_dates, training_days=None, model='poisson' or 'lightgbm', target_policy='baseline') -> training, candidates, preprocessor, X_train, X_predict, evaluation_keys.
+- prepare_origin(f, manifest, fit_origin, prediction_dates, training_days=None, model='poisson' or 'lightgbm', target_policy='baseline') -> dictionary with keys training, candidates, preprocessor, X_train, X_predict, evaluation_keys (not a tuple).
 - Training y = training['y_selected']; fit only on eligible rows. The returned candidates are selected independently of future targets. X_train and X_predict match their row order.
 - shared_evaluation_keys([(f30,m30),(f90,m90)], dates, target_policy='baseline') computes common keys (com_id, reported_date). Use one common validation/test set across windows and methods. Merge one-to-one; never rely on row position after sorting. Do not silently drop missing predictions.
 - NumericPreprocessor is fitted on selected train only. Poisson: finite median-imputed data with missing indicators. LightGBM: native NaN and indicators. Never refit preprocessing on evaluation. Do not fill missing Y or use target_valid, label_ready_at, retrospective device_status, future coverage, or complete_features as X.
