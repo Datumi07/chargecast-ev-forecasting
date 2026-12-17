@@ -10,7 +10,7 @@ V1 kept a stable cohort (1,678 devices). V2.1 retains 4,147 union devices on 395
 
 ## 2. Get the exact frozen inputs
 
-After the lead integrates the reviewed source and data, fetch v2, create a personal branch (e.g. v2/poisson or v2/lightgbm), install the full requirements and Git LFS if the team distributes artifacts that way. If not distributed via Git, obtain the same authorized archives from the lead. Use Python 3.12 as in the existing repo. Do not rerun V1 feature engineering or regenerate the frozen folder.
+After the lead integrates the reviewed source and data, fetch v2, create a personal branch (e.g. feature/v21-poisson or feature/v21-lightgbm), install the full requirements and Git LFS if the team distributes artifacts that way. If not distributed via Git, obtain the same authorized archives from the lead. Use Python 3.12 as in the existing repo. Do not rerun V1 feature engineering or regenerate the frozen folder.
 
 Data root: `data/processed/lifecycle_v2_1/`. Require `FREEZE.json` status READY_FOR_CONTROLLED_BENCHMARK and verify hashes. Per scenario (daily_feed or monthly_report), load features_30d.csv.gz or features_90d.csv.gz and corresponding predictors_30d.json / predictors_90d.json. Keep com_id as string, dates parsed, target missing as missing. Review docs/lifecycle_v2_1.md, src/model_data_v21.py, tests/test_v21.py and the implementation/readiness reports once integrated. Do not mix scenarios or use the legacy lifecycle_v2 export.
 
@@ -52,7 +52,7 @@ Recommended primary specification: shared LGBMRegressor with regression/L2 objec
 
 ## 7. Outputs and fair comparison
 
-Proposed output directory: reports/benchmark_v21/{poisson,lightgbm}/<scenario>/<window>d/ (separate per target policy if necessary). Save validation/test predictions keyed by com_id, reported_date; columns y_true (nullable), y_pred, model, scenario, window, fit_origin, target_policy. Store candidate/forecast coverage including unscored rows; keep matched evaluation scores separate from all-eligible scores. Also save hyperparameters, training row count, predictor list, preprocessing policy, elapsed time, errors/limitations, commit and dataset provenance. Use same naive lag-7 / historical-mean baseline definition agreed by team lead; report fallback/missing coverage explicitly. No fabricated predictions or metric files.
+Proposed output directory: reports/benchmark_v21/{poisson,lightgbm}/<scenario>/<target_policy>/<window>d/. Save validation/test predictions keyed by com_id, reported_date; columns y_true (nullable), y_pred, model, scenario, window, fit_origin, target_policy. Store candidate/forecast coverage including unscored rows; keep matched evaluation scores separate from all-eligible scores. Also save hyperparameters, training row count, predictor list, preprocessing policy, elapsed time, errors/limitations, commit and dataset provenance. Use same naive lag-7 / historical-mean baseline definition agreed by team lead; report fallback/missing coverage explicitly. No fabricated predictions or metric files.
 
 Expected primary test counts from supplied audit (not model scores): daily_feed 30d eligible labels 39,512, 90d 39,920; monthly_report 30d 37,287, 90d 39,659. Candidate rows 124,410 per scenario/window. Exact shared keys must be computed, not hard-coded. Check matched y_true equality across methods. Metric definitions: MAE = mean abs(error), RMSE = sqrt(mean squared error), bias = mean(error), busy RMSE on y_true >=4; coverage report numerators and denominators.
 
@@ -70,3 +70,35 @@ Expected primary test counts from supplied audit (not model scores): daily_feed 
 - [ ] Owner reviews and records actual contribution/AI usage under course requirements.
 
 Order: integrate and verify snapshot -> primary daily_feed benchmark -> compare -> monthly_report and conservative sensitivity -> feature ablation -> dashboard. Each owner opens a PR into v2; do not merge directly to main.
+
+## 9. Implementation and Git workflow
+
+**Gate:** restore the original frozen source and tests from the audit package, verify the loader SHA-256 against FREEZE.json, run the audit tests and synthetic benchmark tests, and review/merge the Ridge/runner PR first. Do not reconstruct the frozen loader from this README. The runner is a review draft until tested against the original loader and actual LFS artifacts. In particular, verify the actual selected-label and candidate return schema against the runner before declaring it ready.
+
+After the lead announces that the runner is integrated, each group starts from a clean checkout:
+
+```bash
+git lfs install
+git fetch origin
+git switch v2
+git pull --ff-only origin v2
+git lfs pull
+git switch -c feature/v21-poisson
+python -m pip install -r requirements-full.txt
+````
+
+LightGBM owners use `feature/v21-lightgbm` instead. Git cannot create a branch named `v2/poisson` while the branch `v2` exists.
+
+Put the primary implementation in `src/models/v21/poisson.py` or `src/models/v21/lightgbm.py`. Use the shared runner's `run(model, factory, grid, arguments())` API: the factory returns an unfitted estimator with fit(X, y) and predict(X); grid is a list of hyperparameter dictionaries. Use the frozen loader's model-specific missing policy. Do not copy V1 notebooks or overwrite other owners' code. The Ridge module is an example of wiring, not a template for the model itself.
+
+Run from repository root:
+
+```bash
+python -m unittest discover -s tests -p "test_v21_benchmark.py"
+python -m src.models.v21.poisson
+# or: python -m src.models.v21.lightgbm
+````
+
+The default run evaluates both windows under daily_feed / baseline. Save validation_predictions.csv.gz, validation_metrics.json, test_predictions.csv.gz and test_metrics.json in the matching output directories. Add model-specific tests and a concise method note, library version, convergence diagnostics where relevant, and a description of actual contribution. Include model outputs only after they have actually been generated and inspected. No test-informed tuning.
+
+Commit only your group's paths and open a pull request with base `v2`, not `main`. The lead checks matched keys, identical actuals, forecast coverage, origin cutoffs, and the owner can explain the implementation before merge. If a group has more than one owner, one integration branch and one final PR per model is sufficient; contributors should use separate personal branches/commits rather than push conflicting edits.
