@@ -8,3 +8,4 @@ data/processed/lifecycle_v2_1/*.csv.gz filter=lfs diff=lfs merge=lfs -text
 # Preserve exact frozen bytes on Windows checkouts.
 data/processed/lifecycle_v2_1/** -text
 src/model_data_v21.py -text
+tests/test_v21.py -text
