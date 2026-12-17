@@ -93,32 +93,33 @@ def score_on_keys(predictions, keys):
     return metrics(selected.y_true, selected.y_pred)
 
 
-def prediction_table(candidates, evaluation_keys, pred):
+TARGET_COLUMNS = {"baseline": "sessions_target", "conservative": "target_conservative"}
+
+
+def prediction_table(candidates, evaluation_keys, pred, target_policy="baseline"):
+    """Attach retrospective truth only after prediction and only for audited keys."""
+    if target_policy not in TARGET_COLUMNS:
+        raise ValueError(f"Unknown target policy: {target_policy}")
+    label = TARGET_COLUMNS[target_policy]
     out = key_frame(candidates)
-    eligible = key_frame(evaluation_keys)
+    eligible = key_frame(evaluation_keys)[KEYS]
     pred = np.asarray(pred, dtype=float).reshape(-1)
     if len(out) != len(pred) or not np.isfinite(pred).all():
         raise ValueError("Model outputs do not match candidate rows")
-    # Only the loader-selected evaluation keys can contribute labels.
-    for col in ("y_selected", "y_true"):
-        if col in eligible.columns:
-            truth = eligible[KEYS + [col]].rename(columns={col: "y_true"})
-            break
-        if col in out.columns:
-            truth = eligible[KEYS].merge(out[KEYS + [col]], on=KEYS,
-                                         how="left", validate="one_to_one")
-            truth = truth.rename(columns={col: "y_true"})
-            break
-    else:
-        raise ValueError("Loader must expose selected labels as y_selected or y_true; inspect original API")
-    if truth["y_true"].isna().any():
-        raise ValueError("Evaluation keys include missing selected labels")
+    if label not in out:
+        raise ValueError(f"Audited candidate frame is missing target column: {label}")
+    truth = eligible.merge(out[KEYS + [label]], on=KEYS, how="left",
+                           validate="one_to_one", indicator=True)
+    if not truth["_merge"].eq("both").all():
+        raise ValueError("Eligible keys without forecasts")
+    truth = truth.drop(columns="_merge").rename(columns={label: "y_true"})
+    values = pd.to_numeric(truth["y_true"], errors="raise").to_numpy(dtype=float)
+    if not np.isfinite(values).all() or (values < 0).any():
+        raise ValueError("Evaluation keys include invalid selected labels")
+    truth["y_true"] = values
     result = out[KEYS].copy()
     result["y_pred"] = np.maximum(pred, 0.0)
-    result = result.merge(truth, on=KEYS, how="outer", validate="one_to_one", indicator=True)
-    if (result["_merge"] == "right_only").any():
-        raise ValueError("Eligible keys without forecasts")
-    return result.drop(columns="_merge")
+    return result.merge(truth, on=KEYS, how="left", validate="one_to_one")
 
 
 def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
@@ -153,6 +154,11 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
         raise ValueError("Forecast candidate outside prediction period")
     if len(X_train) != len(train) or len(X_predict) != len(candidates):
         raise ValueError("Loader returned inconsistent matrix lengths")
+    for matrix, rows in ((X_train, train), (X_predict, candidates)):
+        if isinstance(matrix, pd.DataFrame) and not matrix.index.equals(rows.index):
+            raise ValueError("Loader matrix row order differs from source rows")
+        if isinstance(matrix, pd.DataFrame) and (set(TARGET_COLUMNS.values()) | {"y_selected", "y_true"}) & set(matrix.columns):
+            raise ValueError("Target leakage into model features")
     if not grid:
         raise ValueError("Empty hyperparameter grid")
     y_train = train["y_selected"].to_numpy(dtype=float)
@@ -163,13 +169,13 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
         start = time.perf_counter()
         if raw_predictor:
             pred, sources = raw_predictor(train, candidates, frame, manifest, params)
-            out = prediction_table(candidates, eval_keys, pred)
+            out = prediction_table(candidates, eval_keys, pred, policy)
             origins = candidate_keys.assign(prediction_source=np.asarray(sources))
             out = out.merge(origins, on=KEYS, how="left", validate="one_to_one")
         else:
             estimator = factory(params)
             estimator.fit(X_train, y_train)
-            out = prediction_table(candidates, eval_keys, estimator.predict(X_predict))
+            out = prediction_table(candidates, eval_keys, estimator.predict(X_predict), policy)
         score = score_on_keys(out, shared)
         trial = {"params": params, "seconds": time.perf_counter() - start, **score}
         print(f"[{model} {window}d {period}] {params}: RMSE={score['rmse']:.6f}, n={score['n']}", flush=True)
@@ -194,6 +200,8 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
         if not values.isin([True, False, 0, 1]).all():
             raise ValueError(f"Invalid coverage flag: {col}")
         coverage[col] = int(values.sum())
+    if len(out) != coverage["forecast_eligible"]:
+        raise ValueError("Forecast count differs from audited history-eligible population")
     coverage["candidate_without_prediction"] = coverage["forecast_candidate"] - len(out)
     if coverage["candidate_without_prediction"] < 0:
         raise ValueError("Predictions exceed candidate population")
