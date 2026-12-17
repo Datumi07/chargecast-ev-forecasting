@@ -2,6 +2,8 @@
 
 DATA2010 · VinUniversity
 
+> **V2 review branch:** the frozen V2.1 dataset and four-model benchmark are planned, not yet integrated or evaluated in this branch. See the [AI-assisted brainstorming and review plan](docs/v2_review_plan.md). All results and runnable instructions below still refer to V1.
+
 Predict recorded session starts for each ChargePlace Scotland charging device on the next day. The cleaned panel contains 1,678 devices across September 2025–September 2026. Main experiments evaluate July–August validation and September test forecasts in 2026.
 
 ## Quick start
