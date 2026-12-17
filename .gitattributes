@@ -1,3 +1,7 @@
 *.pdf binary
 *.png binary
 *.gz binary
+data/raw/*.xlsx filter=lfs diff=lfs merge=lfs -text
+data/raw/*.csv filter=lfs diff=lfs merge=lfs -text
+data/processed/lifecycle_v2_1/**/*.csv.gz filter=lfs diff=lfs merge=lfs -text
+data/processed/lifecycle_v2_1/*.csv.gz filter=lfs diff=lfs merge=lfs -text

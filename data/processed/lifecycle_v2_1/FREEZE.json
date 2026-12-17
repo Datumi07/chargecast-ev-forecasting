@@ -1,0 +1,509 @@
+{
+  "version": "2.1",
+  "status": "READY_FOR_CONTROLLED_BENCHMARK",
+  "frozen_utc": "2026-12-16T16:51:51.304703+00:00",
+  "git_head": "fbf62979529ef3b3b024858534d536726ac0ee0d",
+  "branch": "feature/lifecycle-aware-dataset",
+  "note": "Uncommitted working-tree code is identified by the source hashes; no forecasting accuracy benchmark performed.",
+  "artifacts": {
+    "auxiliary_features_v21.csv.gz": {
+      "size_bytes": 7354849,
+      "sha256": "18fb1f351a390bff844a3876f2c1b5bd8c7c7a2701ed7aa155630906bf37633f"
+    },
+    "daily_panel_v21.csv.gz": {
+      "size_bytes": 6973063,
+      "sha256": "81e1be83b0ad6ebcbac6b76272c0afe5b9e22377d7bee54b3d3b2aebcc8afa7f"
+    },
+    "device_profiles_v21.csv": {
+      "size_bytes": 1554676,
+      "sha256": "c5e711c50527adcc0f2d766abd59be0e4d4952e62b6118a89daed159dd06af57"
+    },
+    "dynamic_lifecycle_daily_feed.csv.gz": {
+      "size_bytes": 10245900,
+      "sha256": "cb7965c88e6c17504aa6aebb8985b674ff322129f896997baef0ff961b6c6049"
+    },
+    "dynamic_lifecycle_monthly_report.csv.gz": {
+      "size_bytes": 11088782,
+      "sha256": "d7bbfd5f63c4f4d29f179eabbc0fc4a80ee17bb4180029a698c20830839c4753"
+    },
+    "effective_policy.json": {
+      "size_bytes": 740,
+      "sha256": "2c640d9652a3e9dd0a0c07c98d89d4603f0a5771a12dca3a3645fc9819c4f6f3"
+    },
+    "network_summary_v21.csv": {
+      "size_bytes": 44327,
+      "sha256": "83f006c5fac40c45df41046c16467f8a5c2563d6a82faa20edfff30f4878954a"
+    },
+    "presence_monthly_v21.csv": {
+      "size_bytes": 996775,
+      "sha256": "4709e69ae0ec16fa9006490c03aef9af71bb3dc130f244f2e9420b9876332b26"
+    },
+    "registry_monthly_v21.csv": {
+      "size_bytes": 3488402,
+      "sha256": "16ed290b447fab45454ab8b722471eeecc28c049fdac6a451383923e7332f424"
+    },
+    "sessions_normalized_v21.csv.gz": {
+      "size_bytes": 35696101,
+      "sha256": "1464d7356ed1ec0ae6a0bd1e89feed6c18dc989e740fbe3f9dde1a806029869a"
+    },
+    "tickets_normalized_v21.csv.gz": {
+      "size_bytes": 435177,
+      "sha256": "133b67ef543d53d01155712f91a5badfeca0a10821554794b8c5dd5acfaecc68"
+    },
+    "daily_feed/features_30d.csv.gz": {
+      "size_bytes": 55582181,
+      "sha256": "8d9702e6cd9e48e53a068db7b8d8cd5ec181d4b73194c4bdbe949882b98f8bac"
+    },
+    "daily_feed/features_90d.csv.gz": {
+      "size_bytes": 77136945,
+      "sha256": "67d55c626b59c44e19b5b6a67ec28e8938a144b3de3280c535a3caad4e1841dd"
+    },
+    "daily_feed/predictors_30d.json": {
+      "size_bytes": 1864,
+      "sha256": "06127c87ffc18adf091018485bba01f0a45c069a279aae5887d697f7d5ae7eff"
+    },
+    "daily_feed/predictors_90d.json": {
+      "size_bytes": 2098,
+      "sha256": "47f0bb034319bbdf86bcb0eeeb3136a8bd543cf712d23aa263a5d3c475c17234"
+    },
+    "monthly_report/features_30d.csv.gz": {
+      "size_bytes": 49407100,
+      "sha256": "3726c77a43439e31faa5766ef718af9ae17bcce43b33174c23dbba4840c7f20c"
+    },
+    "monthly_report/features_90d.csv.gz": {
+      "size_bytes": 70003880,
+      "sha256": "63419924385bf7a1d56ee0795dfff2632389d41d86dfad0d69c86c5b672ca565"
+    },
+    "monthly_report/predictors_30d.json": {
+      "size_bytes": 1868,
+      "sha256": "c141997b0472bd616a4605b2dada08d93764555e19dbba5bf6474b7c8c3404f5"
+    },
+    "monthly_report/predictors_90d.json": {
+      "size_bytes": 2102,
+      "sha256": "2372475938b7219044e19d94566ea7c103b7707c79e8d851d94cd1aac1113647"
+    }
+  },
+  "source_files": {
+    "config/input_manifest.json": "1b31feb83f6b3197bbcd8aef45f79bfb223b95884c0cb3c992c87db211a5646a",
+    "config/lifecycle_v2_1.json": "6c4f4b8c92977df5f373aa0c9b9ac8679fab1fb31982467c7b223658492229dc",
+    "config/lifecycle_v2_1_daily_positive_only.json": "acc09cfd35a4e672e263a73f29cc60233452bc700f28c0ee8967e6180390fa02",
+    "config/lifecycle_v2_1_no_early_history.json": "872ec2991dfb3c132212672ef9e7fe53c218b21ffd35c2b058354b73e46e1254",
+    "config/lifecycle_v2_1_registry_uncertain.json": "01a38780a40d0e9fbbb0b996bfe7582915615b4490e743ec1b6d75c62f4a9eb8",
+    "config/lifecycle_v2_rules.json": "be3514f5e427eeeec550a875e4a1e82e1666d6cb195523337da557a6249327ef",
+    "config/missing_features_v21.json": "9842dff52ec1bb0ace28f6f60f7154a14badd49d62610690a2f4c5fdf5f1da17",
+    "config/v2_auxiliary_manifest.json": "5b5f974b2202ae0a1ef8e4d205b4f32fcb0050b87c6e3d91566aefea73686414",
+    "docs/data_cleaning.md": "e692fc44158375331779bca7f3b3bba30cba0cbecb4acc11d49df69001311df5",
+    "docs/data_dictionary.csv": "a2da2cf7a4098035491814e2bf934a07c07f0e61e7214f934fecbb7f67dea854",
+    "docs/feature_engineering.md": "e65becfbf9fd5372941a17639b15bb19bc2d33309d188777cad59e76de8e7ec8",
+    "docs/figures.md": "d66e14a5aca326f85ba2953f9a44aa63594ad04074716a4e65b266e814da9f26",
+    "docs/lifecycle_v2.md": "ab4882eb7d3ad9a4749db3c682fc58d3add6ad6be53b51a169c1dea6f6f114cb",
+    "docs/lifecycle_v2_1.md": "f28a1cb9c423f74ff52bcbfe1b075361d9b423539de31e9630c1574ccacc865a",
+    "docs/lifecycle_v2_1_dictionary.csv": "d3ec2616d731bda992ad9acd8fb0622ff0090fd3ede8368a3211685e7a3b89ee",
+    "docs/lifecycle_v2_dictionary.csv": "6fbd99a61306c69bc949bb5f389cce418d3efe02f67fc506d7cc26440107ada2",
+    "docs/lightgbm.md": "d1be442fd0b408083040dd8dba4f87e7c685c7bc78381720e3b2bd55ca5bb5c5",
+    "docs/poisson.md": "75a141b9f908c0a6f09a6ecf47732b6354fcb4eaa36350c5e1d36028717f3ada",
+    "docs/requirements-poisson-alternative.txt": "8c1857c98e0a620f09581a15359570da3a0ef08a2d1288004db2017ac19f8cdc",
+    "docs/ridge.md": "17b1df287e43314d5eeaccfa9b9855fa0339e60f6a146e435aa54803713d7c8b",
+    "docs/session_registry_dictionary.csv": "e6b46266a77af9df0d23e653cdfa1939d0c2032933c1ac2264b967bcfda286d8",
+    "src/asof_history.py": "5563ddda90802da227630a32820cdab497b4501ad8788785b7a3068fc75241e8",
+    "src/auxiliary_data.py": "d369943bdb69d8c8690d34cc8632b21152d83fdc10a7476aee73ff535fc04d43",
+    "src/build_features.py": "e7bf875c05b1948f24cd926a6b930d0c80953209b160d562952d4f76ca90f36b",
+    "src/build_report.py": "18c2e63d1aefdea72f5794aefa0d345050ebeb74085bc999bca423fbc8f838d2",
+    "src/check_features.py": "eda3af2d2219a203e86600666ec694e93792b8e7167ae477ae16250f4acda5d0",
+    "src/check_poisson.py": "af177133b597190f85c96f63169df13597270d3c6c24d3382950f084ca5684f8",
+    "src/compare_models.py": "b70f4352829e84a879bcb6153670ba597a6a55768c3d6b22365482d87dd6aaa7",
+    "src/dashboard_daily.py": "0cb3ff9fee975c48c729f224b75ede66cc741d91634ef34a6ddf3b113291c49f",
+    "src/dashboard_insights.py": "e012c33545c6ebf2ba498bc37cb2c8260bc9cfd37c62bb084e749b79626e5e03",
+    "src/dashboard_metrics.py": "fd468891860a0d70ca0bd594934024ec15b64906bad9fdb8c20ff34bb9c5eac2",
+    "src/freeze_v21.py": "74c7e6fd107b05c923c983f7d852c21632b526840ccb944364d2f5a11b29f9c8",
+    "src/lifecycle_data.py": "214d099bd8339f7c75d90ec6c681a0f46c223a793534ca611830e24ccda88283",
+    "src/load_example.py": "99f3e1731730ff3a4459786f00a017a58250636e314469fd6d4be6faa7431f2a",
+    "src/model_data_v21.py": "94713a31b99212b8c51d08d049231d12e595879905fb1cd1d00811a54e7abbdf",
+    "src/models/lightgbm/evaluate.py": "eb07fe3e62f841704dfafa40082b1ab0c47cb484b374f8b364e91256f1e3b664",
+    "src/models/lightgbm/evaluate_extended.py": "f8c44a8f662f7994d1b0a55924d7b11ffae9258aeb7bf9b27fe8b1d5e10e5cff",
+    "src/models/lightgbm/fixed_train/best_lgbm_config.json": "9223ba37ed1ec23011be748fa3e7b8b5ae1e8a8fd83df01d36a8efa17007eaf4",
+    "src/models/lightgbm/fixed_train/evaluate_final_test.py": "48da33995554c30414eef942a31b528cf9f2f81deaf7c242321cc223bf968d43",
+    "src/models/lightgbm/fixed_train/evaluation.py": "27078178c971cb59dd6d94212a430c1131fc72a49a65786efb97ab0926db9ffd",
+    "src/models/lightgbm/fixed_train/train_lgbm_shared.py": "cea15f50a0ab358185e66a3284624e52452c7750f888953f4b4c378cf018bfc3",
+    "src/models/lightgbm/fixed_train/tune_lgbm.py": "5f56687d80521dcc5702a0f6b6a2f510b7d957ae8ec7e49e42f63d4cc0b82a2c",
+    "src/models/lightgbm/rolling_daily_refit/analyze_results.py": "135ab2f1fb52de7984132a7eca5baba3a16d4febaec0e82d0a964dd4f3df9f8d",
+    "src/models/lightgbm/rolling_daily_refit/base_v1.py": "957e2828b667898cdb054be7abf8ec942c40f8bf5ac50b067c0147fdeeb7d60c",
+    "src/models/lightgbm/rolling_daily_refit/check_features_v2.py": "8a2470ae2ea18e9ed6d56353e3991421349806348753cb6cf8cf565c10f8c06a",
+    "src/models/lightgbm/rolling_daily_refit/experiment.py": "228bb351743c0cc02a56a72301a332cd774c3c62d5e1b18bd5e9294513c4fb5d",
+    "src/models/lightgbm/rolling_daily_refit/run_test.py": "c76b5dba3266c324ade2b295a27dd4b1bf80c8ab46dc9f84f90f02dd48cbd078",
+    "src/models/lightgbm/rolling_daily_refit/settings/locked_july_poisson_comparison.json": "3d679ab8f02f9ff0be54062686e20b13c198c1aa3f5dd7aba9dab935dc9d3458",
+    "src/models/lightgbm/rolling_daily_refit/settings/locked_july_settings.json": "86023fd00d784fb4a1a547efb188d7ba1c6b4b7cfb12d2543ffa994e7e9bb499",
+    "src/models/lightgbm/rolling_daily_refit/verify_test.py": "61164918b86e9504add82d9a67b12c597ff085a4d083cecdb73d2e31bbcb4f54",
+    "src/models/poisson.py": "eb79f6a621ee2d4e40d05019d5fba2fc9474fbe68f7e9174a3e3b6075b377075",
+    "src/models/poisson_alternative.py": "c61a7657e85bf7e865970cf42b77d66ec94d0b1f93853f04ce9c79c72d99bba9",
+    "src/models/ridge.py": "b2882ab88080fc9b9e19283b51c908e333ff71b00f1936c51b5061231daffc71",
+    "src/package_v2_audit.py": "e4c3992cadbd55d87ea04c5de2c5b3d1d7be62a65c3a4dd902c81617e07fa71a",
+    "src/plot_results.py": "70dc30eb7bc5543fc51090a7a2dff00294f5cd8392248d9703209d601b795faa",
+    "src/prepare_data.py": "b5ff4aec2e810d6bf9ff2642e0de60d9dad7d5cafd634c6db9a49ee2312f859b",
+    "src/prepare_v21.py": "6c13244b1e34859304acc4abacf447c51dce3ccdafed7c0150bb4dac31888e8c",
+    "src/report_lifecycle_v2.py": "87b3870857088473bf19e924232b47d3dd6270826326d36b5d55919ba7a1d47b",
+    "src/report_v21.py": "60a6c779b7dbd1575bdeb6d3f516c5428cb65247b81582e637edc5e666b41df3",
+    "src/run_v21_tests.py": "6db56e8a25f0a5fd8b4a2bb561dd0be8f55a71a0c7712497038674beb517edc5",
+    "src/validate_lifecycle_artifacts.py": "c8de1d99f26f0fad0d0db37f084b47bb6b2af257ee59e1e7eaadfd4fd22091f6",
+    "src/validate_v21.py": "77727d1ad546f1fe1905eea38222a03a400063dc5298981c22c45c26dbd969e0",
+    "tests/test_app.py": "e2834ed6d66da6d2dac499543f2b96c8319317c107c3b6411ae2a8630e9d0d66",
+    "tests/test_auxiliary_data.py": "0ca4ea699d382d168e279620c5a6da31e2a6c3995ecb4d6b794feb8199b72a18",
+    "tests/test_daily.py": "d1d7321aaca4a86962401643053f0a4c583db5d59ee9938172f9ad43b7221706",
+    "tests/test_dashboard_insights.py": "7bfe9d21321346f7f2382f95e5288ef145256898504461043e2071c8aca11edb",
+    "tests/test_lifecycle_data.py": "ff485b3597e69ac8b7176c09fa051021a40163c8f11f8fd638e4e06b356774cf",
+    "tests/test_poisson_forecast.py": "05969d0744482706a457c76c959d723fb84306df08e0d6f3e1089d40f32be1aa",
+    "tests/test_replay.py": "44f7fb9e8332b9da46af54aaec3110a9687d733c518bee57640f3ccc3da16a48",
+    "tests/test_v21.py": "9a2ba7633879b3416f015177528d2fd292fab2e94f00688927da1890bb45feee"
+  },
+  "policy": {
+    "publication_delay_days": 1,
+    "daily_zero_carry_days": 7,
+    "min_valid_days": 2,
+    "history_min_valid_days": 2,
+    "early_history_start": null,
+    "reliable_registry_months": [
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09"
+    ],
+    "registry_reliable": true,
+    "inactive_months": 3,
+    "active_months": 9,
+    "active_window": 13,
+    "recent_required": 2,
+    "new_months": 6,
+    "new_ratio": 0.8,
+    "network_gaps": [
+      [
+        "2026-08-01",
+        "2026-08-02",
+        "2026-08-03"
+      ]
+    ],
+    "uncertain_dates": [
+      "2025-10-26",
+      "2026-03-29"
+    ]
+  },
+  "raw_fingerprints": [
+    {
+      "file": "APR-26-SESSIONS-NEW-CLEAN.xlsx",
+      "sha256": "0ee739ac2ef963f7d3c511c2f16840e9371d2843ce6062837b4e75000933d9ed",
+      "verified": true
+    },
+    {
+      "file": "Aug-26-SESSIONS-NEW-CLEAN.xlsx",
+      "sha256": "4d9ca92e8dce3c7829380f4a1087858603c1464bd2cc8d35c7e864251c232bc1",
+      "verified": true
+    },
+    {
+      "file": "CPS-Uptime-Report-April-2026.xlsx",
+      "sha256": "f10e4e6c5746acff6501c5ae5a872470324c763c33bb18dc827389a9fe77cab3",
+      "verified": true
+    },
+    {
+      "file": "CPS-Uptime-Report-Aug-2026.xlsx",
+      "sha256": "c9940e226929c4e920df495f601c526aa6bde1b0b8848a7d974d8e4916e543d9",
+      "verified": true
+    },
+    {
+      "file": "CPS-Uptime-Report-December-2025.xlsx",
+      "sha256": "6e3bcac6df1d9e8606f7a0d5053a43aa98b6f74e97a8ebdf417cab078d28a521",
+      "verified": true
+    },
+    {
+      "file": "CPS-Uptime-Report-February-2026.xlsx",
+      "sha256": "6b9b484c9a1f62facff36ad856fc4a2a2c2b900fb2e610b9be82b51af920fc34",
+      "verified": true
+    },
+    {
+      "file": "CPS-Uptime-Report-January-2026.xlsx",
+      "sha256": "ea78496b06eb3d0f14700f1c4476f4da1b720d9640ade7fb7fb6ebe7aec859a1",
+      "verified": true
+    },
+    {
+      "file": "CPS-Uptime-Report-July-2026a.xlsx",
+      "sha256": "79796d47aa8aa51f86ee950ef4a70a7272dbcacd30d20aa69be9a80a15ab29cd",
+      "verified": true
+    },
+    {
+      "file": "CPS-Uptime-Report-June-2026a.xlsx",
+      "sha256": "3830d2cf73a06e7a828eb0a391c5e3ced0f284d5225cc9f4c23fb9d36c3a3daa",
+      "verified": true
+    },
+    {
+      "file": "CPS-Uptime-Report-March-2026.xlsx",
+      "sha256": "876f28227e017aac75c4d64c20f92eeb9b40dce3a7e2bf00b739e87987eb7802",
+      "verified": true
+    },
+    {
+      "file": "CPS-Uptime-Report-May-2026a.xlsx",
+      "sha256": "8a32bdf0d893e9237c04c5dfd94d3cb008e2294938d1d49b613999da9f53792a",
+      "verified": true
+    },
+    {
+      "file": "CPS-Uptime-Report-November-2025.xlsx",
+      "sha256": "8ec8d74f005ab53fb18add89c6388684d8526677b6a78839b69ea7926dc8da78",
+      "verified": true
+    },
+    {
+      "file": "CPS-Uptime-Report-October-2025.xlsx",
+      "sha256": "0e8518a8256f5a36e9b056c11bf968168ee9d0b5c6822fb52e16cf26827447b1",
+      "verified": true
+    },
+    {
+      "file": "CPS-Uptime-Report-September-2025.xlsx",
+      "sha256": "6da7f8778256c80b171a87e9e828104245a6c313fdf14e99cef771aaaf4535dc",
+      "verified": true
+    },
+    {
+      "file": "DEC-SESSIONS-NEW-CLEAN.xlsx",
+      "sha256": "4c8df0f13f665fabd920db425108425327381530064499313d672fbfea1e34a4",
+      "verified": true
+    },
+    {
+      "file": "FEB-26-SESSIONS-NEW-CLEAN.xlsx",
+      "sha256": "0bce106fe4907d6b3030fba62e3a87587f0c8371dcbb80ee6af448b37aee55ef",
+      "verified": true
+    },
+    {
+      "file": "JAN-26-SESSIONS-NEW-CLEAN.xlsx",
+      "sha256": "5509fdb4c6b50eaa4590cc88f9a7bd44298e5d11a3895d6a08bc47b39176a20c",
+      "verified": true
+    },
+    {
+      "file": "July-26-SESSIONS-NEW-CLEAN.xlsx",
+      "sha256": "2a9582d2fa98769e9517eaf46b8088ddd129c8f737a096595e2a355b45e668fe",
+      "verified": true
+    },
+    {
+      "file": "June-26-SESSIONS-NEW-CLEAN.xlsx",
+      "sha256": "30fcf3b0cc0ee3da9fc9b77a237630e1aa41afd6adf83ed7ffca4fea305ed09c",
+      "verified": true
+    },
+    {
+      "file": "MAR-26-SESSIONS-NEW-CLEAN.xlsx",
+      "sha256": "7e94af751b7313396adc4e19fe8866da83e3e8bc162ed6f2097d7e4dcefda094",
+      "verified": true
+    },
+    {
+      "file": "MAY-26-SESSIONS-NEW-CLEAN.xlsx",
+      "sha256": "efa0c06a20ff2dedb92f70f0afb87a1a95115be87019ae49c1090c1c310fe5f2",
+      "verified": true
+    },
+    {
+      "file": "NOV-SESSIONS-NEW-CLEAN.xlsx",
+      "sha256": "7606be07e2611bb69f964c180dbc8f36ac55951dc4399b94901ab1e5f8149e1f",
+      "verified": true
+    },
+    {
+      "file": "OCT-SESSIONS-NEW-CLEAN.xlsx",
+      "sha256": "064a74b0a1980f4d298fdb4ec6e76ffb10ad7f39d1af8f712f1194ab958e59b1",
+      "verified": true
+    },
+    {
+      "file": "SEP-SESSIONS-NEW-CLEAN.xlsx",
+      "sha256": "ce429ae05862610961e24fca38e56fd6c329176dad094c55d230a8f6d00db79a",
+      "verified": true
+    },
+    {
+      "file": "September-2026-Sessions.xlsx",
+      "sha256": "8a4a0a658fa77c59816b9c36bd93105aaee1425f833a32f81da4b895eb05c840",
+      "verified": true
+    },
+    {
+      "file": "September-Charge-Point-Report.xlsx",
+      "sha256": "40abb0b1035871ca47f8a50fb8f79cc007aea2ca05d47ad5eb36030852821fce",
+      "verified": true
+    },
+    {
+      "file": "TICKETS-SEP-25.csv",
+      "sha256": "e027b57fe328fa42da53abc820a3a2b464c10de4d137f7020bdf1aad02e5774a",
+      "verified": true
+    },
+    {
+      "file": "TICKETS-Oct-25.csv",
+      "sha256": "eab341f78ad974fd610a0c69355ac8cefdfc212a5985d2683ec273c8b8387c5c",
+      "verified": true
+    },
+    {
+      "file": "TICKETS-Nov-25.xlsx",
+      "sha256": "f933de8087bbdae6d5a8c17424a74537ba86bbf57124f42cd26915b4a9c27083",
+      "verified": true
+    },
+    {
+      "file": "TICKETS-Dec-25.xlsx",
+      "sha256": "0f97eb65d462039242caf4ba2535d4369a5ace81522d1421fb2189108e928150",
+      "verified": true
+    },
+    {
+      "file": "TICKETS-Jan-26.xlsx",
+      "sha256": "98968b7d76fe83bb38d1d9260f99b76585a87377970bb76d023e8a3da1af1c3a",
+      "verified": true
+    },
+    {
+      "file": "TICKETS-Feb-26.xlsx",
+      "sha256": "62a80161fe94dcbdb04ca5cecc026ffb585c03f1520fdc13e9a110c84e2e1f9c",
+      "verified": true
+    },
+    {
+      "file": "TICKETS-Mar-26.xlsx",
+      "sha256": "87d8aa0b977cb397595f0992d645c6b9b8f21e82f1ee025d4b8c10aafbb218b7",
+      "verified": true
+    },
+    {
+      "file": "TICKETS-Apr-26.xlsx",
+      "sha256": "3ce5f6ed9ea2a28f4564251054cf444eb16f00b55d66de30e8ff4d1f9dd14dd4",
+      "verified": true
+    },
+    {
+      "file": "TICKETS-May-26a.xlsx",
+      "sha256": "bc25e8c98baf2a20988d444465a990dd4aa8a6378ed8eb07fc5c3d557c34ab3d",
+      "verified": true
+    },
+    {
+      "file": "TICKETS-June-26.xlsx",
+      "sha256": "d43699e6a6e9b6a86e96b90a98eb33fed89e5226788fcda67dbad8fa91f68525",
+      "verified": true
+    },
+    {
+      "file": "TICKETS-July-26-1.xlsx",
+      "sha256": "e753b6097e437787b458a9f136fe2b9f6b361e0fa628f5c4d70fa7b2cdd93535",
+      "verified": true
+    },
+    {
+      "file": "TICKETS-Aug-26-1.xlsx",
+      "sha256": "087898f4167adeea676cd7dc4852aec5b2aacc6c8da469a60747a042f8a156f1",
+      "verified": true
+    },
+    {
+      "file": "September-Tickets.xlsx",
+      "sha256": "be333979cccc5c2af5581c6d29d267b38f08867d342c0e46ae7346546c99e9fa",
+      "verified": true
+    },
+    {
+      "file": "CPS-CP-Report-September-2025.xlsx",
+      "sha256": "a4d18e6931bd8af26ac70b7b17da01506ea1335c76bd4d1eb323b5532fcae591",
+      "verified": true
+    },
+    {
+      "file": "Network-Performane-Summary-October-2025.xlsx",
+      "sha256": "7d9736c8e7d6908a80324c7f1a2ee321c85a33831be14d1bbcb84c014f977c38",
+      "verified": true
+    },
+    {
+      "file": "Network-Performance-Summary-November-2025.xlsx",
+      "sha256": "255d9305d1bc2169ad34cb55bdf38634f5036aa842441e9677b6dccadc122ae6",
+      "verified": true
+    },
+    {
+      "file": "Network-Performance-Summary-December-2025.xlsx",
+      "sha256": "a12b16d7d1574789496cb3713ce2cbf93f2b9ee0df8dd66abd7e9aa2e8ebcc4f",
+      "verified": true
+    },
+    {
+      "file": "Network-Performance-Summary-January-2026.xlsx",
+      "sha256": "dfadbb1a49ac92cb900fd17553041c501bff5bc196b9a89c8587b17e4c490849",
+      "verified": true
+    },
+    {
+      "file": "Network-Performance-Summary-February-2026.xlsx",
+      "sha256": "6adf451f96d63511952a3e14ec269829cb6dfcbb885bd1c8b5a53404c55a3e28",
+      "verified": true
+    },
+    {
+      "file": "Network-Performance-Summary-March-2026.xlsx",
+      "sha256": "430882df41e05a5c20ac463643be7548598c537b8d7e2c228cec0edc450b2161",
+      "verified": true
+    },
+    {
+      "file": "Network-Performance-Summary-April-2026.xlsx",
+      "sha256": "45a8b053e4e9a313d83ce4878daaf1a7dcb8f6118337214951264e778272775a",
+      "verified": true
+    },
+    {
+      "file": "Network-Performance-Summary-May-2026.xlsx",
+      "sha256": "fd131a34aac60184163197c27407b9e7153c8da4c5267e0a4e2df43768389231",
+      "verified": true
+    },
+    {
+      "file": "Network-Performance-Summary-June-2026.xlsx",
+      "sha256": "699b11ca7e130b05adce76510d843df77c6aed0087ba47ad6465aca86c32824f",
+      "verified": true
+    },
+    {
+      "file": "Network-Performance-Summary-July-2026.xlsx",
+      "sha256": "f5cc2a05edd242f50c553f1ba12d773b080fbaf0a71136ef1bcd3533f8fb9762",
+      "verified": true
+    },
+    {
+      "file": "Network-Performance-Summary-Aug-2026.xlsx",
+      "sha256": "559694eefa5679e536201f50c64dda372582e1e09578b172d9f63f96ffe818ad",
+      "verified": true
+    },
+    {
+      "file": "September-Network-Performance-Summary.xlsx",
+      "sha256": "8a88f1e9e0546b9c10f1c984f82a68f082423fe27c1704a6291d3386544980b5",
+      "verified": true
+    }
+  ],
+  "issues": [
+    {
+      "severity": "ACCEPTED_LIMITATION",
+      "issue": "Daily-feed coverage and seven-day monitoring persistence are simulated, not verified live availability.",
+      "handling": "Keep scenarios separate; preregister the zero carry policy before a controlled benchmark."
+    },
+    {
+      "severity": "ACCEPTED_LIMITATION",
+      "issue": "Actual publication timestamps, timezone, root-cause adjudication and status transition history are unknown.",
+      "handling": "Use declared monthly release dates; tickets/uptime remain monthly; no operational-readiness claim."
+    },
+    {
+      "severity": "ACCEPTED_LIMITATION",
+      "issue": "Early source totals disagree with network summaries.",
+      "handling": "Evaluate February onward; quantify lookback exposure and supply the no-early-history sensitivity configuration."
+    },
+    {
+      "severity": "ACCEPTED_LIMITATION",
+      "issue": "Inferred zeros, including after-last-observation zeros, are not independently verified.",
+      "handling": "Preserve the baseline, provide conservative label sensitivity and use shared evaluation keys."
+    },
+    {
+      "severity": "ACCEPTED_LIMITATION",
+      "issue": "Independent registry completeness is an export-population assumption, not proof of the live fleet.",
+      "handling": "Audit all source rows/counts; preserve registry_reliable=false sensitivity and label presumed inactivity only."
+    },
+    {
+      "severity": "ACCEPTED_LIMITATION",
+      "issue": "A trailing 30-day training duration may have no published labels at an origin.",
+      "handling": "Loader rejects empty fits; explicitly select a viable training duration such as 90 days or all available training. Do not widen silently."
+    },
+    {
+      "severity": "RECOMMENDED",
+      "issue": "Existing V1 model loaders bypass V2.1 controls.",
+      "handling": "Integrate only model_data_v21; use common keys and train-only transforms before an official benchmark."
+    },
+    {
+      "severity": "RECOMMENDED",
+      "issue": "Some known candidates have inadequate session history.",
+      "handling": "Report fallback rows and choose an explicit fallback policy without filtering by future ground truth."
+    },
+    {
+      "severity": "RECOMMENDED",
+      "issue": "A controlled benchmark still requires a preregistered experimental protocol.",
+      "handling": "Lock scenario, session window, training duration, fit origins, target policy and shared evaluation keys; do not tune on test scores."
+    }
+  ],
+  "validation_sha256": "c2ef0679a9fcabc6b7d4f2cd1b4d8dfb5cf7a67680c4faffa36fea40b400b7f2",
+  "tests_sha256": "9ab52b4b4793fbd1014d02a6906a9802f5687d00840c86b56bb7c4fccf7b263f"
+}

@@ -9,14 +9,23 @@ env/
 .env
 .env.*
 !.env.example
-# Original sources and regenerable session-level data
+# Raw data
 data/raw/*
 !data/raw/README.md
+!data/raw/*.xlsx
+!data/raw/*.csv
+
+# Processed data
 data/processed/*
 !data/processed/README.md
+
+# V1 baseline
 !data/processed/daily_panel.csv.gz
 !data/processed/registry_monthly.csv
-# Local team assignment
+
+# V2 frozen dataset
+!data/processed/lifecycle_v2_1/
+!data/processed/lifecycle_v2_1/**# Local team assignment
 /docs/ChargeCast_Progress_and_Team_Assignments.docx
 # Model artifacts
 *.pkl
@@ -36,3 +45,25 @@ Thumbs.db
 /reports/poisson_validation/
 outputs/
 outputs_test/
+
+# V2 record-level audits (can be large)
+/reports/lifecycle_v2/excluded_records.csv
+/reports/lifecycle_v2/registry_conflicts.csv
+/reports/lifecycle_v2/timestamp_month_mismatches.csv
+/reports/lifecycle_v2/outside_panel_records.csv
+/reports/lifecycle_v2/v1_profiles.csv
+
+# Four-source V2 local dependencies, archives and large row-level audits
+.audit_deps/
+/chargecast*_audit*.zip
+/chargecast_raw_data.zip
+/reports/lifecycle_v2/*.csv.gz
+/reports/lifecycle_v2/tickets_quarantined.csv
+/reports/lifecycle_v2/unmatched_ticket_devices.csv
+
+# V2.1 freeze and regenerable row-level audits
+/chargecast_v2_1_final_audit*.zip
+/reports/lifecycle_v2_1/excluded_records.csv
+/reports/lifecycle_v2_1/*.csv.gz
+/reports/lifecycle_v2_1/tickets_quarantined.csv
+/reports/lifecycle_v2_1/unmatched_ticket_devices.csv

@@ -1,0 +1,417 @@
+local_authority,tickets_raised,power_drawn_kwh,sessions,unit_count,average,source_row,source_file,report_month
+Aberdeen,54,39467.087999999916,2013,84,100.0,2,CPS-CP-Report-September-2025.xlsx,2025-09
+Aberdeenshire,70,48275.60800000002,2207,121,99.9998659057658,3,CPS-CP-Report-September-2025.xlsx,2025-09
+Angus,37,24906.59999999997,1227,60,100.0,4,CPS-CP-Report-September-2025.xlsx,2025-09
+Argyll and Bute,110,40507.336000000054,1856,77,99.36577073300307,5,CPS-CP-Report-September-2025.xlsx,2025-09
+City of Edinburgh,119,100314.75699999994,6058,173,99.64178772216609,6,CPS-CP-Report-September-2025.xlsx,2025-09
+Clackmannanshire,4,9727.011000000008,461,39,100.0,7,CPS-CP-Report-September-2025.xlsx,2025-09
+Comhairle Nan Eilean Siar,33,9514.556000000004,538,44,99.99957896864159,8,CPS-CP-Report-September-2025.xlsx,2025-09
+Dumfries and Galloway,59,51089.98199999996,1981,216,99.99979590739022,9,CPS-CP-Report-September-2025.xlsx,2025-09
+Dundee,51,65861.17099999984,3361,120,99.94366202629388,10,CPS-CP-Report-September-2025.xlsx,2025-09
+East Ayrshire,40,55892.4930000001,2432,76,100.0,11,CPS-CP-Report-September-2025.xlsx,2025-09
+East Dunbartonshire,16,9441.643000000002,823,21,99.99732226536351,12,CPS-CP-Report-September-2025.xlsx,2025-09
+East Lothian,1,1508.2459999999999,80,10,100.0,13,CPS-CP-Report-September-2025.xlsx,2025-09
+East Renfrewshire,20,8508.972999999996,436,22,100.0,14,CPS-CP-Report-September-2025.xlsx,2025-09
+Falkirk,39,48116.18999999993,2247,102,99.8819390187557,15,CPS-CP-Report-September-2025.xlsx,2025-09
+Fife,93,64993.9749999999,2912,120,99.66323406623991,16,CPS-CP-Report-September-2025.xlsx,2025-09
+Glasgow City,96,88595.85399999989,4484,232,99.9997996119449,17,CPS-CP-Report-September-2025.xlsx,2025-09
+Highland,150,83505.89700000008,4117,191,99.94325244975938,18,CPS-CP-Report-September-2025.xlsx,2025-09
+Inverclyde,10,7294.15,404,30,100.0,19,CPS-CP-Report-September-2025.xlsx,2025-09
+Midlothian,35,23575.50400000001,1140,61,99.99600806636923,20,CPS-CP-Report-September-2025.xlsx,2025-09
+Moray,27,22483.57,1007,38,99.99969480447344,21,CPS-CP-Report-September-2025.xlsx,2025-09
+North Ayrshire,43,24559.767000000007,1040,61,99.06147764406633,22,CPS-CP-Report-September-2025.xlsx,2025-09
+North Lanarkshire,76,56391.45100000003,2457,137,99.9980490502466,23,CPS-CP-Report-September-2025.xlsx,2025-09
+Orkney Islands,15,10641.574000000002,643,33,99.99977681709939,24,CPS-CP-Report-September-2025.xlsx,2025-09
+Perth and Kinross,74,55536.60999999999,2728,87,99.99880033013048,25,CPS-CP-Report-September-2025.xlsx,2025-09
+Renfrewshire,60,44151.469999999994,2280,89,98.93982095071262,26,CPS-CP-Report-September-2025.xlsx,2025-09
+Scottish Borders,86,30432.013000000028,1520,50,99.25648800454239,27,CPS-CP-Report-September-2025.xlsx,2025-09
+Shetland Islands,19,10164.759999999997,451,35,99.92391361880063,28,CPS-CP-Report-September-2025.xlsx,2025-09
+South Ayrshire,45,23755.082000000013,1031,45,99.97129500010244,29,CPS-CP-Report-September-2025.xlsx,2025-09
+South Lanarkshire,89,64859.23600000007,2909,170,99.99971353464616,30,CPS-CP-Report-September-2025.xlsx,2025-09
+Stirling,71,58627.31500000006,3032,153,99.99978603735593,31,CPS-CP-Report-September-2025.xlsx,2025-09
+West Dunbartonshire,27,20999.789999999986,932,30,93.98457870493819,32,CPS-CP-Report-September-2025.xlsx,2025-09
+West Lothian,39,21494.03200000001,1156,57,99.9978276516395,33,CPS-CP-Report-September-2025.xlsx,2025-09
+Aberdeen,45,77459.35800000001,3615,84,100.0,2,Network-Performane-Summary-October-2025.xlsx,2025-10
+Aberdeenshire,69,89584.31900000009,4015,120,99.99992498694628,3,Network-Performane-Summary-October-2025.xlsx,2025-10
+Angus,25,54603.27899999987,2598,60,100.0,4,Network-Performane-Summary-October-2025.xlsx,2025-10
+Argyll and Bute,99,69024.95900000002,3067,76,100.0,5,Network-Performane-Summary-October-2025.xlsx,2025-10
+City of Edinburgh,178,173599.24100000033,10079,173,99.82419435586499,6,Network-Performane-Summary-October-2025.xlsx,2025-10
+Clackmannanshire,16,20747.160999999996,879,39,100.0,7,Network-Performane-Summary-October-2025.xlsx,2025-10
+Comhairle Nan Eilean Siar,13,20081.958000000013,913,44,100.0,8,Network-Performane-Summary-October-2025.xlsx,2025-10
+Dumfries and Galloway,46,93342.33500000015,3495,216,99.99998961733655,9,Network-Performane-Summary-October-2025.xlsx,2025-10
+Dundee,36,154244.376,6948,120,99.99998039630823,10,Network-Performane-Summary-October-2025.xlsx,2025-10
+East Ayrshire,56,85787.32100000019,3771,76,100.0,11,Network-Performane-Summary-October-2025.xlsx,2025-10
+East Dunbartonshire,21,20541.533000000007,1169,21,99.99562736873635,12,Network-Performane-Summary-October-2025.xlsx,2025-10
+East Lothian,3,2385.5120000000006,143,10,100.0,13,Network-Performane-Summary-October-2025.xlsx,2025-10
+East Renfrewshire,21,12936.344999999998,601,22,100.0,14,Network-Performane-Summary-October-2025.xlsx,2025-10
+Falkirk,38,106048.76899999983,4592,102,100.0,15,Network-Performane-Summary-October-2025.xlsx,2025-10
+Fife,105,101194.90699999993,4507,120,99.47401433691756,16,Network-Performane-Summary-October-2025.xlsx,2025-10
+Glasgow City,97,138911.84700000056,6630,232,100.0,17,Network-Performane-Summary-October-2025.xlsx,2025-10
+Highland,162,218777.79399999915,9844,191,99.99995027307656,18,Network-Performane-Summary-October-2025.xlsx,2025-10
+Inverclyde,3,14150.024,673,30,100.0,19,Network-Performane-Summary-October-2025.xlsx,2025-10
+Midlothian,31,35530.79899999997,1604,61,99.96823469339054,20,Network-Performane-Summary-October-2025.xlsx,2025-10
+Moray,24,47430.24299999988,1999,38,100.0,21,Network-Performane-Summary-October-2025.xlsx,2025-10
+North Ayrshire,37,47928.76399999999,2095,61,100.0,22,Network-Performane-Summary-October-2025.xlsx,2025-10
+North Lanarkshire,72,112111.29800000024,4847,137,100.0,23,Network-Performane-Summary-October-2025.xlsx,2025-10
+Orkney Islands,16,15917.002999999995,1001,33,100.0,24,Network-Performane-Summary-October-2025.xlsx,2025-10
+Perth and Kinross,89,131403.63900000026,6125,87,100.0,25,Network-Performane-Summary-October-2025.xlsx,2025-10
+Renfrewshire,72,69450.89500000009,3385,89,100.0,26,Network-Performane-Summary-October-2025.xlsx,2025-10
+Scottish Borders,66,53673.8089999999,2656,50,99.99459217962585,27,Network-Performane-Summary-October-2025.xlsx,2025-10
+Shetland Islands,12,15003.496999999992,631,35,100.0,28,Network-Performane-Summary-October-2025.xlsx,2025-10
+South Ayrshire,55,39212.295000000006,1696,45,99.99995012630514,29,Network-Performane-Summary-October-2025.xlsx,2025-10
+South Lanarkshire,94,135556.5549999999,5798,170,100.0,30,Network-Performane-Summary-October-2025.xlsx,2025-10
+Stirling,71,85426.58099999998,4479,153,100.0,31,Network-Performane-Summary-October-2025.xlsx,2025-10
+West Dunbartonshire,36,34715.70600000004,1566,30,94.00922316507764,32,Network-Performane-Summary-October-2025.xlsx,2025-10
+West Lothian,40,51238.19399999994,2488,57,100.0,33,Network-Performane-Summary-October-2025.xlsx,2025-10
+Aberdeen,69,63286.140000000014,2887,69,100.0,2,Network-Performance-Summary-November-2025.xlsx,2025-11
+Aberdeenshire,79,77813.10099999994,3424,115,99.99991890836807,3,Network-Performance-Summary-November-2025.xlsx,2025-11
+Angus,27,57834.861000000084,2785,60,99.99992085502568,4,Network-Performance-Summary-November-2025.xlsx,2025-11
+Argyll and Bute,61,57667.84200000007,2637,75,99.38982867964353,5,Network-Performance-Summary-November-2025.xlsx,2025-11
+City of Edinburgh,181,179458.06699999957,10427,171,99.99616809883973,6,Network-Performance-Summary-November-2025.xlsx,2025-11
+Clackmannanshire,14,26679.997000000036,1031,39,99.99993614964481,7,Network-Performance-Summary-November-2025.xlsx,2025-11
+Comhairle Nan Eilean Siar,18,16757.991999999995,720,41,100.0,8,Network-Performance-Summary-November-2025.xlsx,2025-11
+Dumfries and Galloway,52,79195.35600000023,3395,216,99.79412976728102,9,Network-Performance-Summary-November-2025.xlsx,2025-11
+Dundee,24,106699.87200000025,4895,119,100.0,10,Network-Performance-Summary-November-2025.xlsx,2025-11
+East Ayrshire,41,92917.9179999999,3961,76,99.99037362871653,11,Network-Performance-Summary-November-2025.xlsx,2025-11
+East Dunbartonshire,20,18566.442999999977,1105,21,100.0,12,Network-Performance-Summary-November-2025.xlsx,2025-11
+East Lothian,2,3057.9340000000007,154,10,100.0,13,Network-Performance-Summary-November-2025.xlsx,2025-11
+East Renfrewshire,18,16168.026999999995,718,22,100.0,14,Network-Performance-Summary-November-2025.xlsx,2025-11
+Falkirk,47,118775.73800000023,5053,102,99.99996763848301,15,Network-Performance-Summary-November-2025.xlsx,2025-11
+Fife,93,107170.79300000022,4672,119,99.46736628862986,16,Network-Performance-Summary-November-2025.xlsx,2025-11
+Glasgow City,136,146680.93600000034,6949,232,99.95011572236214,17,Network-Performance-Summary-November-2025.xlsx,2025-11
+Highland,118,135819.58700000038,6436,189,99.99975435628747,18,Network-Performance-Summary-November-2025.xlsx,2025-11
+Inverclyde,12,16607.740999999998,733,29,100.0,19,Network-Performance-Summary-November-2025.xlsx,2025-11
+Midlothian,32,39634.697000000015,1751,59,100.0,20,Network-Performance-Summary-November-2025.xlsx,2025-11
+Moray,23,44792.556999999884,1927,38,99.96484560300931,21,Network-Performance-Summary-November-2025.xlsx,2025-11
+North Ayrshire,54,49931.88200000009,2112,58,99.65551211175983,22,Network-Performance-Summary-November-2025.xlsx,2025-11
+North Lanarkshire,93,117019.67899999979,5009,137,99.88715684736245,23,Network-Performance-Summary-November-2025.xlsx,2025-11
+Orkney Islands,16,17935.358999999997,1096,33,99.99992942936586,24,Network-Performance-Summary-November-2025.xlsx,2025-11
+Perth and Kinross,102,121142.49200000022,5521,87,99.9992743180857,25,Network-Performance-Summary-November-2025.xlsx,2025-11
+Renfrewshire,58,76268.33200000018,3687,85,98.21797118978793,26,Network-Performance-Summary-November-2025.xlsx,2025-11
+Scottish Borders,60,53062.07099999994,2515,50,100.0,27,Network-Performance-Summary-November-2025.xlsx,2025-11
+Shetland Islands,7,18088.27700000001,705,35,99.9837555946055,28,Network-Performance-Summary-November-2025.xlsx,2025-11
+South Ayrshire,34,35825.551000000014,1558,44,99.99779349911077,29,Network-Performance-Summary-November-2025.xlsx,2025-11
+South Lanarkshire,97,139789.67799999993,5893,170,99.93996277533958,30,Network-Performance-Summary-November-2025.xlsx,2025-11
+Stirling,64,91339.67300000018,4681,152,99.99978636808657,31,Network-Performance-Summary-November-2025.xlsx,2025-11
+West Dunbartonshire,48,37546.52600000002,1693,28,97.43753107724511,32,Network-Performance-Summary-November-2025.xlsx,2025-11
+West Lothian,35,55143.325999999935,2709,57,99.99918148285117,33,Network-Performance-Summary-November-2025.xlsx,2025-11
+Aberdeen,35,43690.69300000005,2039,65,100.0,2,Network-Performance-Summary-December-2025.xlsx,2025-12
+Aberdeenshire,76,82859.44399999978,3709,114,99.99978178269718,3,Network-Performance-Summary-December-2025.xlsx,2025-12
+Angus,39,57929.809000000045,2703,60,99.98694538852287,4,Network-Performance-Summary-December-2025.xlsx,2025-12
+Argyll and Bute,39,54231.410000000054,2407,70,99.67495060259152,5,Network-Performance-Summary-December-2025.xlsx,2025-12
+City of Edinburgh,152,188160.13299999962,10620,171,99.80252038278353,6,Network-Performance-Summary-December-2025.xlsx,2025-12
+Clackmannanshire,18,24461.20599999998,983,39,100.0,7,Network-Performance-Summary-December-2025.xlsx,2025-12
+Comhairle Nan Eilean Siar,12,13304.817000000001,563,41,100.0,8,Network-Performance-Summary-December-2025.xlsx,2025-12
+Dumfries and Galloway,46,68683.72699999994,2861,215,99.63107510921552,9,Network-Performance-Summary-December-2025.xlsx,2025-12
+Dundee,12,13442.409999999996,657,33,100.0,10,Network-Performance-Summary-December-2025.xlsx,2025-12
+East Ayrshire,46,93348.61899999976,3841,76,99.89041878078481,11,Network-Performance-Summary-December-2025.xlsx,2025-12
+East Dunbartonshire,16,18944.98500000003,1086,21,99.98371265697998,12,Network-Performance-Summary-December-2025.xlsx,2025-12
+East Lothian,3,2582.8590000000004,137,10,100.0,13,Network-Performance-Summary-December-2025.xlsx,2025-12
+East Renfrewshire,24,15452.95399999999,761,22,100.0,14,Network-Performance-Summary-December-2025.xlsx,2025-12
+Falkirk,28,118187.61499999995,4980,102,99.99411067877799,15,Network-Performance-Summary-December-2025.xlsx,2025-12
+Fife,74,107062.08200000015,4564,118,99.5015189651369,16,Network-Performance-Summary-December-2025.xlsx,2025-12
+Glasgow City,94,140552.5560000001,6512,232,99.95628297642395,17,Network-Performance-Summary-December-2025.xlsx,2025-12
+Highland,107,107204.03500000006,4541,168,99.97859687257265,18,Network-Performance-Summary-December-2025.xlsx,2025-12
+Inverclyde,10,14374.148000000005,591,29,100.0,19,Network-Performance-Summary-December-2025.xlsx,2025-12
+Midlothian,32,38765.816999999966,1765,59,99.91605522276946,20,Network-Performance-Summary-December-2025.xlsx,2025-12
+Moray,18,44980.82099999996,1891,38,99.99982128900665,21,Network-Performance-Summary-December-2025.xlsx,2025-12
+North Ayrshire,32,48134.69799999993,2013,58,99.80914895077697,22,Network-Performance-Summary-December-2025.xlsx,2025-12
+North Lanarkshire,65,122776.43899999981,5090,136,99.83062214241517,23,Network-Performance-Summary-December-2025.xlsx,2025-12
+Orkney Islands,12,16830.804,976,33,99.99816649825614,24,Network-Performance-Summary-December-2025.xlsx,2025-12
+Perth and Kinross,90,113604.77800000012,5240,87,99.98997542318448,25,Network-Performance-Summary-December-2025.xlsx,2025-12
+Renfrewshire,66,73770.27200000016,3674,85,98.31886183557855,26,Network-Performance-Summary-December-2025.xlsx,2025-12
+Scottish Borders,61,55101.93299999984,2496,49,99.99409892577549,27,Network-Performance-Summary-December-2025.xlsx,2025-12
+Shetland Islands,15,16061.433000000006,626,34,99.99208261527053,28,Network-Performance-Summary-December-2025.xlsx,2025-12
+South Ayrshire,49,35030.76699999997,1441,43,99.99356008102899,29,Network-Performance-Summary-December-2025.xlsx,2025-12
+South Lanarkshire,79,142312.80699999997,5782,170,99.99108636129847,30,Network-Performance-Summary-December-2025.xlsx,2025-12
+Stirling,72,92411.80900000023,4711,152,99.99998525858216,31,Network-Performance-Summary-December-2025.xlsx,2025-12
+West Dunbartonshire,47,36075.12100000005,1584,27,97.16930961474307,32,Network-Performance-Summary-December-2025.xlsx,2025-12
+West Lothian,36,47752.084999999934,2430,56,99.99983962582132,33,Network-Performance-Summary-December-2025.xlsx,2025-12
+Aberdeen,26,31859.0,1511,57,99.99,2,Network-Performance-Summary-January-2026.xlsx,2026-01
+Aberdeenshire,37,55218.0,2336,113,99.98,3,Network-Performance-Summary-January-2026.xlsx,2026-01
+Angus,21,54482.0,2499,60,96.72,4,Network-Performance-Summary-January-2026.xlsx,2026-01
+Argyll and Bute,40,47789.0,2235,63,99.42,5,Network-Performance-Summary-January-2026.xlsx,2026-01
+City of Edinburgh,193,186898.0,10856,168,98.91,6,Network-Performance-Summary-January-2026.xlsx,2026-01
+Clackmannanshire,16,26640.0,1045,39,98.17,7,Network-Performance-Summary-January-2026.xlsx,2026-01
+Comhairle Nan Eilean Siar,17,12475.0,557,41,93.17,8,Network-Performance-Summary-January-2026.xlsx,2026-01
+Dumfries and Galloway,27,65081.0,2659,179,99.42,9,Network-Performance-Summary-January-2026.xlsx,2026-01
+Dundee,13,18939.0,849,33,97.03,10,Network-Performance-Summary-January-2026.xlsx,2026-01
+East Ayrshire,55,89935.0,3768,75,99.93,11,Network-Performance-Summary-January-2026.xlsx,2026-01
+East Dunbartonshire,10,17449.0,1086,20,99.18,12,Network-Performance-Summary-January-2026.xlsx,2026-01
+East Lothian,1,1915.0,122,10,100.0,13,Network-Performance-Summary-January-2026.xlsx,2026-01
+East Renfrewshire,15,18393.0,790,22,96.22,14,Network-Performance-Summary-January-2026.xlsx,2026-01
+Falkirk,34,125143.0,5265,101,98.96,15,Network-Performance-Summary-January-2026.xlsx,2026-01
+Fife,90,111475.0,4734,119,99.49,16,Network-Performance-Summary-January-2026.xlsx,2026-01
+Glasgow City,129,145537.0,6758,231,99.23,17,Network-Performance-Summary-January-2026.xlsx,2026-01
+Highland,87,66514.0,3016,144,99.24,18,Network-Performance-Summary-January-2026.xlsx,2026-01
+Inverclyde,6,15251.0,736,29,100.0,19,Network-Performance-Summary-January-2026.xlsx,2026-01
+Midlothian,28,45898.0,1996,59,99.98,20,Network-Performance-Summary-January-2026.xlsx,2026-01
+Moray,14,34492.0,1483,37,99.16,21,Network-Performance-Summary-January-2026.xlsx,2026-01
+North Ayrshire,33,44530.0,1962,58,99.24,22,Network-Performance-Summary-January-2026.xlsx,2026-01
+North Lanarkshire,79,117462.0,5039,136,98.8,23,Network-Performance-Summary-January-2026.xlsx,2026-01
+Orkney Islands,17,13807.0,753,33,100.0,24,Network-Performance-Summary-January-2026.xlsx,2026-01
+Perth and Kinross,76,93591.0,4447,87,96.9,25,Network-Performance-Summary-January-2026.xlsx,2026-01
+Renfrewshire,59,79199.0,3775,85,99.24,26,Network-Performance-Summary-January-2026.xlsx,2026-01
+Scottish Borders,56,50058.0,2324,49,99.99,27,Network-Performance-Summary-January-2026.xlsx,2026-01
+Shetland Islands,12,13491.0,545,33,99.94,28,Network-Performance-Summary-January-2026.xlsx,2026-01
+South Ayrshire,59,32867.0,1441,43,97.75,29,Network-Performance-Summary-January-2026.xlsx,2026-01
+South Lanarkshire,98,141073.0,5857,170,98.37,30,Network-Performance-Summary-January-2026.xlsx,2026-01
+Stirling,71,102587.0,4802,152,99.96,31,Network-Performance-Summary-January-2026.xlsx,2026-01
+West Dunbartonshire,28,37665.0,1476,27,94.28,32,Network-Performance-Summary-January-2026.xlsx,2026-01
+West Lothian,35,43588.0,2221,56,100.0,33,Network-Performance-Summary-January-2026.xlsx,2026-01
+Aberdeenshire,24,30757.199000000044,1351,113,100.0,2,Network-Performance-Summary-February-2026.xlsx,2026-02
+Dundee,11,17176.53100000001,865,33,100.0,3,Network-Performance-Summary-February-2026.xlsx,2026-02
+East Lothian,1,2021.6109999999994,103,10,100.0,4,Network-Performance-Summary-February-2026.xlsx,2026-02
+Orkney Islands,2,14266.069000000001,797,33,100.0,5,Network-Performance-Summary-February-2026.xlsx,2026-02
+Aberdeen,36,28065.821999999967,1397,57,99.99,6,Network-Performance-Summary-February-2026.xlsx,2026-02
+City of Edinburgh,123,167080.04299999983,9561,165,99.99,7,Network-Performance-Summary-February-2026.xlsx,2026-02
+East Dunbartonshire,9,17006.44799999999,1131,23,99.99,8,Network-Performance-Summary-February-2026.xlsx,2026-02
+Moray,16,19386.696999999993,923,37,99.99,9,Network-Performance-Summary-February-2026.xlsx,2026-02
+Renfrewshire,72,69839.28099999997,3364,85,99.99,10,Network-Performance-Summary-February-2026.xlsx,2026-02
+Scottish Borders,26,42316.184000000045,2269,49,99.99,11,Network-Performance-Summary-February-2026.xlsx,2026-02
+Stirling,61,93061.39099999995,4425,152,99.98,12,Network-Performance-Summary-February-2026.xlsx,2026-02
+East Renfrewshire,10,13435.770000000002,632,22,99.97,13,Network-Performance-Summary-February-2026.xlsx,2026-02
+East Ayrshire,43,76764.43699999993,3336,75,99.94,14,Network-Performance-Summary-February-2026.xlsx,2026-02
+Shetland Islands,1,16019.663000000006,647,33,99.88,15,Network-Performance-Summary-February-2026.xlsx,2026-02
+Dumfries and Galloway,58,66507.33499999988,2835,178,99.83,16,Network-Performance-Summary-February-2026.xlsx,2026-02
+Argyll and Bute,23,46578.5,2166,62,99.82,17,Network-Performance-Summary-February-2026.xlsx,2026-02
+Midlothian,25,35525.028,1583,59,99.77,18,Network-Performance-Summary-February-2026.xlsx,2026-02
+South Ayrshire,22,31615.48999999998,1369,43,99.73,19,Network-Performance-Summary-February-2026.xlsx,2026-02
+Highland,52,43475.286999999924,2011,141,99.44,20,Network-Performance-Summary-February-2026.xlsx,2026-02
+Fife,60,100242.77400000021,4463,118,99.38,21,Network-Performance-Summary-February-2026.xlsx,2026-02
+West Lothian,18,39826.50799999993,2006,57,99.28,22,Network-Performance-Summary-February-2026.xlsx,2026-02
+Glasgow City,83,132618.79899999994,6320,231,99.11,23,Network-Performance-Summary-February-2026.xlsx,2026-02
+North Lanarkshire,65,100307.3550000001,4397,136,99.05,24,Network-Performance-Summary-February-2026.xlsx,2026-02
+North Ayrshire,17,41941.891999999985,1757,58,98.96,25,Network-Performance-Summary-February-2026.xlsx,2026-02
+Falkirk,39,98159.88900000005,4153,101,98.93,26,Network-Performance-Summary-February-2026.xlsx,2026-02
+Perth and Kinross,62,102417.04699999964,4886,86,98.58,27,Network-Performance-Summary-February-2026.xlsx,2026-02
+South Lanarkshire,69,125497.54999999989,5234,170,98.21,28,Network-Performance-Summary-February-2026.xlsx,2026-02
+Clackmannanshire,15,25040.530000000006,1017,39,97.75,29,Network-Performance-Summary-February-2026.xlsx,2026-02
+Angus,20,45367.80300000005,2288,60,97.31,30,Network-Performance-Summary-February-2026.xlsx,2026-02
+West Dunbartonshire,32,35566.79599999995,1395,27,97.29,31,Network-Performance-Summary-February-2026.xlsx,2026-02
+Comhairle Nan Eilean Siar,9,15640.786000000013,698,41,96.34,32,Network-Performance-Summary-February-2026.xlsx,2026-02
+Inverclyde,11,13643.321000000005,605,29,93.79,33,Network-Performance-Summary-February-2026.xlsx,2026-02
+Aberdeen,9,17848.0,907,34,100.0,2,Network-Performance-Summary-March-2026.xlsx,2026-03
+Aberdeenshire,19,22322.0,998,67,100.0,3,Network-Performance-Summary-March-2026.xlsx,2026-03
+Dundee,13,18260.0,868,30,100.0,4,Network-Performance-Summary-March-2026.xlsx,2026-03
+East Ayrshire,38,82659.0,3607,73,100.0,5,Network-Performance-Summary-March-2026.xlsx,2026-03
+East Lothian,3,1893.0,110,8,100.0,6,Network-Performance-Summary-March-2026.xlsx,2026-03
+Moray,21,16169.0,815,21,100.0,7,Network-Performance-Summary-March-2026.xlsx,2026-03
+Shetland Islands,6,3121.0,139,33,100.0,8,Network-Performance-Summary-March-2026.xlsx,2026-03
+South Ayrshire,36,34365.0,1525,43,100.0,9,Network-Performance-Summary-March-2026.xlsx,2026-03
+City of Edinburgh,73,126886.0,7599,164,99.99,10,Network-Performance-Summary-March-2026.xlsx,2026-03
+Renfrewshire,32,54546.0,2660,82,99.99,11,Network-Performance-Summary-March-2026.xlsx,2026-03
+Scottish Borders,41,44893.0,2417,47,99.99,12,Network-Performance-Summary-March-2026.xlsx,2026-03
+East Renfrewshire,21,11293.0,632,22,99.97,13,Network-Performance-Summary-March-2026.xlsx,2026-03
+Orkney Islands,8,11124.0,668,33,99.97,14,Network-Performance-Summary-March-2026.xlsx,2026-03
+Stirling,90,97406.0,4820,144,99.96,15,Network-Performance-Summary-March-2026.xlsx,2026-03
+Midlothian,15,39231.0,1774,59,99.65,16,Network-Performance-Summary-March-2026.xlsx,2026-03
+Argyll and Bute,19,10214.0,550,49,99.41,17,Network-Performance-Summary-March-2026.xlsx,2026-03
+Dumfries and Galloway,38,71428.0,3027,174,99.26,18,Network-Performance-Summary-March-2026.xlsx,2026-03
+East Dunbartonshire,12,18704.0,1301,23,99.19,19,Network-Performance-Summary-March-2026.xlsx,2026-03
+North Ayrshire,38,44588.0,1872,56,99.08,20,Network-Performance-Summary-March-2026.xlsx,2026-03
+Glasgow City,101,132810.0,6590,231,98.93,21,Network-Performance-Summary-March-2026.xlsx,2026-03
+Highland,41,40745.0,1754,86,98.9,22,Network-Performance-Summary-March-2026.xlsx,2026-03
+Falkirk,47,87248.0,3844,87,98.8,23,Network-Performance-Summary-March-2026.xlsx,2026-03
+North Lanarkshire,69,101103.0,4540,136,98.64,24,Network-Performance-Summary-March-2026.xlsx,2026-03
+Perth and Kinross,66,97127.0,4796,81,98.64,25,Network-Performance-Summary-March-2026.xlsx,2026-03
+West Lothian,23,38102.0,1982,57,98.35,26,Network-Performance-Summary-March-2026.xlsx,2026-03
+Fife,89,106448.0,4761,118,98.34,27,Network-Performance-Summary-March-2026.xlsx,2026-03
+Inverclyde,12,14909.0,650,29,98.2,28,Network-Performance-Summary-March-2026.xlsx,2026-03
+Clackmannanshire,12,25555.0,1027,38,97.83,29,Network-Performance-Summary-March-2026.xlsx,2026-03
+South Lanarkshire,65,132476.0,5639,169,97.79,30,Network-Performance-Summary-March-2026.xlsx,2026-03
+Comhairle Nan Eilean Siar,6,4672.0,221,39,97.74,31,Network-Performance-Summary-March-2026.xlsx,2026-03
+Angus,19,44430.0,2194,55,97.31,32,Network-Performance-Summary-March-2026.xlsx,2026-03
+West Dunbartonshire,34,38786.0,1477,22,96.51,33,Network-Performance-Summary-March-2026.xlsx,2026-03
+Comhairle Nan Eilean Siar,7,1602.6499999999994,86,13,100.0,2,Network-Performance-Summary-April-2026.xlsx,2026-04
+East Renfrewshire,8,10302.233999999997,577,22,100.0,3,Network-Performance-Summary-April-2026.xlsx,2026-04
+Midlothian,13,35190.40699999997,1663,58,100.0,4,Network-Performance-Summary-April-2026.xlsx,2026-04
+Shetland Islands,5,2061.35,108,10,100.0,5,Network-Performance-Summary-April-2026.xlsx,2026-04
+Aberdeen,18,10798.96300000001,550,28,100.0,6,Network-Performance-Summary-April-2026.xlsx,2026-04
+East Lothian,1,1566.4599999999996,116,8,100.0,7,Network-Performance-Summary-April-2026.xlsx,2026-04
+Orkney Islands,9,9275.015,559,19,100.0,8,Network-Performance-Summary-April-2026.xlsx,2026-04
+Dundee,7,16283.662000000004,718,30,100.0,9,Network-Performance-Summary-April-2026.xlsx,2026-04
+East Dunbartonshire,8,20452.293000000005,1057,20,100.0,10,Network-Performance-Summary-April-2026.xlsx,2026-04
+Inverclyde,5,12396.47899999999,563,29,99.99,11,Network-Performance-Summary-April-2026.xlsx,2026-04
+Aberdeenshire,22,19549.579000000012,780,52,99.99,12,Network-Performance-Summary-April-2026.xlsx,2026-04
+Perth and Kinross,63,103098.04800000005,5471,80,99.98,13,Network-Performance-Summary-April-2026.xlsx,2026-04
+Scottish Borders,35,43552.63400000001,2222,41,99.98,14,Network-Performance-Summary-April-2026.xlsx,2026-04
+Stirling,49,89634.1339999998,4466,144,99.96,15,Network-Performance-Summary-April-2026.xlsx,2026-04
+East Ayrshire,41,66623.49599999996,3098,72,99.95,16,Network-Performance-Summary-April-2026.xlsx,2026-04
+Argyll and Bute,22,6263.307000000002,381,25,99.94,17,Network-Performance-Summary-April-2026.xlsx,2026-04
+City of Edinburgh,62,70064.59000000007,3523,67,99.94,18,Network-Performance-Summary-April-2026.xlsx,2026-04
+Highland,54,41141.02800000001,1855,76,99.85,19,Network-Performance-Summary-April-2026.xlsx,2026-04
+Moray,28,16121.986,866,21,99.62,20,Network-Performance-Summary-April-2026.xlsx,2026-04
+Glasgow City,94,116878.41599999982,5869,231,99.47,21,Network-Performance-Summary-April-2026.xlsx,2026-04
+Fife,113,105729.85399999974,4795,118,99.39,22,Network-Performance-Summary-April-2026.xlsx,2026-04
+Renfrewshire,31,46740.97300000009,2291,71,99.25,23,Network-Performance-Summary-April-2026.xlsx,2026-04
+South Ayrshire,43,34028.46899999996,1576,43,98.77,24,Network-Performance-Summary-April-2026.xlsx,2026-04
+North Ayrshire,28,46246.48599999993,1981,54,98.63,25,Network-Performance-Summary-April-2026.xlsx,2026-04
+Falkirk,20,75805.74699999976,3493,87,98.62,26,Network-Performance-Summary-April-2026.xlsx,2026-04
+Dumfries and Galloway,55,82468.13800000002,3554,173,98.57,27,Network-Performance-Summary-April-2026.xlsx,2026-04
+North Lanarkshire,53,85212.20999999969,3987,136,98.33,28,Network-Performance-Summary-April-2026.xlsx,2026-04
+Angus,23,45248.58300000012,2269,55,98.14,29,Network-Performance-Summary-April-2026.xlsx,2026-04
+Clackmannanshire,15,21701.263000000017,923,38,97.94,30,Network-Performance-Summary-April-2026.xlsx,2026-04
+West Lothian,19,34362.69200000005,1739,51,97.92,31,Network-Performance-Summary-April-2026.xlsx,2026-04
+South Lanarkshire,67,117346.83200000011,5259,169,97.51,32,Network-Performance-Summary-April-2026.xlsx,2026-04
+West Dunbartonshire,23,32292.20200000001,1458,22,96.74,33,Network-Performance-Summary-April-2026.xlsx,2026-04
+Aberdeen,4,8512.133000000002,483,28,100.0,2,Network-Performance-Summary-May-2026.xlsx,2026-05
+Aberdeenshire,8,14346.518000000002,596,47,100.0,3,Network-Performance-Summary-May-2026.xlsx,2026-05
+Dundee,7,13432.025000000001,591,23,100.0,4,Network-Performance-Summary-May-2026.xlsx,2026-05
+Orkney Islands,6,10394.106999999996,621,19,100.0,5,Network-Performance-Summary-May-2026.xlsx,2026-05
+Comhairle Nan Eilean Siar,5,1358.9410000000003,84,12,100.0,6,Network-Performance-Summary-May-2026.xlsx,2026-05
+South Ayrshire,24,31618.895000000037,1358,42,100.0,7,Network-Performance-Summary-May-2026.xlsx,2026-05
+Clackmannanshire,5,21990.160000000018,887,38,100.0,8,Network-Performance-Summary-May-2026.xlsx,2026-05
+West Lothian,10,35433.35500000002,1738,50,99.99,9,Network-Performance-Summary-May-2026.xlsx,2026-05
+Shetland Islands,6,2127.236000000001,106,10,99.99,10,Network-Performance-Summary-May-2026.xlsx,2026-05
+Scottish Borders,31,48414.82700000001,2317,44,99.98,11,Network-Performance-Summary-May-2026.xlsx,2026-05
+Midlothian,16,33769.04199999997,1688,58,99.96,12,Network-Performance-Summary-May-2026.xlsx,2026-05
+Fife,60,94157.93699999995,4220,105,99.96,13,Network-Performance-Summary-May-2026.xlsx,2026-05
+Perth and Kinross,65,95186.26400000024,4957,80,99.96,14,Network-Performance-Summary-May-2026.xlsx,2026-05
+Highland,21,22749.789999999997,930,57,99.88,15,Network-Performance-Summary-May-2026.xlsx,2026-05
+East Ayrshire,23,65962.594,3067,72,99.87,16,Network-Performance-Summary-May-2026.xlsx,2026-05
+City of Edinburgh,48,67404.70699999983,3307,65,99.79,17,Network-Performance-Summary-May-2026.xlsx,2026-05
+East Dunbartonshire,10,21024.867000000006,1054,25,99.73,18,Network-Performance-Summary-May-2026.xlsx,2026-05
+East Lothian,3,2005.9889999999998,125,17,99.64,19,Network-Performance-Summary-May-2026.xlsx,2026-05
+Argyll and Bute,17,5493.691999999999,329,23,99.56,20,Network-Performance-Summary-May-2026.xlsx,2026-05
+Stirling,41,87108.06100000022,4508,143,99.56,21,Network-Performance-Summary-May-2026.xlsx,2026-05
+Falkirk,23,75329.9800000001,3444,86,99.27,22,Network-Performance-Summary-May-2026.xlsx,2026-05
+Glasgow City,78,113645.14600000007,5742,229,99.18,23,Network-Performance-Summary-May-2026.xlsx,2026-05
+Dumfries and Galloway,64,80005.07699999967,3429,173,98.6,24,Network-Performance-Summary-May-2026.xlsx,2026-05
+East Renfrewshire,12,10001.167000000003,524,22,98.57,25,Network-Performance-Summary-May-2026.xlsx,2026-05
+Renfrewshire,16,42396.16699999995,2111,70,98.55,26,Network-Performance-Summary-May-2026.xlsx,2026-05
+Inverclyde,6,13141.985999999999,621,29,98.03,27,Network-Performance-Summary-May-2026.xlsx,2026-05
+Moray,9,12062.820999999998,670,20,97.93,28,Network-Performance-Summary-May-2026.xlsx,2026-05
+South Lanarkshire,57,110102.12499999985,5055,162,97.88,29,Network-Performance-Summary-May-2026.xlsx,2026-05
+North Ayrshire,26,42467.25100000005,1933,54,97.4,30,Network-Performance-Summary-May-2026.xlsx,2026-05
+North Lanarkshire,55,81891.64999999997,3829,136,97.26,31,Network-Performance-Summary-May-2026.xlsx,2026-05
+Angus,20,39714.49199999996,1970,53,96.84,32,Network-Performance-Summary-May-2026.xlsx,2026-05
+West Dunbartonshire,21,32194.358999999993,1415,22,96.57,33,Network-Performance-Summary-May-2026.xlsx,2026-05
+Argyll and Bute,10,3916.7390000000005,275,20,100.0,2,Network-Performance-Summary-June-2026.xlsx,2026-06
+Comhairle Nan Eilean Siar,2,863.9649999999999,58,12,100.0,3,Network-Performance-Summary-June-2026.xlsx,2026-06
+Dundee,5,12239.543999999994,544,23,100.0,4,Network-Performance-Summary-June-2026.xlsx,2026-06
+East Ayrshire,33,60135.140000000116,2757,72,100.0,5,Network-Performance-Summary-June-2026.xlsx,2026-06
+East Renfrewshire,16,9614.437000000016,531,22,100.0,6,Network-Performance-Summary-June-2026.xlsx,2026-06
+Moray,10,9387.062000000002,521,17,100.0,7,Network-Performance-Summary-June-2026.xlsx,2026-06
+Orkney Islands,7,10351.327000000005,557,19,100.0,8,Network-Performance-Summary-June-2026.xlsx,2026-06
+Inverclyde,8,11751.506999999998,566,29,99.99,9,Network-Performance-Summary-June-2026.xlsx,2026-06
+Shetland Islands,1,1887.5359999999996,104,9,99.99,10,Network-Performance-Summary-June-2026.xlsx,2026-06
+Aberdeenshire,6,6597.237000000001,260,33,99.98,11,Network-Performance-Summary-June-2026.xlsx,2026-06
+East Dunbartonshire,12,19090.752999999993,953,25,99.98,12,Network-Performance-Summary-June-2026.xlsx,2026-06
+Scottish Borders,32,39460.145999999964,1966,41,99.98,13,Network-Performance-Summary-June-2026.xlsx,2026-06
+City of Edinburgh,50,58875.77799999993,2913,57,99.97,14,Network-Performance-Summary-June-2026.xlsx,2026-06
+Perth and Kinross,48,81267.81700000016,4306,80,99.97,15,Network-Performance-Summary-June-2026.xlsx,2026-06
+South Ayrshire,22,26180.693999999996,1143,38,99.87,16,Network-Performance-Summary-June-2026.xlsx,2026-06
+Clackmannanshire,6,20731.038,865,38,99.86,17,Network-Performance-Summary-June-2026.xlsx,2026-06
+Falkirk,22,68065.20499999997,3100,86,99.86,18,Network-Performance-Summary-June-2026.xlsx,2026-06
+Aberdeen,2,3022.7219999999975,218,23,99.7,19,Network-Performance-Summary-June-2026.xlsx,2026-06
+Stirling,39,79210.92799999968,4031,139,99.68,20,Network-Performance-Summary-June-2026.xlsx,2026-06
+Fife,57,86906.27099999996,3887,102,99.67,21,Network-Performance-Summary-June-2026.xlsx,2026-06
+Midlothian,24,28198.113999999947,1346,58,99.67,22,Network-Performance-Summary-June-2026.xlsx,2026-06
+Glasgow City,72,107640.03799999962,5482,225,99.06,23,Network-Performance-Summary-June-2026.xlsx,2026-06
+South Lanarkshire,51,102866.11300000001,4722,162,98.88,24,Network-Performance-Summary-June-2026.xlsx,2026-06
+Dumfries and Galloway,32,65788.00800000003,2870,172,98.63,25,Network-Performance-Summary-June-2026.xlsx,2026-06
+Renfrewshire,18,39172.97200000004,1893,69,98.56,26,Network-Performance-Summary-June-2026.xlsx,2026-06
+East Lothian,1,1913.0019999999997,109,17,98.3,27,Network-Performance-Summary-June-2026.xlsx,2026-06
+West Lothian,19,30616.519,1569,50,98.02,28,Network-Performance-Summary-June-2026.xlsx,2026-06
+Highland,13,6942.473999999999,385,45,97.81,29,Network-Performance-Summary-June-2026.xlsx,2026-06
+West Dunbartonshire,20,27316.271999999964,1185,22,97.26,30,Network-Performance-Summary-June-2026.xlsx,2026-06
+North Ayrshire,31,36782.25499999995,1724,53,97.03,31,Network-Performance-Summary-June-2026.xlsx,2026-06
+North Lanarkshire,70,75783.40299999969,3398,135,96.65,32,Network-Performance-Summary-June-2026.xlsx,2026-06
+Angus,27,35953.712999999974,1719,53,96.48,33,Network-Performance-Summary-June-2026.xlsx,2026-06
+Aberdeenshire,3,3398.9729999999995,146,27,100.0,2,Network-Performance-Summary-July-2026.xlsx,2026-07
+Dundee,15,10488.248999999994,450,23,100.0,3,Network-Performance-Summary-July-2026.xlsx,2026-07
+East Renfrewshire,6,9105.106000000005,444,22,100.0,4,Network-Performance-Summary-July-2026.xlsx,2026-07
+Orkney Islands,4,9516.731,519,19,100.0,5,Network-Performance-Summary-July-2026.xlsx,2026-07
+Shetland Islands,0,2077.8910000000005,104,9,100.0,6,Network-Performance-Summary-July-2026.xlsx,2026-07
+Comhairle Nan Eilean Siar,6,910.2159999999999,65,11,99.99959052725758,7,Network-Performance-Summary-July-2026.xlsx,2026-07
+Clackmannanshire,8,18289.27899999998,720,37,99.99945397494109,8,Network-Performance-Summary-July-2026.xlsx,2026-07
+Inverclyde,9,11877.828000000009,558,29,99.9986735572732,9,Network-Performance-Summary-July-2026.xlsx,2026-07
+South Ayrshire,28,26376.16400000001,1225,38,99.99074591696552,10,Network-Performance-Summary-July-2026.xlsx,2026-07
+Argyll and Bute,18,4372.519000000001,266,19,99.98572896449366,11,Network-Performance-Summary-July-2026.xlsx,2026-07
+Highland,11,6635.483000000005,421,40,99.98568620216813,12,Network-Performance-Summary-July-2026.xlsx,2026-07
+Scottish Borders,55,35722.543000000005,1931,40,99.9811914955186,13,Network-Performance-Summary-July-2026.xlsx,2026-07
+Moray,3,5992.060000000004,297,17,99.97348552886831,14,Network-Performance-Summary-July-2026.xlsx,2026-07
+Midlothian,40,22833.664999999983,1085,58,99.92770077875043,15,Network-Performance-Summary-July-2026.xlsx,2026-07
+Fife,80,94420.57899999994,4252,102,99.88225987432376,16,Network-Performance-Summary-July-2026.xlsx,2026-07
+Falkirk,22,71710.94700000022,3281,86,99.80251080763803,17,Network-Performance-Summary-July-2026.xlsx,2026-07
+Perth and Kinross,69,92828.36199999972,4696,80,99.66191468676872,18,Network-Performance-Summary-July-2026.xlsx,2026-07
+South Lanarkshire,79,103039.01799999982,4543,162,99.57163656794937,19,Network-Performance-Summary-July-2026.xlsx,2026-07
+East Ayrshire,58,58077.33100000013,2686,72,99.31554375625373,20,Network-Performance-Summary-July-2026.xlsx,2026-07
+Dumfries and Galloway,72,78742.13100000007,3459,172,99.2032681200462,21,Network-Performance-Summary-July-2026.xlsx,2026-07
+Stirling,65,76443.52499999995,3805,138,99.13913631882394,22,Network-Performance-Summary-July-2026.xlsx,2026-07
+City of Edinburgh,34,49042.450999999994,2331,40,98.96230313194071,23,Network-Performance-Summary-July-2026.xlsx,2026-07
+North Ayrshire,44,36591.32900000005,1762,53,98.82366957050672,24,Network-Performance-Summary-July-2026.xlsx,2026-07
+East Dunbartonshire,20,18048.72400000001,915,25,98.73620039510176,25,Network-Performance-Summary-July-2026.xlsx,2026-07
+Renfrewshire,21,39074.1639999999,1931,69,98.71953450158067,26,Network-Performance-Summary-July-2026.xlsx,2026-07
+Aberdeen,4,1993.2169999999999,164,13,98.58733112765371,27,Network-Performance-Summary-July-2026.xlsx,2026-07
+Glasgow City,101,108727.75800000007,5406,225,97.72073358030272,28,Network-Performance-Summary-July-2026.xlsx,2026-07
+West Lothian,11,28758.97200000008,1416,50,97.39343126572233,29,Network-Performance-Summary-July-2026.xlsx,2026-07
+North Lanarkshire,90,77565.391,3344,135,97.09254210954467,30,Network-Performance-Summary-July-2026.xlsx,2026-07
+Angus,27,37633.616000000016,1786,53,96.51604124049923,31,Network-Performance-Summary-July-2026.xlsx,2026-07
+West Dunbartonshire,11,21749.711000000014,884,22,96.40220771753158,32,Network-Performance-Summary-July-2026.xlsx,2026-07
+East Lothian,3,1374.1660000000002,111,17,96.34853448525786,33,Network-Performance-Summary-July-2026.xlsx,2026-07
+Aberdeen,1,1708.98,120,10,100.0,2,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Aberdeenshire,3,3000.1499999999996,148,21,100.0,3,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Argyll and Bute,17,5400.549999999999,326,17,100.0,4,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Comhairle Nan Eilean Siar,2,813.0099999999998,45,11,100.0,5,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+East Lothian,3,1932.2600000000002,141,17,100.0,6,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+East Renfrewshire,7,9877.809999999998,430,22,100.0,7,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Orkney Islands,2,9110.88,451,11,100.0,8,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Midlothian,20,24816.400000000027,1159,57,99.99992133503879,9,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+East Dunbartonshire,18,19725.45,974,25,99.99980113848218,10,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+City of Edinburgh,32,48074.58999999992,2350,35,99.99979645630425,11,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Falkirk,18,74944.1699999999,3328,86,99.99953204424192,12,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Moray,2,5266.530000000002,296,8,99.99943960009863,13,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Fife,74,90589.46999999983,3989,99,99.99942867765346,14,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Highland,12,6360.589999999997,400,38,99.99940325074893,15,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Shetland Islands,1,2316.2599999999993,109,7,99.9993445115956,16,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Scottish Borders,58,39783.53999999997,1955,40,99.9955950775284,17,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Clackmannanshire,6,19739.039999999997,785,37,99.89450307266749,18,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+North Ayrshire,36,35996.30000000002,1719,53,99.64281545586974,19,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+South Ayrshire,34,25428.749999999993,1256,38,99.58382153218032,20,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Perth and Kinross,56,101718.95999999983,4940,81,99.2279877314264,21,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Stirling,68,80099.96999999999,4205,137,99.20679462399451,22,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+South Lanarkshire,78,101577.15000000007,4530,162,99.15552229552748,23,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Dumfries and Galloway,85,80359.8799999999,3573,172,99.09841703129146,24,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Glasgow City,77,111476.82000000008,5660,215,98.88074749060841,25,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+East Ayrshire,55,55198.47000000008,2613,72,98.84611219508994,26,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Inverclyde,4,12780.26,596,29,97.91787173900521,27,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Angus,26,38441.48000000002,1814,52,97.88202688939602,28,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Renfrewshire,25,38064.809999999976,1843,69,97.18017099338824,29,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+West Lothian,12,30423.770000000062,1438,50,96.90104970904811,30,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+West Dunbartonshire,10,19666.759999999995,817,22,96.50371990708487,31,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+North Lanarkshire,71,72147.88999999987,3179,135,95.51736255880978,32,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Dundee,8,6558.689999999997,313,23,95.2739445930838,33,Network-Performance-Summary-Aug-2026.xlsx,2026-08
+Aberdeen,0,1371.2899999999995,99,5,100.0,2,September-Network-Performance-Summary.xlsx,2026-09
+Aberdeenshire,3,3002.3100000000004,105,17,100.0,3,September-Network-Performance-Summary.xlsx,2026-09
+Angus,19,36736.729999999996,1742,51,98.05560901811701,4,September-Network-Performance-Summary.xlsx,2026-09
+Argyll and Bute,13,5019.590000000001,263,13,99.99964357762524,5,September-Network-Performance-Summary.xlsx,2026-09
+City of Edinburgh,27,27020.66000000002,1371,26,95.37152094896062,6,September-Network-Performance-Summary.xlsx,2026-09
+Clackmannanshire,4,17537.03000000001,741,37,99.99942241712382,7,September-Network-Performance-Summary.xlsx,2026-09
+Comhairle Nan Eilean Siar,2,885.1700000000002,52,10,99.99121878375735,8,September-Network-Performance-Summary.xlsx,2026-09
+Dumfries and Galloway,30,69688.37999999993,3050,168,99.19975311595645,9,September-Network-Performance-Summary.xlsx,2026-09
+Dundee,12,6889.720000000005,354,20,90.66011336319187,10,September-Network-Performance-Summary.xlsx,2026-09
+East Ayrshire,40,56208.13999999998,2586,69,96.81391006629234,11,September-Network-Performance-Summary.xlsx,2026-09
+East Dunbartonshire,13,20253.239999999998,1040,25,100.0,12,September-Network-Performance-Summary.xlsx,2026-09
+East Lothian,0,2721.9600000000014,154,15,93.79389249816295,13,September-Network-Performance-Summary.xlsx,2026-09
+East Renfrewshire,10,10708.839999999993,525,22,100.0,14,September-Network-Performance-Summary.xlsx,2026-09
+Falkirk,18,75220.08999999988,3384,85,99.71492698541466,15,September-Network-Performance-Summary.xlsx,2026-09
+Fife,74,87244.19999999992,3904,98,99.99939902794297,16,September-Network-Performance-Summary.xlsx,2026-09
+Glasgow City,63,108494.00000000003,5454,211,99.0385669169601,17,September-Network-Performance-Summary.xlsx,2026-09
+Highland,9,4618.560000000003,271,30,99.96720987105773,18,September-Network-Performance-Summary.xlsx,2026-09
+Inverclyde,4,11721.250000000005,540,29,96.55470039544008,19,September-Network-Performance-Summary.xlsx,2026-09
+Midlothian,27,27814.129999999994,1400,57,99.90813086086976,20,September-Network-Performance-Summary.xlsx,2026-09
+Moray,7,3447.710000000002,246,7,99.99929599279096,21,September-Network-Performance-Summary.xlsx,2026-09
+North Ayrshire,41,33362.03999999999,1479,52,96.41211312912397,22,September-Network-Performance-Summary.xlsx,2026-09
+North Lanarkshire,63,70659.76000000004,3050,131,96.58781609049427,23,September-Network-Performance-Summary.xlsx,2026-09
+Orkney Islands,4,5815.729999999999,316,10,99.99953687623017,24,September-Network-Performance-Summary.xlsx,2026-09
+Perth and Kinross,48,89623.2999999999,4443,81,99.70644806387182,25,September-Network-Performance-Summary.xlsx,2026-09
+Renfrewshire,14,35753.98000000006,1785,67,97.19404967298371,26,September-Network-Performance-Summary.xlsx,2026-09
+Scottish Borders,43,39747.22000000003,1950,40,99.9909284982729,27,September-Network-Performance-Summary.xlsx,2026-09
+Shetland Islands,3,2231.7599999999998,101,7,100.0,28,September-Network-Performance-Summary.xlsx,2026-09
+South Ayrshire,36,23022.200000000015,1091,37,98.92593872150988,29,September-Network-Performance-Summary.xlsx,2026-09
+South Lanarkshire,79,98978.99999999988,4468,160,98.9289650776087,30,September-Network-Performance-Summary.xlsx,2026-09
+Stirling,31,80355.89999999979,4022,136,99.2210911864973,31,September-Network-Performance-Summary.xlsx,2026-09
+West Dunbartonshire,13,17855.299999999985,757,22,93.61662768800562,32,September-Network-Performance-Summary.xlsx,2026-09
+West Lothian,11,29740.610000000015,1399,46,96.54547377861098,33,September-Network-Performance-Summary.xlsx,2026-09
