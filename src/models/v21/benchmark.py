@@ -93,41 +93,53 @@ def score_on_keys(predictions, keys):
     return metrics(selected.y_true, selected.y_pred)
 
 
-def prediction_table(candidates, evaluation_keys, pred):
+TARGET_COLUMNS = {"baseline": "sessions_target", "conservative": "target_conservative"}
+
+
+def prediction_table(candidates, evaluation_keys, pred, target_policy="baseline"):
+    """Attach retrospective truth only after prediction and only for audited keys."""
+    if target_policy not in TARGET_COLUMNS:
+        raise ValueError(f"Unknown target policy: {target_policy}")
+    label = TARGET_COLUMNS[target_policy]
     out = key_frame(candidates)
-    eligible = key_frame(evaluation_keys)
+    eligible = key_frame(evaluation_keys)[KEYS]
     pred = np.asarray(pred, dtype=float).reshape(-1)
     if len(out) != len(pred) or not np.isfinite(pred).all():
         raise ValueError("Model outputs do not match candidate rows")
-    # Only the loader-selected evaluation keys can contribute labels.
-    for col in ("y_selected", "y_true"):
-        if col in eligible.columns:
-            truth = eligible[KEYS + [col]].rename(columns={col: "y_true"})
-            break
-        if col in out.columns:
-            truth = eligible[KEYS].merge(out[KEYS + [col]], on=KEYS,
-                                         how="left", validate="one_to_one")
-            truth = truth.rename(columns={col: "y_true"})
-            break
-    else:
-        raise ValueError("Loader must expose selected labels as y_selected or y_true; inspect original API")
-    if truth["y_true"].isna().any():
-        raise ValueError("Evaluation keys include missing selected labels")
+    if label not in out:
+        raise ValueError(f"Audited candidate frame is missing target column: {label}")
+    truth = eligible.merge(out[KEYS + [label]], on=KEYS, how="left",
+                           validate="one_to_one", indicator=True)
+    if not truth["_merge"].eq("both").all():
+        raise ValueError("Eligible keys without forecasts")
+    truth = truth.drop(columns="_merge").rename(columns={label: "y_true"})
+    values = pd.to_numeric(truth["y_true"], errors="raise").to_numpy(dtype=float)
+    if not np.isfinite(values).all() or (values < 0).any():
+        raise ValueError("Evaluation keys include invalid selected labels")
+    truth["y_true"] = values
     result = out[KEYS].copy()
     result["y_pred"] = np.maximum(pred, 0.0)
-    result = result.merge(truth, on=KEYS, how="outer", validate="one_to_one", indicator=True)
-    if (result["_merge"] == "right_only").any():
-        raise ValueError("Eligible keys without forecasts")
-    return result.drop(columns="_merge")
+    return result.merge(truth, on=KEYS, how="left", validate="one_to_one")
 
 
 def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
                factory, grid, shared, raw_predictor=None):
     origin, end = PERIODS[period]
     dates = pd.date_range(origin, end)
-    train, candidates, _, X_train, X_predict, eval_keys = loader.prepare_origin(
+    print(f"[{model} {window}d {period}] Preparing origin {origin}", flush=True)
+    prepared = loader.prepare_origin(
         frame, manifest, fit_origin=pd.Timestamp(origin), prediction_dates=dates,
         training_days=None, model="ridge" if raw_predictor else model, target_policy=policy)
+    required = {"training", "candidates", "preprocessor", "X_train", "X_predict", "evaluation_keys"}
+    if not isinstance(prepared, dict) or not required.issubset(prepared):
+        raise TypeError("Audited prepare_origin must return a dictionary with training, candidates, preprocessor, X_train, X_predict, evaluation_keys")
+    train = prepared["training"]
+    candidates = prepared["candidates"]
+    X_train = prepared["X_train"]
+    X_predict = prepared["X_predict"]
+    eval_keys = prepared["evaluation_keys"]
+    if not isinstance(train, pd.DataFrame) or not isinstance(candidates, pd.DataFrame):
+        raise TypeError("Audited loader training and candidates must be DataFrames")
     train_dates = pd.to_datetime(train["reported_date"])
     ready = pd.to_datetime(train["label_ready_at"])
     if train.empty or train_dates.isna().any() or ready.isna().any():
@@ -142,6 +154,11 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
         raise ValueError("Forecast candidate outside prediction period")
     if len(X_train) != len(train) or len(X_predict) != len(candidates):
         raise ValueError("Loader returned inconsistent matrix lengths")
+    for matrix, rows in ((X_train, train), (X_predict, candidates)):
+        if isinstance(matrix, pd.DataFrame) and not matrix.index.equals(rows.index):
+            raise ValueError("Loader matrix row order differs from source rows")
+        if isinstance(matrix, pd.DataFrame) and (set(TARGET_COLUMNS.values()) | {"y_selected", "y_true"}) & set(matrix.columns):
+            raise ValueError("Target leakage into model features")
     if not grid:
         raise ValueError("Empty hyperparameter grid")
     y_train = train["y_selected"].to_numpy(dtype=float)
@@ -152,15 +169,16 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
         start = time.perf_counter()
         if raw_predictor:
             pred, sources = raw_predictor(train, candidates, frame, manifest, params)
-            out = prediction_table(candidates, eval_keys, pred)
+            out = prediction_table(candidates, eval_keys, pred, policy)
             origins = candidate_keys.assign(prediction_source=np.asarray(sources))
             out = out.merge(origins, on=KEYS, how="left", validate="one_to_one")
         else:
             estimator = factory(params)
             estimator.fit(X_train, y_train)
-            out = prediction_table(candidates, eval_keys, estimator.predict(X_predict))
+            out = prediction_table(candidates, eval_keys, estimator.predict(X_predict), policy)
         score = score_on_keys(out, shared)
         trial = {"params": params, "seconds": time.perf_counter() - start, **score}
+        print(f"[{model} {window}d {period}] {params}: RMSE={score['rmse']:.6f}, n={score['n']}", flush=True)
         trials.append(trial)
         if best is None or score["rmse"] < best[0]["rmse"]:
             best = (trial, out)
@@ -182,6 +200,8 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
         if not values.isin([True, False, 0, 1]).all():
             raise ValueError(f"Invalid coverage flag: {col}")
         coverage[col] = int(values.sum())
+    if len(out) != coverage["forecast_eligible"]:
+        raise ValueError("Forecast count differs from audited history-eligible population")
     coverage["candidate_without_prediction"] = coverage["forecast_candidate"] - len(out)
     if coverage["candidate_without_prediction"] < 0:
         raise ValueError("Predictions exceed candidate population")
@@ -205,9 +225,14 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
 
 def load_context(args):
     folder = Path(args.data).resolve()
+    print(f"Verifying frozen inputs: {args.scenario}", flush=True)
     freeze_hash = check_freeze(folder, args.scenario)
     from src import model_data_v21 as loader
-    frames = {w: loader.load_features(folder, args.scenario, w) for w in WINDOWS}
+    frames = {}
+    for w in WINDOWS:
+        print(f"Loading {args.scenario} {w}d features", flush=True)
+        frames[w] = loader.load_features(folder, args.scenario, w)
+    print("Computing shared validation/test keys", flush=True)
     # Both lookbacks must use an identical scored population per period.
     shared = {p: loader.shared_evaluation_keys(list(frames.values()),
                    pd.date_range(*PERIODS[p]), target_policy=args.target_policy)

@@ -1,0 +1,5 @@
+{
+  "numeric_strategy": "median",
+  "entirely_missing": "constant_zero",
+  "add_indicators": true
+}

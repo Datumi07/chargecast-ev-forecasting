@@ -4,7 +4,7 @@ DATA2010 · VinUniversity
 
 Forecast the number of recorded charging session starts per ChargePlace Scotland charging device for the next day.
 
-> **V2 development:** frozen V2.1 data is tracked through Git LFS. Ridge, historical baselines and the shared benchmark runner are implemented but await the original audited loader and real-data verification. The original frozen loader and tests must be restored from the audit package before training. No V2 model scores have been verified. The historical V1 workflow, dashboard and published results remain on [main](https://github.com/Datumi07/chargecast-ev-forecasting/tree/main).
+> **V2 development:** frozen V2.1 data is tracked through Git LFS. Ridge, historical baselines and the shared benchmark runner are implemented. The original hash-verified loader is included; restore the original audited tests and other missing source files from the audit package before training. Real-data benchmark verification is pending. No V2 model scores have been verified. The historical V1 workflow, dashboard and published results remain on [main](https://github.com/Datumi07/chargecast-ev-forecasting/tree/main).
 
 ## Start here
 
@@ -26,6 +26,7 @@ git lfs pull
 python -m pip install -r requirements-full.txt
 python -m unittest discover -s tests -p "test_v21_benchmark.py"
 python -m unittest discover -s tests -p "test_v21_p0.py"
+python -m unittest discover -s tests -p "test_v21_loader_integration.py"
 # Restore original sources from the extracted audit before continuing:
 python scripts/restore_v21_sources.py --source /path/to/extracted-audit --apply
 python -m pytest tests/test_v21.py -q

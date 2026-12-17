@@ -1,0 +1,61 @@
+column,semantics,role
+com_id,Normalized device key retained from the full four-source union,key
+reported_date,Prediction date and source calendar day,key and known calendar
+scenario,daily_feed simulation or monthly_report; never mix within a benchmark,metadata
+session_history_days,30 or 90 genuine calendar lookback; distinct from training duration,metadata
+prediction_cutoff,Day-specific cutoff equal to reported_date; not a fixed-origin multi-day forecast,metadata
+sessions_target,Unchanged nullable V2 retrospective count; never impute as ground truth,label
+observed_session_rows,Unchanged raw deduplicated count including invalid/partial days,retrospective audit only
+target_valid,Unchanged retrospective target quality mask; never historical predictor mask,label control
+is_inferred_zero,Zero under inherited V2 retrospective assumption; not independently verified,audit only
+label_ready_at,First defensible final-label usability date from source and boundary evidence; must be <= fit origin,training control
+label_available_date,Legacy V2 source release stamp; use label_ready_at in V2.1,legacy audit only
+target_conservative,Baseline target with selected uncertain zeros left missing; positives unchanged,alternative label
+conservative_zero_withheld,Alternative withholds an inferred zero by the documented uncertainty rule,retrospective audit only
+coverage_status,Inherited assumed_observed / unknown_whole_month / uncertain_time_boundary / known_network_gap,retrospective audit only
+observation_period,Inherited full-data before/within/after evidence span; not a live boundary,retrospective audit only
+registry_present,Registry record exists for the retrospective row month; not proof of daily reporting,retrospective zero audit only
+device_known_asof,At least one available session/registry/ticket observation by cutoff,causal population control
+forecast_candidate,Device known as of cutoff regardless of target validity,causal population control
+history_sufficient,Full designated calendar window and configured minimum valid historical days,causal method control
+forecast_eligible,forecast_candidate AND history_sufficient; does not inspect future truth,causal method control
+requires_fallback,Known candidate with insufficient designated session history,population warning
+evaluation_eligible,forecast_eligible AND target_valid AND recommended_period,retrospective evaluation control
+label_eligible,Alias of evaluation_eligible for this export; not training publication permission,evaluation control
+asof_first_observation,Earliest evidence date actually available at this cutoff; may revise only after publication,as-of audit only
+asof_history_zero_days,Number of valid as-of inferred zero days in all preceding calendar history,as-of audit only
+history_value,Available count in sampled cutoff/history-date audit; missing means unknown,as-of audit sample
+history_valid_asof,Validity at sampled historical date using only cutoff-available evidence,as-of audit sample
+is_inferred_zero_asof,Historical zero with explicit scenario coverage evidence at the cutoff,as-of audit sample
+lag_L,Exact L=1/7/14/28 calendar-day historical count under the chosen scenario,predictor
+lag_L_missing,Explicit missing indicator; retained without duplicate preprocessing indicator,predictor
+valid_days_W,Released usable days in preceding W=7/30 and optionally 90 calendar days,predictor
+coverage_ratio_W,valid_days_W divided by fixed W including startup/unknown days,predictor
+missing_days_W,W minus valid_days_W,predictor
+mean_sessions_W,Mean over usable days only with configured minimum count,predictor
+demand_std_W,Sample standard deviation over usable days; at least two required,predictor
+zero_day_ratio_W / positive_day_ratio_W,Zero/positive fraction among usable days only; missing if none,predictor
+weekday / month,Prediction-date weekday 0=Monday / month known at cutoff,predictor
+device_status / device_status_reason,Dynamic published-evidence lifecycle proxy and rule; never final-profile assignment,audit categorical context
+status_active / status_new / status_inactive / status_unknown,Four fixed one-hot encodings of dynamic lifecycle proxy,predictor fixed context
+months_present,Completed published independent registry months at cutoff,predictor fixed context
+months_with_sessions,Completed published session-report months at cutoff,predictor fixed context
+months_since_first_observation,Completed available months since first published registry/session observation inclusive,predictor fixed context
+historical_presence_ratio,Published registry/session presence divided by completed available age,predictor fixed context
+recent_presence_count,Presence in last three completed available registry/session months,predictor fixed context
+consecutive_missing_months,Trailing completed months without published registry/session presence,predictor fixed context
+days_since_last_available_session,Elapsed days to most recent positive event available under scenario,predictor fixed context
+fault_tickets_Wd / communication_faults_Wd,Known monthly ticket snapshots reported in preceding 7/30/90 days; 90 excluded in 30d manifest,predictor
+faults_without_known_closure,Published fault snapshots without known valid closure; not confirmed open/downtime,predictor fixed context
+days_since_last_reported_fault,Days since a report whose fault classification is already published,predictor fixed context
+recent_reported_uptime / uptime_age_days,Latest published monthly reliability percentage / age since month end,predictor fixed context
+ticket_history_available,At least one ticket report assumed published; no events does not prove no faults,predictor fixed context
+complete_features,Every allowlisted numeric feature is present; never required for model selection,audit diagnostic
+split / recommended_period,Preserved chronological partition / February 2026 onward target evaluation,evaluation control
+X__missing,Stable preprocessing indicator where no equivalent explicit indicator exists,train-only transform output
+FREEZE.json,Data/source/config/raw fingerprints and acceptance under declared assumptions,freeze provenance
+first_observation_date / last_observation_date,Final descriptive evidence bounds; registry observations have monthly precision,profile EDA only
+monthly_presence_history,Semicolon-separated union source reporting months,profile EDA only
+conservative_valid_days / conservative_zeros_withheld,Per-device counts under offline zero-label sensitivity,profile EDA only
+assumed_source_usable_date,Derived source-specific monthly availability assumption in source_availability.csv; not a verified timestamp,audit provenance
+publication_timestamp_verified,False because the raw data provides no actual publication timestamps,audit provenance

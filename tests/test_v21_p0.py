@@ -26,7 +26,8 @@ class P0Tests(unittest.TestCase):
         self.candidates = pd.DataFrame({
             "com_id": ["001", "002", "003", "004"],
             "reported_date": pd.to_datetime(["2026-07-01"] * 4),
-            "y_selected": [4., 0., 1., np.nan],
+            "sessions_target": [4., 0., 1., np.nan],
+            "target_conservative": [4., np.nan, 1., np.nan],
             "forecast_candidate": [True] * 4,
             "forecast_eligible": [True] * 4,
             "lag_7": [5., 0., 0., 0.],
@@ -64,7 +65,11 @@ class P0Tests(unittest.TestCase):
         class Loader:
             @staticmethod
             def prepare_origin(*args, **kwargs):
-                return train, candidates, None, np.array([[1.], [2.], [0.]]), np.array([[4.], [0.], [1.], [2.]]), keys
+                # Match the exact audited prepare_origin return contract.
+                return {"training": train, "candidates": candidates, "preprocessor": None,
+                        "X_train": np.array([[1.], [2.], [0.]]),
+                        "X_predict": np.array([[4.], [0.], [1.], [2.]]),
+                        "evaluation_keys": keys}
 
         return Loader()
 
@@ -82,6 +87,17 @@ class P0Tests(unittest.TestCase):
             self.assertTrue(np.isfinite(out.y_pred).all())
             if raw:
                 self.assertAlmostEqual(summary["direct_coverage_matched"], 1 / 3)
+
+    def test_fit_period_rejects_old_tuple_return_contract(self):
+        class OldLoader:
+            @staticmethod
+            def prepare_origin(*args, **kwargs):
+                return (None,) * 6
+
+        with self.assertRaisesRegex(TypeError, "dictionary"):
+            fit_period(OldLoader(), self.candidates, self.manifest, "validation",
+                       "ridge", "daily_feed", 30, "baseline", make_estimator,
+                       [{"alpha": 1.0}], self.keys)
 
     def test_fit_period_rejects_late_training_labels(self):
         bad = self.train.copy()
