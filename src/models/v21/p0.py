@@ -19,7 +19,7 @@ MODELS = ("ridge", *METHODS)
 
 def matched_predictions(path):
     data = key_frame(pd.read_csv(path, dtype={"com_id": "string"}))
-    if not data["matched"].isin([True, False]).all():
+    if not pd.api.types.is_bool_dtype(data["matched"]) or data["matched"].isna().any():
         raise ValueError(f"Invalid matched flag: {path}")
     return data.loc[data.matched].sort_values(KEYS).reset_index(drop=True)
 
