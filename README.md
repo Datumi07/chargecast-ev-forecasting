@@ -4,13 +4,15 @@ DATA2010 · VinUniversity
 
 Forecast the number of recorded charging session starts per ChargePlace Scotland charging device for the next day.
 
-> **V2 development:** frozen V2.1 data is tracked through Git LFS. Ridge and the shared benchmark runner are review drafts. The original frozen loader and tests must be restored from the audit package before training. No V2 model scores have been verified. The historical V1 workflow, dashboard and published results remain on [main](https://github.com/Datumi07/chargecast-ev-forecasting/tree/main).
+> **V2 development:** frozen V2.1 data is tracked through Git LFS. Ridge, historical baselines and the shared benchmark runner are implemented but await the original audited loader and real-data verification. The original frozen loader and tests must be restored from the audit package before training. No V2 model scores have been verified. The historical V1 workflow, dashboard and published results remain on [main](https://github.com/Datumi07/chargecast-ev-forecasting/tree/main).
 
 ## Start here
 
 - [Modeling handoff and experiment contract](docs/v2_modeling/README.md)
 - [Frozen dataset manifest](data/processed/lifecycle_v2_1/FREEZE.json)
-- [Ridge review implementation](src/models/v21/ridge.py)
+- [Ridge implementation](src/models/v21/ridge.py)
+- [Historical baselines](src/models/v21/baselines.py)
+- [P0 combined benchmark](src/models/v21/p0.py)
 - [V2 benchmark runner](src/models/v21/benchmark.py)
 - [V1 report and results](https://github.com/Datumi07/chargecast-ev-forecasting/tree/main/reports)
 
@@ -23,10 +25,14 @@ git lfs install
 git lfs pull
 python -m pip install -r requirements-full.txt
 python -m unittest discover -s tests -p "test_v21_benchmark.py"
-python -m src.models.v21.ridge
+python -m unittest discover -s tests -p "test_v21_p0.py"
+# Restore original sources from the extracted audit before continuing:
+python scripts/restore_v21_sources.py --source /path/to/extracted-audit --apply
+python -m pytest tests/test_v21.py -q
+python -m src.models.v21.p0
 ```
 
-The runner checks the frozen feature and manifest hashes and original loader hash before fitting. It uses both 30- and 90-day feature lookbacks, selects hyperparameters on July–August 2026, refits as of September 1, and scores the retrospective September test. The default scenario is daily_feed and the default target policy is baseline. Missing labels remain unknown; forecasts are expected counts, not rounded values. Run the original V2.1 audit tests as well after restoring the source.
+The P0 runner evaluates Ridge, Lag-7 and Mean-7 in one shared context and writes a matched comparison to `reports/benchmark_v21/comparison/daily_feed/baseline/p0_metrics.csv`. The naive baselines use raw as-of history; missing history falls back to the device training mean, then global training mean, with source and direct coverage recorded separately. The runner checks the frozen feature and manifest hashes and original loader hash before fitting. It uses both 30- and 90-day feature lookbacks, selects hyperparameters on July–August 2026, refits as of September 1, and scores the retrospective September test. The default scenario is daily_feed and the default target policy is baseline. Missing labels remain unknown; forecasts are expected counts, not rounded values. Run the original V2.1 audit tests as well after restoring the source.
 
 ## Repository guide
 
@@ -44,7 +50,7 @@ The runner checks the frozen feature and manifest hashes and original loader has
 
 | Workstream | Branch from integrated v2 | Deliverable |
 |---|---|---|
-| Ridge / integration | `feature/v21-ridge-layout` | Ridge, runner and documentation |
+| Ridge / integration | `feature/v21-p0-benchmark` | Ridge, baselines, runner and documentation |
 | Group A | `feature/v21-poisson` | Shared Poisson model |
 | Group B | `feature/v21-lightgbm` | Shared LightGBM model |
 | Optional fourth model | separate branch after primary benchmark | Hurdle Ridge |
