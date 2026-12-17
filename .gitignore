@@ -25,7 +25,9 @@ data/processed/*
 
 # V2 frozen dataset
 !data/processed/lifecycle_v2_1/
-!data/processed/lifecycle_v2_1/**# Local team assignment
+!data/processed/lifecycle_v2_1/**
+
+# Local team assignment
 /docs/ChargeCast_Progress_and_Team_Assignments.docx
 # Model artifacts
 *.pkl
