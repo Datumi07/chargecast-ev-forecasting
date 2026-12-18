@@ -26,6 +26,7 @@ class P0Tests(unittest.TestCase):
         self.candidates = pd.DataFrame({
             "com_id": ["001", "002", "003", "004"],
             "reported_date": pd.to_datetime(["2026-07-01"] * 4),
+            "label_ready_at": pd.to_datetime(["2026-08-02"] * 4),
             "sessions_target": [4., 0., 1., np.nan],
             "target_conservative": [4., np.nan, 1., np.nan],
             "forecast_candidate": [True] * 4,
@@ -35,6 +36,8 @@ class P0Tests(unittest.TestCase):
             "mean_sessions_7": [2.5, np.nan, np.nan, 0.],
             "valid_days_7": [2, 0, 0, 4],
         })
+        for col in ["lag_7", "lag_7_missing", "mean_sessions_7", "valid_days_7"]:
+            self.train[col] = 0.
         self.manifest = {"predictors": ["lag_7", "lag_7_missing", "mean_sessions_7", "valid_days_7"]}
         self.keys = self.candidates.iloc[:3][["com_id", "reported_date"]]
 

@@ -4,7 +4,17 @@ DATA2010 · VinUniversity
 
 Forecast the number of recorded charging session starts per ChargePlace Scotland charging device for the next day.
 
-> **V2 development:** frozen V2.1 data is tracked through Git LFS. Ridge, historical baselines and the shared benchmark runner are implemented. The original hash-verified loader is included; restore the original audited tests and other missing source files from the audit package before training. Real-data benchmark verification is pending. No V2 model scores have been verified. The historical V1 workflow, dashboard and published results remain on [main](https://github.com/Datumi07/chargecast-ev-forecasting/tree/main).
+The [corrected V2.1 results](reports/benchmark_v21/released/README.md) use the [publication-aware protocol](docs/v2_modeling/alignment.md). The September 1 fit selected settings using 42,370 matched July labels. The 40,220 matched August labels became available September 2 and serve only as delayed diagnostics. September is a retrospective test.
+
+## What the results support
+
+- **Simulated daily feed.** With 90-day features and all published training, LightGBM achieved September RMSE 1.1421 on 39,512 matched device-days. Next-day delivery and seven days of monitoring after a positive event are assumptions. No live delivery logs verify them.
+- **Monthly reports.** On the [36,085 device-days common to all runs](reports/benchmark_v21/released/comparison/common_sensitivity.csv), 90-day LightGBM RMSE was 1.1525 with simulated daily delivery and 1.2769 with monthly publication. Categorical Ridge achieved 1.2452 under monthly publication. The release delay is assumed in both scenarios.
+- **Limited history.** The [training comparison](reports/benchmark_v21/released/comparison/training_history.csv) varies 30 days, 90 days or all published labels independently of 30/90-day feature lookbacks. Training can draw on other devices and older features. Only 390 matched September rows across 62 devices had 2 to 7 usable days in the preceding month. Devices without history were excluded. These results do not establish genuine cold-start performance.
+
+V1 scores and the dashboard describe an earlier cohort. The older local `alignment/` archive used validation labels unavailable on September 1. Keep it and all row-level predictions out of the proposed commit.
+
+Run the combined benchmark for primary outputs. Its three LightGBM settings are defined in alignment.py. The separate Group B entry point retains its original four settings. Give individual estimator entry points a separate `--output` folder to avoid replacing part of a combined run.
 
 ## Start here
 
@@ -14,9 +24,9 @@ Forecast the number of recorded charging session starts per ChargePlace Scotland
 - [Historical baselines](src/models/v21/baselines.py)
 - [P0 combined benchmark](src/models/v21/p0.py)
 - [V2 benchmark runner](src/models/v21/benchmark.py)
-- [V1 report and results](https://github.com/Datumi07/chargecast-ev-forecasting/tree/main/reports)
+- [Historical V1 report](reports/report.md)
 
-## Reproduce V2.1 (after restoring audit sources)
+## Reproduce V2.1
 
 Use Python 3.12 and Git LFS from the repository root.
 
@@ -27,13 +37,17 @@ python -m pip install -r requirements-full.txt
 python -m unittest discover -s tests -p "test_v21_benchmark.py"
 python -m unittest discover -s tests -p "test_v21_p0.py"
 python -m unittest discover -s tests -p "test_v21_loader_integration.py"
-# Restore original sources from the extracted audit before continuing:
-python scripts/restore_v21_sources.py --source /path/to/extracted-audit --apply
-python -m pytest tests/test_v21.py -q
-python -m src.models.v21.p0
+python -m pytest tests/test_v21.py tests/test_v21_alignment.py tests/test_v21_release.py -q
+python scripts/run_ci_tests.py
+python -m src.models.v21.alignment
+python -m src.models.v21.diagnostics
+python -m src.models.v21.legacy_replay
+python -m src.models.v21.ablation
 ```
 
-The P0 runner evaluates Ridge, Lag-7 and Mean-7 in one shared context and writes a matched comparison to `reports/benchmark_v21/comparison/daily_feed/baseline/p0_metrics.csv`. The naive baselines use raw as-of history; missing history falls back to the device training mean, then global training mean, with source and direct coverage recorded separately. The runner checks the frozen feature and manifest hashes and original loader hash before fitting. It uses both 30- and 90-day feature lookbacks, selects hyperparameters on July–August 2026, refits as of September 1, and scores the retrospective September test. The default scenario is daily_feed and the default target policy is baseline. Missing labels remain unknown; forecasts are expected counts, not rounded values. Run the original V2.1 audit tests as well after restoring the source.
+Repeat alignment and diagnostics with the same flag on both commands for each sensitivity (`--training-days 30`, `--training-days 90`, `--scenario monthly_report`, `--target-policy conservative`). Then run `python -m src.models.v21.sensitivity` for a common-key comparison across runs and `python -m src.models.v21.verify_release` to verify saved predictions against frozen features. Use the same output root for all commands. To preserve the tracked aggregates during reproduction, append `--output outputs/integration/released` to each `src.models.v21` command. When the earlier sibling `alignment/` archive is available, verification also produces the September timing comparison. The rolling replay uses primary results only. Forecasting starts at the cleaned snapshot. The original audit package is only needed for missing or changed required sources. The audit documents two source mismatches and one policy file with different line endings. The freeze remains unchanged.
+
+The separate P0 runner (`python -m src.models.v21.p0`) evaluates Ridge, Lag-7 and Mean-7 in one shared context and writes a matched comparison to `reports/benchmark_v21/released/p0/comparison/daily_feed/baseline/p0_metrics.csv`. The naive baselines use raw as-of history; missing history falls back to the device training mean, then global training mean, with source and direct coverage recorded separately. The runner checks the frozen feature and manifest hashes and original loader hash before fitting. It uses both 30- and 90-day feature lookbacks, selects hyperparameters only on validation labels released by September 1 (July in this snapshot), refits as of September 1, and scores the retrospective September test. The default scenario is daily_feed and the default target policy is baseline. Missing labels remain unknown; forecasts are expected counts, not rounded values.
 
 ## Repository guide
 
@@ -56,7 +70,7 @@ The P0 runner evaluates Ridge, Lag-7 and Mean-7 in one shared context and writes
 | Group B | `feature/v21-lightgbm` | Shared LightGBM model |
 | Optional fourth model | separate branch after primary benchmark | Hurdle Ridge |
 
-Open pull requests into `v2`, not `main`. Do not modify frozen inputs, change the experimental split, or publish V2 metrics before actual execution and review. Keep V1 artifacts separate. Update the dashboard only after the matched V2 results are verified.
+Target `v2` for integration pull requests. Do not modify frozen inputs, change the experimental split, or publish V2 metrics before actual execution and review. Keep V1 artifacts separate. Update the dashboard only after the matched V2 results are verified.
 
 ## Team
 
