@@ -60,5 +60,3 @@ Open pull requests into `v2`, not `main`. Do not modify frozen inputs, change th
 ## Team
 
 Dang Tuan Minh · Nguyen Quy Tu · Nguyen Dinh Nam Khanh · Ngo Van Thang · Bui Anh Minh
-
-AI assistance must be reviewed and disclosed according to DATA2010 policy. Model owners must be able to explain their code and independently verify their contribution.
