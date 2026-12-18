@@ -122,12 +122,79 @@ def prediction_table(candidates, evaluation_keys, pred, target_policy="baseline"
     return result.merge(truth, on=KEYS, how="left", validate="one_to_one")
 
 
+def source_hash():
+    # Include uncommitted estimator and protocol changes, independent of Git HEAD.
+    paths = ["benchmark.py", "alignment.py", "baselines.py", "ridge.py", "poisson.py", "lightgbm.py"]
+    return hashlib.sha256("".join(sha256(Path(__file__).with_name(p)) for p in paths).encode()).hexdigest()
+
+
+def split_keys(shared, candidates, period):
+    keys = key_frame(shared)[KEYS]
+    if period == "test":
+        return keys, keys.iloc[:0]
+    release = key_frame(candidates[KEYS + ["label_ready_at"]])
+    joined = keys.merge(release, on=KEYS, how="left", validate="one_to_one")
+    ready = pd.to_datetime(joined.label_ready_at)
+    if ready.isna().any():
+        raise ValueError("Missing validation release timestamp")
+    available = ready.le(PERIODS["test"][0])
+    if not available.any():
+        raise ValueError("No validation labels published by final fit")
+    return joined.loc[available, KEYS], joined.loc[~available, KEYS]
+
+
+def training_bounds(frame, origin, policy, days):
+    dates = frame.reported_date
+    mask = (dates.lt(origin) & frame.label_ready_at.le(origin) & frame.forecast_eligible
+            & frame.recommended_period & frame[TARGET_COLUMNS[policy]].notna())
+    anchor = dates[mask].max()
+    if pd.isna(anchor) or days not in (None, *WINDOWS):
+        raise ValueError("No published training labels or invalid duration")
+    start = anchor - pd.Timedelta(days=days - 1) if days else dates[mask].min()
+    return start, anchor, frame.index[mask & dates.ge(start)]
+
+
+def prepare(loader, frame, manifest, period, policy, days):
+    origin, end = PERIODS[period]
+    start, anchor, expected = training_bounds(frame, origin, policy, days)
+    span = (pd.Timestamp(origin) - start).days if days else None
+    result = loader.prepare_origin(frame, manifest, origin, pd.date_range(origin, end),
+                                   training_days=span, target_policy=policy)
+    if not expected.equals(result["training"].index):
+        raise ValueError("Loader training population differs from published window")
+    result["context"] = (id(frame), period, policy, days, tuple(manifest["predictors"]))
+    result["bounds"] = [str(start.date()), str(anchor.date())]
+    return result
+
+
+def estimator_settings(estimator):
+    if hasattr(estimator, "steps"):
+        return {name: estimator_settings(step) for name, step in estimator.steps}
+    params = estimator.get_params(deep=False)
+    return {k: getattr(v, "__name__", v) for k, v in params.items()}
+
+
 def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
-               factory, grid, shared, raw_predictor=None):
+               factory, grid, shared, raw_predictor=None, prepared=None, training_days=None):
     origin, end = PERIODS[period]
     dates = pd.date_range(origin, end)
     print(f"[{model} {window}d {period}] Preparing origin {origin}", flush=True)
-    prepared = loader.prepare_origin(
+    if period == "test" and len(grid) != 1:
+        raise ValueError("Test requires one locked setting")
+    if prepared is not None:
+        context = (id(frame), period, policy, training_days, tuple(manifest["predictors"]))
+        if (prepared.get("context") != context or manifest["scenario"] != scenario
+                or manifest["session_history_days"] != window):
+            raise ValueError("Stale prepared context")
+        train = prepared["training"]
+        if not train.y_selected.equals(train[TARGET_COLUMNS[policy]]):
+            raise ValueError("Incorrect training target")
+        for key in ("X_train", "X_predict"):
+            if list(prepared[key]) != prepared["preprocessor"].output_columns:
+                raise ValueError("Incorrect prepared predictors")
+    elif training_days:
+        raise ValueError("Restricted fits require published window preparation")
+    prepared = prepared or loader.prepare_origin(
         frame, manifest, fit_origin=pd.Timestamp(origin), prediction_dates=dates,
         training_days=None, model="ridge" if raw_predictor else model, target_policy=policy)
     required = {"training", "candidates", "preprocessor", "X_train", "X_predict", "evaluation_keys"}
@@ -164,11 +231,16 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
     y_train = train["y_selected"].to_numpy(dtype=float)
     if not np.isfinite(y_train).all() or (y_train < 0).any():
         raise ValueError("Invalid training targets")
+    shared, delayed = split_keys(shared, candidates, period)
+    if raw_predictor:
+        allowed = KEYS + manifest["predictors"]
+        history = train[allowed + ["y_selected"]]
+        features = candidates[allowed]
     trials, best = [], None
     for params in grid:
         start = time.perf_counter()
         if raw_predictor:
-            pred, sources = raw_predictor(train, candidates, frame, manifest, params)
+            pred, sources = raw_predictor(history, features, features, manifest, params)
             out = prediction_table(candidates, eval_keys, pred, policy)
             origins = candidate_keys.assign(prediction_source=np.asarray(sources))
             out = out.merge(origins, on=KEYS, how="left", validate="one_to_one")
@@ -179,6 +251,13 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
         score = score_on_keys(out, shared)
         trial = {"params": params, "seconds": time.perf_counter() - start, **score}
         print(f"[{model} {window}d {period}] {params}: RMSE={score['rmse']:.6f}, n={score['n']}", flush=True)
+        if not raw_predictor:
+            trial["estimator"] = estimator_settings(estimator)
+            fitted = estimator.steps[-1][1] if hasattr(estimator, "steps") else estimator
+            if getattr(fitted, "n_iter_", None) is not None:
+                trial["iterations"] = int(fitted.n_iter_)
+            if hasattr(fitted, "booster_"):
+                trial["booster"] = fitted.booster_.params
         trials.append(trial)
         if best is None or score["rmse"] < best[0]["rmse"]:
             best = (trial, out)
@@ -186,6 +265,7 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
     shared_keys = key_frame(shared)[KEYS].assign(matched=True)
     out = out.merge(shared_keys, on=KEYS, how="left", validate="one_to_one")
     out["matched"] = out["matched"].eq(True)
+    out["delayed"] = pd.MultiIndex.from_frame(out[KEYS]).isin(pd.MultiIndex.from_frame(delayed))
     out = out.assign(model=model, scenario=scenario, window=window,
                      fit_origin=origin, target_policy=policy)
     date_mask = pd.to_datetime(frame["reported_date"]).isin(dates)
@@ -213,6 +293,12 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
         "train_last_date": str(train_dates.max().date()),
         "latest_label_ready_at": str(ready.max()),
         "predictors": manifest["predictors"], "trials": trials}
+    summary.update(training_days=training_days, bounds=prepared.get("bounds"),
+                   source_sha256=source_hash(), selection_cutoff=PERIODS["test"][0],
+                   delayed=score_on_keys(out, delayed) if len(delayed) else None)
+    summary["published_rows_in_last_days"] = {
+        str(days): int(train_dates.ge(pd.Timestamp(origin) - pd.Timedelta(days=days)).sum())
+        for days in WINDOWS}
     if raw_predictor:
         matched_out = out.loc[out.matched]
         direct = matched_out.loc[matched_out.prediction_source.eq("direct")]
@@ -254,6 +340,7 @@ def run(model, factory, grid, args, raw_predictor=None, context=None):
                        sklearn_version=sklearn.__version__, scenario=args.scenario,
                        target_policy=args.target_policy, window=w)
         out.to_csv(dest / "validation_predictions.csv.gz", index=False)
+        summary["prediction_sha256"] = sha256(dest / "validation_predictions.csv.gz")
         (dest / "validation_metrics.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     # All window-specific choices are fixed before any test model is scored.
     for w in WINDOWS:
@@ -265,14 +352,17 @@ def run(model, factory, grid, args, raw_predictor=None, context=None):
         summary.update(selected_params=selected[w], freeze_sha256=freeze_hash, git_commit=commit,
                        sklearn_version=sklearn.__version__, scenario=args.scenario,
                        target_policy=args.target_policy, window=w)
+        summary["prediction_sha256"] = sha256(dest / "test_predictions.csv.gz")
         (dest / "test_metrics.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         print(f"{model} {w}d: {summary['matched']}")
 
 
-def arguments():
+def arguments(training_option=False):
     parser = argparse.ArgumentParser(description="Frozen ChargeCast V2.1 benchmark")
+    if training_option:
+        parser.add_argument("--training-days", type=int, choices=WINDOWS)
     parser.add_argument("--data", default=str(ROOT / "data/processed/lifecycle_v2_1"))
-    parser.add_argument("--output", default=str(ROOT / "reports/benchmark_v21"))
+    parser.add_argument("--output", default=str(ROOT / "reports/benchmark_v21/released"))
     parser.add_argument("--scenario", choices=["daily_feed", "monthly_report"], default="daily_feed")
     parser.add_argument("--target-policy", choices=["baseline", "conservative"], default="baseline")
     return parser.parse_args()

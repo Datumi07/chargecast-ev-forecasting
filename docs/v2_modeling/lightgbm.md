@@ -1,5 +1,7 @@
 # Group B · Shared LightGBM V2.1
 
+> **Historical Group B run.** The tables below used all July and August labels. August labels became available after the September 1 fit. The [corrected benchmark](../../reports/benchmark_v21/released/README.md) uses only published validation labels and the three configurations in alignment.py. The standalone module retains the original four configurations. Running it now applies the corrected cutoff and will not reproduce these historical validation scores.
+
 The model estimates next-day recorded session starts per device. One regressor
 shares patterns across devices for each feature window. The 30 and 90 days
 describe predictor history. Both fits use all eligible published training rows.
@@ -23,7 +25,7 @@ Inspect predictions without labels separately. Do not infer inactivity from gaps
 Use Python 3.12, requirements-full.txt and the frozen Git LFS inputs on v2.
 
     python scripts/run_ci_tests.py
-    python -m src.models.v21.lightgbm
+    python -m src.models.v21.lightgbm --output outputs/group_b
 
 The run used the audited loader and shared runner at commit 286c130.
 The grid was fixed before an earlier exploratory run with a provisional

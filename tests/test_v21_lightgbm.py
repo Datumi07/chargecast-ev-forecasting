@@ -41,6 +41,7 @@ class LightGBMTest(unittest.TestCase):
             "com_id": ["001", "002", "003"] * 2,
             "reported_date": pd.to_datetime(np.repeat([v[0] for v in PERIODS.values()], 3)),
             "forecast_candidate": True, "forecast_eligible": [True, True, True] * 2,
+            "label_ready_at": pd.to_datetime(["2026-08-02"] * 3 + ["2026-10-02"] * 3),
             "sessions_target": [0., 5., np.nan] * 2,
         })
         loader = Mock()
