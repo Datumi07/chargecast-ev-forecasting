@@ -6,6 +6,13 @@ Forecast the number of recorded charging session starts per ChargePlace Scotland
 
 The [corrected V2.1 results](reports/benchmark_v21/released/README.md) use the [publication-aware protocol](docs/v2_modeling/alignment.md). The September 1 fit selected settings using 42,370 matched July labels. The 40,220 matched August labels became available September 2 and serve only as delayed diagnostics. September is a retrospective test.
 
+## Research-question evidence and model decision
+
+- [Research findings](reports/benchmark_v21/released/analysis/research_findings.md): matched RQ1–RQ3 results, local versus pooled controls, available-history strata, busy-day errors and sensitivity.
+- [Decision table](reports/benchmark_v21/released/analysis/decision_table.csv): validation-ranked settings, September diagnostics and coverage for each scenario/policy; selection never uses test RMSE.
+
+Regenerate the aggregate-only summary with `python -m src.models.v21.research_summary`. Use `--release outputs/integration/released` for a separately reproduced release, and `--check` to detect stale summaries. This does not replace the row-level `verify_release` step.
+
 ## What the results support
 
 - **Simulated daily feed.** With 90-day features and all published training, LightGBM achieved September RMSE 1.1421 on 39,512 matched device-days. Next-day delivery and seven days of monitoring after a positive event are assumptions. No live delivery logs verify them.

@@ -4,6 +4,10 @@
 
 See the [methodology](../../../docs/v2_modeling/alignment.md) and [reproduction commands](../../../README.md). All results below supersede the archived alignment run for model selection.
 
+## Research-question summary
+
+See [research findings](analysis/research_findings.md) and the [validation-ranked decision table](analysis/decision_table.csv). These are reproducible interpretations of the released aggregates and explicitly distinguish model selection from September diagnostics. No model is refit and no new row-level metrics are claimed. Run `python -m src.models.v21.research_summary --check` from the repository root.
+
 ## Selection and timing
 
 The July 1 fit produced July and August predictions. Only 42,370 common July labels published by September 1 contributed to tuning. The 40,220 August labels released September 2 were reserved for delayed diagnostics. No September labels were used to select parameters. Every fixed model refit on September 1 with the selected settings. Within September only allowed as-of predictors refresh. The separate rolling V1 control may refit on August labels starting September 2.
