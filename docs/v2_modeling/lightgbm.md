@@ -37,7 +37,7 @@ Codex assisted with implementation, tests, execution and documentation.
 Scores use the same 82,590 validation and 39,512 September device-days
 as Ridge, Lag-7 and Mean-7. Actuals and matched keys were checked against
 all three exports. Local CI passed 50 tests and skipped two legacy UI/replay
-checks. Predictions and metrics are in reports/benchmark_v21/lightgbm/.
+checks. The [original predictions and metrics](https://github.com/Datumi07/chargecast-ev-forecasting/tree/faf965d641c1683a78fa7eeb510acaf64a5c0455/reports/benchmark_v21/lightgbm/) remain available at the archived revision.
 
 | History | Validation RMSE | Test RMSE | Test MAE | Bias | Busy RMSE |
 | --- | ---: | ---: | ---: | ---: | ---: |
