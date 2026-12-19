@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from src.device_brief import BUSY, forecast_notes, evaluation_notes
+from src.device_brief import BUSY, count_text, forecast_notes, evaluation_notes
 from src.dashboard_v21 import (ROOT, NAMES, KEYS, load_data, signature, measures,
                                daily_totals, describe, alert_outcome)
 
@@ -61,6 +61,14 @@ def cards(*items):
 def notes(*items):
     body = "".join(f'<article class="note"><b>{escape(k)}</b>{escape(v)}</article>' for k,v in items)
     st.html(f'<section class="notes">{body}</section>')
+
+
+def forecast_format(df, column):
+    """Keep raw values for sorting. Avoid showing a near miss as exactly four."""
+    values = df[column]
+    if (values.round(3).eq(BUSY) & values.ne(BUSY)).any():
+        return {column: st.column_config.NumberColumn(format="%.8f")}
+    return {}
 
 
 def export(df, name):
@@ -359,7 +367,7 @@ else:
             view=history.loc[history.reported_date<=day,["com_id","reported_date","y_pred"]]
         else:
             valid=pd.notna(rec.y_true)
-            cards(("Device",device,"Scotland"),("Forecast",f"{rec.y_pred:.2f}","starts"),
+            cards(("Device",device,"Scotland"),("Forecast",count_text(rec.y_pred),"starts"),
                   ("Actual",f"{rec.y_true:.0f}" if valid else "N/A","starts"),
                   ("Signed error",f"{rec.y_pred-rec.y_true:+.2f}" if valid else "N/A","forecast − actual"))
             ref = "Lag-7" if model=="mean7" else "Mean-7"
@@ -378,11 +386,13 @@ else:
             st.caption("Dashed marker · selected day. " + ("Forecast history through this date." if forecast else "Only dates with known outcomes are plotted."))
         with b.container(border=True):
             st.subheader("Same device and date",anchor=False)
-            st.dataframe(compare.round(3),hide_index=True,width="stretch")
+            formats = forecast_format(compare, "Forecast")
+            st.dataframe(compare if formats else compare.round(3), column_config=formats, hide_index=True, width="stretch")
             st.caption("Hurdle Ridge is supplemental. " + ("" if forecast else "Error = forecast − actual."))
             export(compare,f"{device}-{day:%Y%m%d}-{w}d")
         with st.expander("Daily records"):
-            st.dataframe(view,hide_index=True)
+            formats = forecast_format(view, "y_pred")
+            st.dataframe(view, column_config=formats, hide_index=True)
             export(view,f"{device}-history")
     elif forecast:
         ranked=issued[["com_id","reported_date","y_pred"]].sort_values("y_pred",ascending=False)
@@ -390,7 +400,7 @@ else:
         top=ranked.head(10)
         cards(("Expected starts",f"{total:,.1f}","across issued forecasts"),
               ("Devices",f"{len(ranked):,}","with a forecast"),("Review flags",f"{flags:,}","4+ predicted starts"))
-        messages=[("Where to start",f"Device {top.iloc[0].com_id} has the highest forecast at {top.iloc[0].y_pred:.2f} starts. Check availability separately."),
+        messages=[("Where to start",f"Device {top.iloc[0].com_id} has the highest forecast at {count_text(top.iloc[0].y_pred)} starts. Check availability separately."),
                   ("Demand concentration",f"The top {len(top)} account for {top.y_pred.sum()/total:.1%} of predicted starts." if total else "No positive forecast for this day.")]
         if ("mean7",w) in runs and model!="mean7":
             base=runs["mean7",w]
@@ -399,7 +409,8 @@ else:
                 messages.append(("Against Mean-7",f"Expected starts differ by {pair.y_pred.sum()/pair.y_pred_ref.sum()-1:+.1%} across {len(pair):,} common devices. Mean-7 can use fallback estimates."))
         notes(*messages)
         st.subheader("Top 10 devices by expected starts",anchor=False)
-        st.dataframe(top.round(3),hide_index=True,width="stretch")
+        formats = forecast_format(top, "y_pred")
+        st.dataframe(top if formats else top.round(3), column_config=formats, hide_index=True, width="stretch")
         export(top,f"top-devices-{day:%Y%m%d}")
         st.caption("Forecast includes every eligible device on this date. Evaluation uses matched outcomes only.")
     else:

@@ -15,7 +15,7 @@ def count_text(value):
     # Avoid rounding a non-zero forecast to zero or across the alert threshold.
     if 0 < value < .005:
         return "<0.005"
-    if 0 < abs(value - BUSY) < .005:
+    if 0 < abs(value - BUSY) <= .005:
         return f"{value:.8f}".rstrip("0").rstrip(".") if abs(value - BUSY) >= 1e-8 else ("<4" if value < BUSY else ">4")
     return f"{value:.2f}"
 
@@ -92,7 +92,7 @@ def evaluation_notes(model, pred, actual, matched, reference):
                 ("How to read the gap", "Missing data gives no evidence of zero activity. "
                  "Use the arrows to inspect another date or switch to Forecast.")]
     label = NAMES[model]
-    difference = (f"{label} predicted {pred:.2f} starts and the recorded count was {actual:.0f}. "
+    difference = (f"{label} predicted {count_text(pred)} starts and the recorded count was {actual:.0f}. "
                   + describe(pred, actual))
     if actual >= 4:
         if pred >= 4:
@@ -112,7 +112,7 @@ def evaluation_notes(model, pred, actual, matched, reference):
         delta = abs(pred - actual) - abs(reference - actual)
         change = (f"Both methods had an absolute error of about {abs(pred-actual):.2f} starts." if abs(delta) < .005
                   else f"{label} was {abs(delta):.2f} starts {'closer to' if delta < 0 else 'farther from'} the recorded count than {ref}.")
-        comparison = f"{ref} predicted {reference:.2f}. {change}"
+        comparison = f"{ref} predicted {count_text(reference)}. {change}"
     else:
         comparison = f"No {ref} forecast is available for comparison."
     comparison += (" This date contributes to the matched score." if matched else
