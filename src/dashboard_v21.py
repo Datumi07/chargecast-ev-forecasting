@@ -55,12 +55,25 @@ def folder(root, name, window):
 def signature(root):
     files = [folder(root, m, w) / f for m in NAMES for w in (30,90)
              for f in ("test_predictions.csv.gz", "test_metrics.json")]
+    files.extend([RELEASE / "metrics.csv", RELEASE / "segments.csv",
+                  REPORTS / "hurdle/daily_feed/baseline/summary.csv"])
     return tuple((str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in files if p.is_file())
 
 
 def align(reference, current):
     if not reference.index.equals(current.index) or not reference.equals(current):
         raise ValueError("Device dates or recorded counts disagree across runs.")
+
+
+def merge_truth(known, current):
+    """Check all shared observations, including device days outside the benchmark."""
+    observed = current.dropna()
+    if known is None:
+        return observed
+    shared = observed.index.intersection(known.index)
+    if not observed.loc[shared].eq(known.loc[shared]).all():
+        raise ValueError("Conflicting actual counts for the same device and date.")
+    return known.combine_first(observed)
 
 
 def read_run(path, row, freeze):
@@ -79,6 +92,11 @@ def read_run(path, row, freeze):
             or not df.fit_origin.eq("2026-09-01").all() or df.matched.dtype != bool
             or not np.isfinite(df.y_pred).all() or df.y_pred.lt(0).any()):
         raise ValueError("Invalid keys, predictions or dates.")
+    actual = df.y_true.dropna()
+    if not np.isfinite(actual).all() or actual.lt(0).any() or actual.mod(1).ne(0).any():
+        raise ValueError("Recorded starts must be nonnegative integer counts.")
+    if pd.notna(row.predictions) and (len(df) != row.predictions or len(actual) != row.scored_eligible):
+        raise ValueError("Forecast or observation coverage differs from the release.")
     matched = df[df.matched]
     if (not np.isfinite(matched.y_true).all() or matched.y_true.lt(0).any()
             or matched.com_id.nunique() != row.devices):
@@ -94,7 +112,7 @@ def load_data(root, files):
     scores = catalog()
     freeze = scores.freeze_sha256.dropna().unique().item()
     runs, notices, origins, groups = {}, [], {}, {}
-    truth = None
+    truth = known = None
     for row in scores[scores.period.eq("test")].itertuples():
         key = (row.model, row.window)
         path = folder(root, *key)
@@ -105,10 +123,11 @@ def load_data(root, files):
             current = df.loc[df.matched, "y_true"]
             if truth is not None:
                 align(truth, current)
+            updated = merge_truth(known, df["y_true"])
             group = (meta["run_id"], meta["source_sha256"], meta["git_commit"])
             if groups.setdefault(row.source, group) != group:
                 raise ValueError("Mixed run provenance.")
-            truth = current
+            truth, known = current, updated
             columns = ["y_pred", "y_true", "matched"]
             if row.model == "mean7" and "prediction_source" in df:
                 columns.append("prediction_source")

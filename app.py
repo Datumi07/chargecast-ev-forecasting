@@ -72,7 +72,7 @@ def forecast_format(df, column):
 
 
 def export(df, name):
-    st.download_button("Download visible rows · CSV", df.to_csv(index=False), name+".csv", "text/csv")
+    st.download_button("Download visible rows · CSV", df.to_csv(index=False, na_rep="N/A"), name+".csv", "text/csv")
 
 
 def plot(chart, height=185):
@@ -140,7 +140,9 @@ with st.sidebar:
     w = st.radio("Feature history", [30,90], index=int(best.window==90),
                  format_func=lambda x:f"{x} days",horizontal=True,key="lookback")
     st.caption("Historical replay · Simulated daily feed · No live data")
-    st.caption(f"{len(runs)} of {len(NAMES)*2} local forecast files checked")
+    st.caption(f"{len(runs)} of {len(NAMES)*2} local forecasts verified")
+    if not runs:
+        st.caption("Published scores only · Device and network replay require local forecasts.")
     if problems:
         st.warning("Some archives failed verification.")
         with st.expander("File issues"):
@@ -201,10 +203,22 @@ if page == "Overview":
           ("RMSE reduction",f"{row.gain:+.2f}%","vs Mean-7 · same window"))
     left,right=st.columns([1.25,1])
     with left.container(border=True):
-        st.subheader("Actual vs predicted · daily starts",anchor=False)
         if frame is None:
-            unavailable()
+            st.subheader(f"Overall vs busy-day RMSE · {w} days", anchor=False)
+            errors = selected.melt(id_vars=["Method"], value_vars=["rmse", "busy_rmse"],
+                                   var_name="Sample", value_name="RMSE")
+            errors["Sample"] = errors.Sample.map({"rmse": "All days", "busy_rmse": "Busy days"})
+            plot(alt.Chart(errors).mark_point(filled=True, size=94).encode(
+                x=alt.X("RMSE:Q", scale=alt.Scale(zero=True), title=None),
+                y=alt.Y("Method:N", sort=selected.sort_values("rmse").Method.tolist(), title=None,
+                        axis=alt.Axis(labelOverlap=False, ticks=False, domain=False)),
+                color=alt.Color("Sample:N", scale=alt.Scale(range=[BLUE, AMBER]),
+                                legend=alt.Legend(orient="top", title=None)),
+                shape=alt.Shape("Sample:N", legend=alt.Legend(orient="top", title=None)),
+                tooltip=["Method", "Sample", alt.Tooltip("RMSE:Q", format=".4f")]), height=207)
+            st.caption("Published scores · Busy means 4+ actual starts. Local predictions enable daily replay.")
         else:
+            st.subheader("Actual vs predicted · daily starts",anchor=False)
             daily = daily_totals(frame)
             trend(daily)
             st.caption(f"Same devices within each date · {daily.Devices.min():,}–{daily.Devices.max():,} per day. Gaps are unscored.")
@@ -245,6 +259,9 @@ elif page == "Model Comparison":
           ("Selection timeline","July labels were available for selection. August labels arrived too late and serve as delayed diagnostics. September is a retrospective test."))
 
 elif page == "Error Analysis":
+    if pd.isna(row.busy_n) or not row.busy_n:
+        st.info("No busy-day scores are available for this selection.")
+        st.stop()
     cards(("Busy device-days",f"{int(row.busy_n):,}","4+ actual starts"),
           ("Busy RMSE",f"{row.busy_rmse:.4f}","starts per device-day"),
           ("Underestimated",f"{row.busy_underprediction_rate:.2%}","among busy days"),
@@ -311,7 +328,7 @@ else:
     st.caption(f"Planning date · {day-step:%d %b %Y}    →    Forecast date · {day:%A, %d %b %Y}   ·   Alerts use unrounded forecasts ≥ 4.")
     issued=raw[raw.reported_date.eq(day)].copy()
     matched=issued[issued.matched]
-    if issued.empty:
+    if issued.empty and (forecast or page=="Device Explorer"):
         st.info("No forecasts were issued on this date. Try the next day.")
         st.stop()
     if page=="Device Explorer":

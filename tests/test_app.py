@@ -91,3 +91,76 @@ class ExplorerTest(unittest.TestCase):
                 self.assertIn(count_text(pred), notes[0][1])
                 self.assertEqual(float(count_text(pred)) >= 4, pred >= 4)
                 self.assertEqual(notes[1][0], "Missed busy day" if pred < 4 else "Busy day detected")
+
+    def test_validation_export(self):
+        app = self.app.run()
+        app.radio(key="page").set_value("Model Comparison").run()
+        with patch("streamlit.download_button") as button:
+            next(x for x in app.radio if x.label == "Score period").set_value("validation").run()
+        from io import StringIO
+        data = pd.read_csv(StringIO(button.call_args.args[1]))
+        self.assertEqual(button.call_args.args[2], "validation-methods.csv")
+        self.assertEqual(len(data), 12)
+        self.assertTrue(data["Device-days"].eq(42370).all())
+        self.assertEqual(set(data.Source), {"Released", "Supplemental"})
+        self.assertTrue(data.loc[data.Source.eq("Supplemental"), "Bias"].isna().all())
+
+    def test_network_export_range_and_no_busy_days(self):
+        for frame in self.runs.values():
+            frame["y_true"] = 1
+            frame.loc[0, "reported_date"] = pd.Timestamp("2026-09-28")
+        app = self.app.run()
+        app.radio(key="page").set_value("Network Insights").run()
+        app.radio(key="brief_mode").set_value("Evaluation").run()
+        day = date(2026, 9, 28)
+        with patch("streamlit.download_button") as button:
+            next(x for x in app.date_input if x.label == "Network analysis range").set_value((day, day)).run()
+        self.assertFalse(app.exception)
+        self.assertIn("0.0%", html(app))
+        csv = button.call_args.args[1]
+        self.assertIn("2026-09-28", csv)
+        self.assertNotIn("2026-09-29", csv)
+
+
+class ArchiveTest(unittest.TestCase):
+    def test_alignment(self):
+        from src.dashboard_v21 import align, merge_truth
+        keys = pd.MultiIndex.from_product([["001"], pd.date_range("2026-09-01", periods=3)])
+        values = pd.Series([2., 3., float("nan")], index=keys)
+        with self.assertRaises(ValueError):
+            align(values.iloc[:1], values.iloc[1:2])
+        known = merge_truth(None, values)
+        known = merge_truth(known, pd.Series([4.], index=keys[2:]))
+        self.assertEqual(len(known), 3)
+        with self.assertRaisesRegex(ValueError, "Conflicting actual"):
+            merge_truth(known, pd.Series([7.], index=keys[1:2]))
+
+    def test_loader_excludes_conflicting_unmatched_actual(self):
+        import hashlib
+        import json
+        from tempfile import TemporaryDirectory
+        from src.dashboard_v21 import folder, load_data, measures, signature
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rows = []
+            for model, actual in [("lightgbm", 2), ("ridge", 7), ("mean7", 2)]:
+                params = dict(scenario="daily_feed", target_policy="baseline", window=90)
+                df = pd.DataFrame(dict(com_id="001", reported_date=["2026-09-01", "2026-09-02"],
+                    matched=[True, False], y_pred=[4., 3.], y_true=[5., actual],
+                    fit_origin="2026-09-01", model=model, **params))
+                path = folder(root, model, 90)
+                path.mkdir(parents=True)
+                file = path / "test_predictions.csv.gz"
+                df.to_csv(file, index=False)
+                meta = dict(**params, run_id="run", git_commit="commit", source_sha256="source",
+                            freeze_sha256="freeze", prediction_sha256=hashlib.sha256(file.read_bytes()).hexdigest())
+                (path / "test_metrics.json").write_text(json.dumps(meta))
+                rows.append(dict(**params, model=model, Method=NAMES[model], devices=1, period="test",
+                                 predictions=2, scored_eligible=2, source="Released", freeze_sha256="freeze",
+                                 **measures(df[df.matched])))
+            with patch("src.dashboard_v21.catalog", return_value=pd.DataFrame(rows)):
+                _, runs, errors, _ = load_data(root, signature(root))
+            self.assertEqual(set(runs), {("lightgbm", 90), ("mean7", 90)})
+            self.assertEqual(runs["lightgbm", 90].com_id.iloc[0], "001")
+            self.assertEqual(len(errors), 1)
+            self.assertIn("Conflicting actual", errors[0])

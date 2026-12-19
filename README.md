@@ -4,7 +4,7 @@ DATA2010 · VinUniversity
 
 Forecast the number of recorded charging session starts per ChargePlace Scotland charging device for the next day.
 
-**Best daily-feed model** · LightGBM with 90-day features reduced RMSE by 8.14% against Mean-7 across 39,512 matched September device-days. This replay assumes daily data delivery. The dashboard still shows the earlier V1 cohort.
+**Best daily-feed model** · LightGBM with 90-day features reduced RMSE by 8.14% against Mean-7 across 39,512 matched September device-days. This replay assumes daily data delivery. The [V2.1 dashboard](#dashboard) opens with these published scores.
 
 [Forecasting code](src/models/v21/) · [Published results](reports/benchmark_v21/released/) · [Data and forecast archives](reports/benchmark_v21/README.md) · [Tests](tests/)
 
@@ -35,6 +35,40 @@ Run the combined benchmark for primary outputs. Its three LightGBM settings are 
 - [Combined baseline benchmark](src/models/v21/p0.py)
 - [V2 benchmark runner](src/models/v21/benchmark.py)
 - [Historical V1 report](reports/report.md)
+
+## Dashboard
+
+From the repository root, use Python 3.12 in a fresh virtual environment.
+For published results alone, run the following commands without training.
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -p "test_app.py"
+python -m streamlit run app.py
+```
+
+Overview compares overall and busy-day errors until predictions are available.
+Model Comparison covers six methods at two lookbacks for July and September.
+Error Analysis separates underprediction from missed alerts. Device Explorer
+and Network Insights require local predictions for the chosen method and window.
+
+For a full dashboard replay from the frozen features, stop Streamlit and run
+the following commands in order. Stop on any nonzero exit code.
+
+```bash
+git lfs pull
+python -m pip install -r requirements-full.txt
+python scripts/restore_v21_sources.py
+python -m src.models.v21.alignment --output outputs/integration/released
+python -m src.models.v21.hurdle --output outputs
+python -m streamlit run app.py
+```
+
+Check the sidebar for 12 of 12 verified forecasts. If fewer appear, check
+File issues and confirm both runs finished in this checkout. The loader checks
+checksums, metadata, matched scores and agreement on shared observations.
+Keep local prediction files out of Git. Hurdle remains supplemental.
+The full study below also includes sensitivity analyses outside the dashboard.
 
 ## Reproduce V2.1
 
@@ -69,7 +103,7 @@ The separate baseline runner (`python -m src.models.v21.p0 --output outputs/base
 | `tests/` | Synthetic and integration checks |
 | `docs/v2_modeling/` | Experiment protocol and team handoff |
 | `reports/benchmark_v21/` | Published aggregate results and an index of earlier experiments |
-| `app.py`, other `src/` and `reports/` paths | Historical V1 pipeline and dashboard until migrated |
+| `app.py`, other `src/` and `reports/` paths | V2.1 Streamlit app and supporting modules alongside historical V1 artifacts |
 
 ## Hurdle Ridge experiment
 
