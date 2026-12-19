@@ -91,6 +91,8 @@ def compare(args, freeze_hash, commit, models=MODELS, filename="p0_metrics.csv")
                              "freeze_sha256": freeze_hash, "git_commit": commit})
     result = pd.DataFrame(rows)
     for method in METHODS:
+        if method not in models:
+            continue
         ref = result.loc[result.model.eq(method), ["period", "window", "rmse"]]
         ref = ref.rename(columns={"rmse": "reference_rmse"})
         result = result.merge(ref, on=["period", "window"], how="left", validate="many_to_one")

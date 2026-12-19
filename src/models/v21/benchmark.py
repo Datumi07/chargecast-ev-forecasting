@@ -124,7 +124,7 @@ def prediction_table(candidates, evaluation_keys, pred, target_policy="baseline"
 
 def source_hash():
     # Include uncommitted estimator and protocol changes, independent of Git HEAD.
-    paths = ["benchmark.py", "alignment.py", "baselines.py", "ridge.py", "poisson.py", "lightgbm.py"]
+    paths = ["benchmark.py", "alignment.py", "baselines.py", "ridge.py", "poisson.py", "lightgbm.py", "hurdle.py"]
     return hashlib.sha256("".join(sha256(Path(__file__).with_name(p)) for p in paths).encode()).hexdigest()
 
 
@@ -196,7 +196,7 @@ def fit_period(loader, frame, manifest, period, model, scenario, window, policy,
         raise ValueError("Restricted fits require published window preparation")
     prepared = prepared or loader.prepare_origin(
         frame, manifest, fit_origin=pd.Timestamp(origin), prediction_dates=dates,
-        training_days=None, model="ridge" if raw_predictor else model, target_policy=policy)
+        training_days=None, model="ridge" if raw_predictor or model == "hurdle" else model, target_policy=policy)
     required = {"training", "candidates", "preprocessor", "X_train", "X_predict", "evaluation_keys"}
     if not isinstance(prepared, dict) or not required.issubset(prepared):
         raise TypeError("Audited prepare_origin must return a dictionary with training, candidates, preprocessor, X_train, X_predict, evaluation_keys")
@@ -327,7 +327,7 @@ def load_context(args):
     return loader, frames, shared, freeze_hash, commit
 
 
-def run(model, factory, grid, args, raw_predictor=None, context=None):
+def run(model, factory, grid, args, raw_predictor=None, context=None, run_id=None):
     loader, frames, shared, freeze_hash, commit = context if context is not None else load_context(args)
     selected = {}
     for w in WINDOWS:
@@ -336,7 +336,7 @@ def run(model, factory, grid, args, raw_predictor=None, context=None):
         dest.mkdir(parents=True, exist_ok=True)
         selected[w], out, summary = fit_period(loader, frame, manifest, "validation",
                 model, args.scenario, w, args.target_policy, factory, grid, shared["validation"], raw_predictor)
-        summary.update(selected_params=selected[w], freeze_sha256=freeze_hash, git_commit=commit,
+        summary.update(run_id=run_id, selected_params=selected[w], freeze_sha256=freeze_hash, git_commit=commit,
                        sklearn_version=sklearn.__version__, scenario=args.scenario,
                        target_policy=args.target_policy, window=w)
         out.to_csv(dest / "validation_predictions.csv.gz", index=False)
@@ -349,7 +349,7 @@ def run(model, factory, grid, args, raw_predictor=None, context=None):
         _, out, summary = fit_period(loader, frame, manifest, "test",
                 model, args.scenario, w, args.target_policy, factory, [selected[w]], shared["test"], raw_predictor)
         out.to_csv(dest / "test_predictions.csv.gz", index=False)
-        summary.update(selected_params=selected[w], freeze_sha256=freeze_hash, git_commit=commit,
+        summary.update(run_id=run_id, selected_params=selected[w], freeze_sha256=freeze_hash, git_commit=commit,
                        sklearn_version=sklearn.__version__, scenario=args.scenario,
                        target_policy=args.target_policy, window=w)
         summary["prediction_sha256"] = sha256(dest / "test_predictions.csv.gz")

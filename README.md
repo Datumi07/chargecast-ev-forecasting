@@ -71,6 +71,25 @@ The separate baseline runner (`python -m src.models.v21.p0 --output outputs/base
 | `reports/benchmark_v21/` | Published aggregate results and an index of earlier experiments |
 | `app.py`, other `src/` and `reports/` paths | Historical V1 pipeline and dashboard until migrated |
 
+## Hurdle Ridge experiment
+
+Run after fetching the frozen LFS inputs. The synthetic tests need no dataset.
+
+```bash
+python -m unittest discover -s tests -p "test_v21_hurdle.py"
+python -m src.models.v21.hurdle --output outputs
+```
+
+Logistic regression estimates the probability of any session. Ridge fits positive days
+only. Multiply that probability by the conditional forecast floored at one session.
+Keep fractional expectations. Each stage fits its own scaler on its training subset.
+The gate uses fixed C=1. Both Hurdle and ordinary Ridge select alpha separately
+per lookback on released validation labels, then refit at September 1.
+
+See `outputs/hurdle_comparison/comparison/daily_feed/baseline/metrics.csv` for
+matched 30/90-day scores and `delayed_metrics.csv` for late validation labels.
+This exploratory run leaves the published model ranking unchanged.
+
 ## Team workflow
 
 | Workstream | Branch from integrated v2 | Deliverable |
@@ -78,7 +97,7 @@ The separate baseline runner (`python -m src.models.v21.p0 --output outputs/base
 | Ridge / integration | `feature/v21-p0-benchmark` | Ridge, baselines, runner and documentation |
 | Group A | `feature/v21-poisson` | Shared Poisson model |
 | Group B | `feature/v21-lightgbm` | Shared LightGBM model |
-| Optional fourth model | separate branch after primary benchmark | Hurdle Ridge |
+| Optional fourth model | integrated in `v2` | Hurdle Ridge experiment |
 
 Target `v2` for integration pull requests. Do not modify frozen inputs, change the experimental split, or publish V2 metrics before actual execution and review. Keep V1 artifacts separate. Update the dashboard only after the matched V2 results are verified.
 
