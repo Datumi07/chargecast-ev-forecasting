@@ -9,6 +9,19 @@ env/
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+
+# Local assistant and editor state
+/.codex/
+/.claude/settings.local.json
+/.cursor/workspace.json
+
 # Raw data
 data/raw/*
 !data/raw/README.md
@@ -29,10 +42,12 @@ data/processed/*
 
 # Local team assignment
 /docs/ChargeCast_Progress_and_Team_Assignments.docx
+
 # Model artifacts
 *.pkl
 *.pickle
 *.joblib
+
 # OS/editor/temp
 .DS_Store
 Thumbs.db
@@ -40,13 +55,15 @@ Thumbs.db
 .idea/
 *.log
 *.tmp
+*.swp
+~$*
 
 # Regenerated diagnostics and validation trial details
 /reports/modeling/
 /reports/poisson/alternative/validation_*_forecasts.csv
 /reports/poisson_validation/
 outputs/
-outputs_test/
+/outputs_*/
 
 # V2 record-level audits (can be large)
 /reports/lifecycle_v2/excluded_records.csv

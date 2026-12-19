@@ -1,5 +1,11 @@
 # ChargePlace Scotland data
 
+## V2.1 benchmark
+
+Use Git LFS to fetch the [frozen snapshot](processed/lifecycle_v2_1/FREEZE.json). The current pipeline combines session, registry, ticket and network data. See the [data dictionary](../docs/lifecycle_v2_1_dictionary.csv) and [reproduction instructions](../README.md#reproduce-v21).
+
+## Historical V1 panel
+
 [Monthly performance workbooks](https://chargeplacescotland.org/monthly-charge-point-performance/) cover September 2025 through September 2026. The [manifest](../config/input_manifest.json) selects 13 session and 13 uptime workbooks. See [ingestion audit](../reports/data_quality/ingestion_audit.csv) for row counts and SHA-256 checksums. Confirm redistribution terms with the provider before sharing workbooks.
 
 Place the originals directly in raw/ and run `python reproduce.py --raw data/raw` from the repository root. Without originals, `python reproduce.py --refit` starts at the committed panel.
@@ -11,7 +17,7 @@ Place the originals directly in raw/ and run `python reproduce.py --raw data/raw
 
 See [cleaning decisions](../docs/data_cleaning.md), [daily fields](../docs/data_dictionary.csv) and [source fields](../docs/session_registry_dictionary.csv).
 
-## Processed data
+### Processed data
 
 `daily_panel.csv.gz` is the main modelling table. Pandas reads gzip automatically. Preserve `com_id` as string and `sessions_target` as nullable integer. `registry_monthly.csv` is audit metadata, not contemporaneously available model input.
 

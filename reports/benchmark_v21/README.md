@@ -15,12 +15,3 @@ The older V1 Poisson exports remain tracked for replay and audit. An ignore rule
 ## Reproducing current results
 
 Follow the [reproduction commands](../../README.md#reproduce-v21) with a separate output directory. Keep row-level predictions, fitting logs and trial exports in `outputs/`. Publish reviewed aggregate tables and figures after verifying the run. Frozen data and manifests must remain byte-identical.
-
-For a source-only review of the branches, fetch both remote refs and run
-
-```bash
-git diff --stat origin/main...origin/v2 -- src tests scripts app.py reproduce.py
-git log --no-merges --shortstat origin/main..origin/v2 -- src tests scripts app.py reproduce.py
-```
-
-The first command compares source changes since the common ancestor. The second shows individual changes to those paths. Neither measures individual effort.
