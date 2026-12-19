@@ -69,3 +69,17 @@ outputs_test/
 /reports/lifecycle_v2_1/*.csv.gz
 /reports/lifecycle_v2_1/tickets_quarantined.csv
 /reports/lifecycle_v2_1/unmatched_ticket_devices.csv
+
+# Keep detailed experiment exports local. Published comparison tables stay visible.
+/reports/benchmark_v21/**/prediction*.csv*
+/reports/benchmark_v21/**/*_predictions.csv*
+/reports/benchmark_v21/**/rolling_legacy/*.csv.gz
+/reports/benchmark_v21/**/rolling_legacy/validation_*.csv
+/reports/benchmark_v21/**/rolling_legacy/test_*.csv
+/reports/benchmark_v21/alignment/
+/reports/benchmark_v21/released/**/test_metrics.json
+/reports/benchmark_v21/released/**/validation_metrics.json
+/reports/**/validation_*_forecasts.csv*
+/reports/**/forecasts.csv
+/reports/**/fit_audit.csv
+/reports/**/device_fit_failures.csv

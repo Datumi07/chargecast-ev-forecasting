@@ -13,7 +13,7 @@ class BenchmarkTests(unittest.TestCase):
         self.candidates = pd.DataFrame({
             "com_id": ["001", "002", "003"],
             "reported_date": pd.to_datetime(["2026-07-01"] * 3),
-            "y_selected": [4., np.nan, 0.],
+            "sessions_target": [4., np.nan, 0.],
         })
         self.keys = self.candidates.iloc[[0, 2]][["com_id", "reported_date"]]
 

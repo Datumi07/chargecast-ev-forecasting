@@ -9,3 +9,11 @@ data/processed/lifecycle_v2_1/*.csv.gz filter=lfs diff=lfs merge=lfs -text
 data/processed/lifecycle_v2_1/** -text
 src/model_data_v21.py -text
 tests/test_v21.py -text
+
+# Generated tables fold by default in GitHub diffs. Preserve frozen bytes and LFS filters.
+data/processed/**/*.csv linguist-generated=true
+reports/poisson/**/forecasts.csv linguist-generated=true
+reports/poisson/**/fit_audit.csv linguist-generated=true
+reports/poisson/device_fit_failures.csv linguist-generated=true
+reports/**/*.csv.gz linguist-generated=true
+reports/benchmark_v21/**/*_metrics.json linguist-generated=true

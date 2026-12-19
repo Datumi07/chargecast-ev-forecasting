@@ -1,0 +1,5 @@
+period,model,window,scenario,target_policy,n,rmse,mae,bias,busy_n,busy_rmse,busy_underprediction_rate,selected_alpha,source
+validation,hurdle,30,daily_feed,baseline,42370,1.163247,0.794954,,,,,10,console
+validation,hurdle,90,daily_feed,baseline,42370,1.160286,0.783795,,,,,0.1,console
+test,hurdle,30,daily_feed,baseline,39512,1.1603389152180958,0.8001712844362231,0.012563688705332289,3585,2.5955541908323694,0.8334728033472804,10,console
+test,hurdle,90,daily_feed,baseline,39512,1.1564760093241975,0.7932106095915668,-0.019645648322293038,3585,2.6125389666331262,0.8415620641562064,0.1,console

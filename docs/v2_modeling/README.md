@@ -1,10 +1,12 @@
 # ChargeCast V2 — Modeling handoff (Poisson & LightGBM)
 
+> See the [local implementation and audit](alignment.md) for the current workflow. The handoff below records the original team protocol. The required loader and test are now present.
+
 > AI-assisted brainstorming and review notes, not a submission-ready implementation. Each model owner must understand, independently implement and verify their work within the DATA2010 course policy. Do not report results until measured.
 
 ## 1. Objective and scope
 
-Predict the expected number of **recorded charging session starts per device per next day**. It is not a prediction of unique customers, connector uptime, charging duration, or future energy use. V1 stays on main; develop on v2-based branches. Core methods: Ridge, Poisson, LightGBM and Hurdle Ridge. Do not add more algorithms.
+Predict the expected number of **recorded charging session starts per device per next day**. It is not a prediction of unique customers, connector uptime, charging duration, or future energy use. V1 stays on main; develop on v2-based branches. The corrected comparison covers Ridge, Poisson, LightGBM and historical baselines. Hurdle Ridge remains optional and was not run.
 
 V1 kept a stable cohort (1,678 devices). V2.1 retains 4,147 union devices on 395 days (1,638,065 device-days); 756,393 valid baseline targets, including 350,954 inferred zeros, and 881,672 unknown targets. Union inclusion does not mean every device-day is fit/evaluation eligible. Four sources: sessions, uptime registry, tickets and network summary. Lifecycle is rule-based observational evidence, not actual live status; no retrospective profiles or same-day label fields as predictors.
 
@@ -15,6 +17,8 @@ After the lead integrates the reviewed source and data, fetch v2, create a perso
 Data root: `data/processed/lifecycle_v2_1/`. Require `FREEZE.json` status READY_FOR_CONTROLLED_BENCHMARK and verify hashes. Per scenario (daily_feed or monthly_report), load features_30d.csv.gz or features_90d.csv.gz and corresponding predictors_30d.json / predictors_90d.json. Keep com_id as string, dates parsed, target missing as missing. Review docs/lifecycle_v2_1.md, src/model_data_v21.py, tests/test_v21.py and the implementation/readiness reports once integrated. Do not mix scenarios or use the legacy lifecycle_v2 export.
 
 ## 3. Shared experimental contract
+
+The [corrected run](alignment.md) supersedes earlier tuning instructions throughout this handoff. July and August define the prediction period. Only labels available at the September 1 fit can influence selection. In addition to the primary all-history fit, the controlled duration experiment uses 30 and 90 calendar days ending at the last eligible published label. Keep the same feature windows, cutoffs, and scored keys. See the [root README](../../README.md) for the current output paths and reproduction commands.
 
 | Setting | Locked value |
 |---|---|
@@ -27,7 +31,7 @@ Data root: `data/processed/lifecycle_v2_1/`. Require `FREEZE.json` status READY_
 | Final fit origin | 2026-09-01 |
 | Retrospective test dates | 2026-09-01 through 2026-09-30 inclusive |
 | Target policy | baseline first, conservative sensitivity later |
-| Tuning | validation RMSE only; no test-informed selection |
+| Tuning | Common validation RMSE with label_ready_at <= 2026-09-01 only. Later truth is diagnostic. |
 | Metrics | RMSE, MAE, bias (predicted minus actual), RMSE on actual >=4, coverage |
 | Fit strategy | fixed at each origin; daily as-of features for subsequent days |
 
@@ -36,7 +40,7 @@ July 1 fit cannot see June labels published July 2. September 1 fit cannot see A
 ## 4. Loader contract (read the source)
 
 - load_features(folder, scenario, window) -> (frame, manifest). Use manifest['predictors'] only. It checks feature/manifest hashes when FREEZE.json exists.
-- prepare_origin(f, manifest, fit_origin, prediction_dates, training_days=None, model='poisson' or 'lightgbm', target_policy='baseline') -> training, candidates, preprocessor, X_train, X_predict, evaluation_keys.
+- prepare_origin(f, manifest, fit_origin, prediction_dates, training_days=None, model='poisson' or 'lightgbm', target_policy='baseline') -> dictionary with keys training, candidates, preprocessor, X_train, X_predict, evaluation_keys (not a tuple).
 - Training y = training['y_selected']; fit only on eligible rows. The returned candidates are selected independently of future targets. X_train and X_predict match their row order.
 - shared_evaluation_keys([(f30,m30),(f90,m90)], dates, target_policy='baseline') computes common keys (com_id, reported_date). Use one common validation/test set across windows and methods. Merge one-to-one; never rely on row position after sorting. Do not silently drop missing predictions.
 - NumericPreprocessor is fitted on selected train only. Poisson: finite median-imputed data with missing indicators. LightGBM: native NaN and indicators. Never refit preprocessing on evaluation. Do not fill missing Y or use target_valid, label_ready_at, retrospective device_status, future coverage, or complete_features as X.
@@ -52,7 +56,7 @@ Recommended primary specification: shared LGBMRegressor with regression/L2 objec
 
 ## 7. Outputs and fair comparison
 
-Proposed output directory: reports/benchmark_v21/{poisson,lightgbm}/<scenario>/<target_policy>/<window>d/. Save validation/test predictions keyed by com_id, reported_date; columns y_true (nullable), y_pred, model, scenario, window, fit_origin, target_policy. Store candidate/forecast coverage including unscored rows; keep matched evaluation scores separate from all-eligible scores. Also save hyperparameters, training row count, predictor list, preprocessing policy, elapsed time, errors/limitations, commit and dataset provenance. Use the shared Lag-7 and Mean-7 baselines in src/models/v21/baselines.py. Their fallback is the device training mean, then the global training mean, computed using labels available at the fit origin. Report direct coverage and fallback counts separately. No fabricated predictions or metric files.
+The combined runner writes to reports/benchmark_v21/released/{poisson,lightgbm}/<scenario>/<target_policy>/<window>d/. Save validation/test predictions keyed by com_id, reported_date; columns y_true (nullable), y_pred, model, scenario, window, fit_origin, target_policy. Store candidate/forecast coverage including unscored rows; keep matched evaluation scores separate from all-eligible scores. Also save hyperparameters, training row count, predictor list, preprocessing policy, elapsed time, errors/limitations, commit and dataset provenance. Use the shared Lag-7 and Mean-7 baselines in src/models/v21/baselines.py. Their fallback is the device training mean, then the global training mean, computed using labels available at the fit origin. Report direct coverage and fallback counts separately. No fabricated predictions or metric files.
 
 Expected primary test counts from supplied audit (not model scores): daily_feed 30d eligible labels 39,512, 90d 39,920; monthly_report 30d 37,287, 90d 39,659. Candidate rows 124,410 per scenario/window. Exact shared keys must be computed, not hard-coded. Check matched y_true equality across methods. Metric definitions: MAE = mean abs(error), RMSE = sqrt(mean squared error), bias = mean(error), busy RMSE on y_true >=4; coverage report numerators and denominators.
 
@@ -73,7 +77,7 @@ Order: integrate and verify snapshot -> primary daily_feed benchmark -> compare 
 
 ## 9. Implementation and Git workflow
 
-**Gate:** restore the original frozen source and tests from the audit package, verify the loader SHA-256 against FREEZE.json, run the audit tests and synthetic benchmark tests, and review/merge the Ridge/runner PR first. Do not reconstruct the frozen loader from this README. The runner is a review draft until tested against the original loader and actual LFS artifacts. In particular, verify the actual selected-label and candidate return schema against the runner before declaring it ready.
+**Gate** — Verify the original loader and audit test hashes before training. The integrated loader returns a dictionary. The benchmark checks its schema, row order and label publication. Run the repository tests and follow the [root instructions](../../README.md) for the combined experiment.
 
 After the lead announces that the runner is integrated, each group starts from a clean checkout:
 
@@ -85,7 +89,7 @@ git pull --ff-only origin v2
 git lfs pull
 git switch -c feature/v21-poisson
 python -m pip install -r requirements-full.txt
-````
+```
 
 LightGBM owners use `feature/v21-lightgbm` instead. Git cannot create a branch named `v2/poisson` while the branch `v2` exists.
 
@@ -95,9 +99,9 @@ Run from repository root:
 
 ```bash
 python -m unittest discover -s tests -p "test_v21_benchmark.py"
-python -m src.models.v21.poisson
-# or: python -m src.models.v21.lightgbm
-````
+python -m src.models.v21.poisson --output outputs/individual
+# or: python -m src.models.v21.lightgbm --output outputs/individual
+```
 
 The default run evaluates both windows under daily_feed / baseline. Save validation_predictions.csv.gz, validation_metrics.json, test_predictions.csv.gz and test_metrics.json in the matching output directories. Add model-specific tests and a concise method note, library version, convergence diagnostics where relevant, and a description of actual contribution. Include model outputs only after they have actually been generated and inspected. No test-informed tuning.
 
@@ -105,4 +109,4 @@ Commit only your group's paths and open a pull request with base `v2`, not `main
 
 ## 10. P0 execution and scope
 
-Unsupervised learning is outside the V2 scope. First complete the shared benchmark, Ridge and two historical baselines. Use `python scripts/restore_v21_sources.py --source /path/to/extracted-audit --apply` to restore missing, exact-hash original source files; it never overwrites mismatched existing files. `--strict` checks every source hash for full raw-data regeneration provenance. Run `python -m pytest tests/test_v21.py tests/test_v21_benchmark.py tests/test_v21_p0.py -q` after restoring the original test. Run `python -m src.models.v21.p0` to train Ridge and evaluate both baselines on the same validation/test keys for both feature windows. The default scenario is daily_feed with baseline target policy. A combined comparison CSV is generated only after all runs complete and matched keys/actuals/metrics are verified. Do not report real-data metrics until execution succeeds. Preserve the existing model-owner interface; groups may rebase or merge v2 into their feature branches after the P0 changes have been reviewed.
+Unsupervised learning is outside the V2 scope. First complete the shared benchmark, Ridge and two historical baselines. Use `python scripts/restore_v21_sources.py --source /path/to/extracted-audit --apply` to restore missing, exact-hash original source files; it never overwrites mismatched existing files. `--strict` checks every source hash for full raw-data regeneration provenance. Run `python -m pytest tests/test_v21.py tests/test_v21_benchmark.py tests/test_v21_p0.py tests/test_v21_loader_integration.py -q` after restoring the original test. Run `python -m src.models.v21.p0` to train Ridge and evaluate both baselines on the same validation/test keys for both feature windows. The default scenario is daily_feed with baseline target policy. A combined comparison CSV is generated only after all runs complete and matched keys/actuals/metrics are verified. Do not report real-data metrics until execution succeeds. Preserve the existing model-owner interface; groups may rebase or merge v2 into their feature branches after the P0 changes have been reviewed.

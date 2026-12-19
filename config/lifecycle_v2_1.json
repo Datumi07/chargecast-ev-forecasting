@@ -1,0 +1,26 @@
+{
+  "publication_delay_days": 1,
+  "daily_zero_carry_days": 7,
+  "min_valid_days": 2,
+  "history_min_valid_days": 2,
+  "early_history_start": null,
+  "reliable_registry_months": [],
+  "registry_reliable": true,
+  "inactive_months": 3,
+  "active_months": 9,
+  "active_window": 13,
+  "recent_required": 2,
+  "new_months": 6,
+  "new_ratio": 0.8,
+  "network_gaps": [
+    [
+      "2026-08-01",
+      "2026-08-02",
+      "2026-08-03"
+    ]
+  ],
+  "uncertain_dates": [
+    "2025-10-26",
+    "2026-03-29"
+  ]
+}

@@ -1,0 +1,75 @@
+column,meaning,availability
+com_id,Normalized device identifier; union of valid session and registry IDs,key only
+reported_date,Calendar date written in unverified source timezone,key and known calendar
+observed_session_rows,Deduplicated raw daily start row count; zero means no recorded rows,retrospective audit only
+sessions_target,Nullable nonnegative integer; raw count only where target_valid,evaluation label; usable for training only after source release
+target_valid,True only for assumed_observed coverage,retrospective control
+is_inferred_zero,Valid target zero under V1 monthly coverage assumption,retrospective control
+zero_is_assumed,Compatibility alias of is_inferred_zero,retrospective control
+coverage_status,assumed_observed / unknown_whole_month / uncertain_time_boundary / known_network_gap,retrospective audit only
+observation_period,before_first_observation / within_observed_span / after_last_observation at monthly precision,retrospective audit only
+month_session_rows,Session rows in reporting workbook month; may include later records,retrospective audit only
+device_status,ACTIVE / NEW / INACTIVE / UNKNOWN observational lifecycle proxy,completed exports available strictly before row date
+device_status_reason,Rule explaining exclusive lifecycle assignment,audit only
+first_seen,First observed month start; not installation date,profile cutoff only
+last_seen,Last observed month end; not removal date,profile cutoff only
+months_present,Number of independent registry months at cutoff,profile cutoff only
+months_with_sessions,Number of session report months at cutoff; ticket presence is separate,profile cutoff only
+months_since_first_seen,Completed available months since first observation inclusive,profile cutoff only
+presence_ratio,Union presence months divided by completed months since first seen,profile cutoff only
+recent_presence_3m,Union presence in last three completed available months,profile cutoff only
+consecutive_missing_months,Trailing completed available months without union presence,profile cutoff only
+days_since_last_session,Cutoff minus most recent available recorded session date,profile cutoff only
+monthly_presence_history,Semicolon-separated registry/session/ticket union observation months,profile cutoff only
+total_sessions,Sum of valid targets; missing when no valid days,profile cutoff only
+observed_session_rows_total,Raw counts including invalid-target days,profile cutoff only
+valid_observation_days,Number of nonmissing valid targets,profile cutoff only
+missing_observation_days,Number of missing targets,profile cutoff only
+inferred_zero_count,Number of valid zeros under inherited assumption,profile cutoff only
+mean_daily_sessions / median_daily_sessions,Mean / median of valid targets only,profile cutoff only
+positive_day_ratio / zero_day_ratio,Share of valid days positive / zero,profile cutoff only
+mean_sessions_on_positive_days,Mean of positive valid targets,profile cutoff only
+longest_zero_streak,Maximum consecutive valid zero days; missing interrupts,profile cutoff only
+longest_missing_streak,Maximum consecutive missing target days,profile cutoff only
+demand_std,Sample standard deviation on valid targets,profile cutoff only
+mean_sessions_7d / 30d / 90d,Trailing calendar means on valid targets,profile cutoff only
+recent_historical_difference,Last 30-day mean minus mean of preceding valid history,profile cutoff only
+recent_historical_ratio,Last 30-day mean divided by preceding mean; missing if denominator zero,profile cutoff only
+demand_trend_slope,OLS slope per calendar day on valid targets when at least two exist,profile cutoff only
+coverage_ratio,Valid days divided by calendar days,profile cutoff only
+lag_L,Exact calendar lag L=1/7/14/28 of initial matching-month counts; missing until release,predictor
+lag_L_missing,Indicator that available calendar lag is missing,predictor
+valid_days_W,Released valid observations in preceding W=7/30/90 calendar days,predictor
+coverage_ratio_W,valid_days_W divided by W including unavailable startup days,predictor
+missing_days_W,W minus valid_days_W including unavailable startup days,predictor
+mean_sessions_W / demand_std_W,Past released valid mean / sample std; minimum count configurable,predictor
+zero_day_ratio_W / positive_day_ratio_W,Past released valid zero / positive share; missing for empty window,predictor
+weekday / month,Prediction-date weekday 0=Monday / calendar month,predictor
+split / recommended_period,V1 chronological partition / February onward evaluation flag,evaluation control
+history_window_available,At least 30 or 90 calendar rows precede prediction date,evaluation control
+label_eligible,Valid recommended-period label with calendar window available,evaluation control not training availability
+complete_features,Every allowlisted predictor present,evaluation control
+label_available_date,Latest contributing source export release for retrospective target; usable strictly after this date,training availability control
+sessions_at_source_release,Initial matching-calendar-month recorded count under target coverage mask; excludes out-of-month corrections,predictive history only after calendar-month publication
+ticket_id,Normalized source ticket identifier,audit key
+source_row / source_file / report_month,Original workbook provenance and assigned reporting month,audit only
+date_reported / date_closed,Source reported and closure timestamps; timezone unverified,audit only until export publication
+status / root_cause,Final export snapshot values; no state-change history,status never a predictor; root-cause classification usable only after export publication
+ticket_type,fault / remote_request / unknown / other_support from root-cause text,audit category and as-of event filter
+is_communication_fault,Fault-labelled cause mentions communication or transmission,as-of event filter
+usable_event,Nonquarantined unique within-export ticket event,audit control
+quarantine_reason,Empty formatted row or invalid keys/time or same-export ID conflict or duplicate copy,audit only
+available_date,No earlier than monthly export release or reported date,as-of ticket control
+closure_available_date,No earlier than export release or valid closure date; invalid/missing closures stay unknown,as-of closure-evidence control
+fault_tickets_Wd,Distinct known fault snapshots reported in previous W=7/30/90 calendar days; current month unavailable,predictor; 90d excluded from 30d allowlist
+communication_faults_Wd,Same window count restricted to communication fault labels,predictor; 90d excluded from 30d allowlist
+days_since_last_reported_fault,Elapsed days to most recent report with fault classification already published; missing if none,predictor
+faults_without_known_closure,Known reported fault tickets without usable closure evidence before cutoff; not confirmed unresolved faults or downtime,predictor
+recent_reported_uptime,Latest published monthly reliability_pct on original 0?100 scale; not contemporaneous operating status,predictor
+uptime_age_days,Days since end of most recent published uptime month,predictor
+ticket_history_available,At least one completed ticket export assumed published before cutoff; zero event counts still do not establish absence of faults,predictor
+registry / session / ticket,Separate monthly source-presence flags in presence_monthly_v2.csv,retrospective audit only
+prediction_cutoff,Date a lifecycle snapshot first becomes usable,as-of metadata
+all_13_months_low_use,13 registry months and mean utilization at/below device empirical quartile,profile EDA only
+intermittent_high_use,Incomplete session-month presence and utilization at/above device empirical upper quartile,profile EDA only
+declining_demand / recently_first_observed / disappeared_recently,EDA flags based on retrospective slope / final NEW label / trailing missing months,profile EDA only
