@@ -4,15 +4,15 @@ DATA2010 · VinUniversity
 
 Forecast the number of recorded charging session starts per ChargePlace Scotland charging device for the next day.
 
-**Best daily-feed model** · LightGBM with 90-day features reduced RMSE by 8.14% against Mean-7 across 39,512 matched September device-days. This replay assumes daily data delivery. The [V2.1 dashboard](#dashboard) opens with these published scores.
+**Best daily-feed model** · LightGBM with 90-day features reduced RMSE by 8.14% against Mean-7 across 39,512 matched September device-days. This replay assumes daily data delivery. The [dashboard](#dashboard) opens with these published scores.
 
 [Forecasting code](src/models/v21/) · [Published results](reports/benchmark_v21/released/) · [Data and forecast archives](reports/benchmark_v21/README.md) · [Tests](tests/)
 
-The [corrected V2.1 results](reports/benchmark_v21/released/README.md) use the [publication-aware protocol](docs/v2_modeling/alignment.md). The September 1 fit selected settings using 42,370 matched July labels. The 40,220 matched August labels became available September 2 and serve only as delayed diagnostics. September is a retrospective test.
+The [published results](reports/benchmark_v21/released/README.md) use the [publication-aware protocol](docs/v2_modeling/alignment.md). The September 1 fit selected settings using 42,370 matched July labels. The 40,220 matched August labels became available September 2 and serve only as delayed diagnostics. September is a retrospective test.
 
 ## Dashboard
 
-[Modeling protocol](docs/v2_modeling/README.md) · [Full reproduction](#reproduce-v21) · [Repository guide](#repository-guide)
+[Modeling protocol](docs/v2_modeling/README.md) · [Full reproduction](#reproduce-the-results) · [Repository guide](#repository-guide)
 
 From the repository root, use Python 3.12 in a fresh virtual environment.
 For published results alone, run the following commands without training.
@@ -61,7 +61,7 @@ Regenerate the aggregate-only summary with `python -m src.models.v21.research_su
 
 The combined benchmark evaluates three LightGBM settings. The historical standalone runner uses four. Use a separate output directory for standalone experiments.
 
-## Reproduce V2.1
+## Reproduce the results
 
 Use Python 3.12 and Git LFS from the repository root.
 
@@ -108,14 +108,14 @@ differences in the original experiment. These commands start from frozen feature
 |---|---|
 | `data/raw/` | Original input workbooks and CSVs (Git LFS) |
 | `data/processed/lifecycle_v2_1/` | Frozen four-source dataset and feature manifests |
-| `src/models/v21/` | V2.1 model implementations and shared benchmark runner |
+| `src/models/v21/` | Model implementations and shared benchmark runner |
 | `tests/` | Synthetic and integration checks |
 | `docs/v2_modeling/` | Evaluation protocol and model selection |
 | `reports/benchmark_v21/` | Published aggregate results and an index of earlier experiments |
 | `app.py`, `src/dashboard_v21.py`, `src/device_brief.py` | Streamlit dashboard and supporting modules |
 
 The [V1 report](reports/report.md), `reproduce.py` and the original forecast
-exports support historical replay. Use the V2.1 commands above for current results.
+exports support historical replay. Use the commands above for current results.
 
 ## Hurdle Ridge experiment
 
@@ -157,5 +157,3 @@ cross-run row alignment have not been independently verified for this supplement
 ## Team
 
 Dang Tuan Minh · Nguyen Quy Tu · Nguyen Dinh Nam Khanh · Ngo Van Thang · Bui Anh Minh
-
-The team used AI assistance for implementation, testing and documentation. See the [experiment audit](docs/v2_modeling/alignment.md) for verification limits.

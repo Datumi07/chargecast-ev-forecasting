@@ -14,4 +14,4 @@ The older V1 Poisson exports remain tracked for replay and audit. An ignore rule
 
 ## Reproducing current results
 
-Follow the [reproduction commands](../../README.md#reproduce-v21) with a separate output directory. Keep row-level predictions, fitting logs and trial exports in `outputs/`. Publish reviewed aggregate tables and figures after verifying the run. Frozen data and manifests must remain byte-identical.
+Follow the [reproduction commands](../../README.md#reproduce-the-results) with a separate output directory. Keep row-level predictions, fitting logs and trial exports in `outputs/`. Publish reviewed aggregate tables and figures after verifying the run. Frozen data and manifests must remain byte-identical.

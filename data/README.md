@@ -1,8 +1,8 @@
 # ChargePlace Scotland data
 
-## V2.1 benchmark
+## Forecasting benchmark
 
-Use Git LFS to fetch the [frozen snapshot](processed/lifecycle_v2_1/FREEZE.json). The current pipeline combines session, registry, ticket and network data. See the [data dictionary](../docs/lifecycle_v2_1_dictionary.csv) and [reproduction instructions](../README.md#reproduce-v21).
+Use Git LFS to fetch the [frozen snapshot](processed/lifecycle_v2_1/FREEZE.json). The current pipeline combines session, registry, ticket and network data. See the [data dictionary](../docs/lifecycle_v2_1_dictionary.csv) and [reproduction instructions](../README.md#reproduce-the-results).
 
 ## Historical V1 panel
 

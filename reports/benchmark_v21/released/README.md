@@ -1,4 +1,4 @@
-# ChargeCast V2.1 | Publication-aware experiment
+# ChargeCast forecasting experiment
 
 **Use 90-day LightGBM with all eligible published training as the benchmark for the simulated daily feed.** Keep shared Poisson as an interpretable count model and categorical Ridge as a simple comparator. This is a research recommendation. Live receipt times and zero coverage have not been verified. September has already been inspected in previous development.
 
@@ -80,7 +80,7 @@ The [controlled ablations](comparison/ablation.csv) remove one predictor group a
 
 The [five-run intersection](comparison/common_sensitivity.csv) contains 36,085 common September device-days. For 90-day LightGBM, daily primary RMSE was 1.1525, conservative daily RMSE 1.1522 and monthly RMSE 1.2769. The monthly categorical Ridge score was 1.2452. Monthly LightGBM won monthly validation but lost to categorical Ridge in September. Treat the ranking as sensitive to data delivery. Conservative results apply only to retained labels and cannot establish the truth of withheld zeros.
 
-All historical estimates depend on assumed receipt times and the remaining selection effects documented in the methodology. Evaluate prospectively with verified delivery logs before deployment. The archive, per-device predictions, settings and review scripts are local evidence. Team review and AI-use disclosure remain required.
+All historical estimates depend on assumed receipt times and the remaining selection effects documented in the methodology. Evaluate prospectively with verified delivery logs before deployment. The archive, per-device predictions, settings and review scripts are local evidence.
 
 ## Integration provenance
 

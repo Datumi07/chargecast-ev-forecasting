@@ -1,4 +1,4 @@
-# ChargeCast V2.1 forecasting protocol
+# ChargeCast forecasting protocol
 
 Each prediction estimates recorded session starts for one device on the next day.
 The 30-day and 90-day windows control feature history. Training uses all eligible
@@ -31,7 +31,7 @@ Report coverage alongside RMSE, MAE and signed bias. Busy days have four or more
 actual starts. Underprediction means a forecast below the actual count. A missed
 busy-day alert requires a forecast below four.
 
-See the [reproduction commands](../../README.md#reproduce-v21),
+See the [reproduction commands](../../README.md#reproduce-the-results),
 [experiment decisions](alignment.md), [published comparison](../../reports/benchmark_v21/released/)
 and [research findings](../../reports/benchmark_v21/released/analysis/research_findings.md).
 The [earlier LightGBM run](lightgbm.md) documents the original tuning protocol.
