@@ -1,10 +1,12 @@
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 
+from src.dashboard_v21 import catalog
 from src.compare_models import load_matched_forecasts
 from src.dashboard_daily import MEAN, planning_inputs, priority, panel
 
@@ -22,26 +24,32 @@ class DailyTests(unittest.TestCase):
             self.assertTrue((means-today[MEAN]).abs().lt(.000001).all())
             self.assertTrue(priority(today, MEAN).Change.eq(0).all())
 
-    def test_daily(self):
+    @patch("src.dashboard_v21.load_data")
+    def test_daily(self, loader):
+        sample = pd.DataFrame({
+            "com_id": "00001",
+            "reported_date": pd.date_range("2026-09-28", periods=3),
+            "y_pred": [2., 4., 3.],
+            "y_true": [1., 2., float("nan")],
+            "matched": [True, True, False],
+        })
+        loader.return_value = (catalog(), {("lightgbm", 90): sample}, [], {})
         app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=60).run()
-        app.selectbox[0].set_value("Single day").run()
+        app.radio(key="page").set_value("Device Explorer").run()
         self.assertFalse(app.exception)
         self.assertNotIn("Actual", app.dataframe[0].value)
-        self.assertTrue(any("No earlier busy" in m.proto.body for m in app.get("html")))
-        app.date_input[0].set_value(date(2026, 9, 28)).run()
-        self.assertTrue(app.button[1].disabled)
-        app.button[0].click().run()
-        self.assertEqual(app.date_input[0].value, date(2026, 9, 27))
-        app.button[1].click().run()
-        table = app.dataframe[0].value
-        self.assertEqual(len(table), 1413)
-        app.radio(key="daily_mode").set_value("Evaluation").run()
+        self.assertTrue(any("Monitoring Priority" in x.proto.body for x in app.get("html")))
+        app.button(key="back_day").click().run()
+        self.assertEqual(app.date_input(key="replay_date").value, date(2026, 9, 28))
+        app.button(key="forward_day").click().run()
+        self.assertEqual(app.date_input(key="replay_date").value, date(2026, 9, 29))
+        app.radio(key="brief_mode").set_value("Evaluation").run()
+        self.assertEqual(app.dataframe[0].value.Actual.iloc[0], 2)
+        self.assertTrue(any("False alert" in x.proto.body for x in app.get("html")))
+        app.button(key="forward_day").click().run()
+        self.assertTrue(app.button(key="forward_day").disabled)
+        self.assertTrue(any("Outcome unavailable" in x.proto.body for x in app.get("html")))
+        app.date_input(key="replay_date").set_value(date(2026, 9, 1)).run()
+        self.assertTrue(app.button(key="back_day").disabled)
+        self.assertIn("No forecasts", app.info[0].value)
         self.assertFalse(app.exception)
-        result = app.dataframe[0].value
-        self.assertEqual(result.Actual.sum(), 1894)
-        self.assertEqual(result.Outcome.eq("False alert").sum(), int(app.metric[3].value))
-        app.radio(key="daily_mode").set_value("Forecast").run()
-        app.sidebar.selectbox[1].set_value(MEAN).run()
-        self.assertTrue(any("+0.0%" in m.proto.body for m in app.get("html")))
-        app.date_input[0].set_value(date(2026, 9, 7)).run()
-        self.assertIn("No matched", app.info[0].value)
