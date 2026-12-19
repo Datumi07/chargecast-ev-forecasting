@@ -90,6 +90,24 @@ See `outputs/hurdle_comparison/comparison/daily_feed/baseline/metrics.csv` for
 matched 30/90-day scores and `delayed_metrics.csv` for late validation labels.
 This exploratory run leaves the published model ranking unchanged.
 
+[Hurdle results](reports/benchmark_v21/hurdle/daily_feed/baseline/summary.csv) · [Dashboard implementation brief](docs/v2_modeling/dashboard.md)
+
+| Feature days | Selected alpha | July RMSE | September RMSE | September MAE | Busy RMSE | Busy underprediction |
+|---:|---:|---:|---:|---:|---:|---:|
+| 30 | 10 | 1.163247 | 1.160339 | 0.800171 | 2.595554 | 83.35% |
+| 90 | 0.1 | 1.160286 | 1.156476 | 0.793211 | 2.612539 | 84.16% |
+
+On 39,512 September device-days, 90-day Hurdle reduced RMSE by 0.61% versus
+ordinary 90-day Ridge. LightGBM 90d retains the lowest overall RMSE.
+Hurdle 30d had lower error on the 3,585 busy device-days (at least four starts)
+than Hurdle 90d.
+
+These supplemental daily-feed baseline scores come from the team's console log.
+July selection used 42,370 rows. Validation scores are rounded to six decimals.
+Blank fields were absent from the log. Ridge scores and sample sizes agree with
+the release at displayed precision. The exact training commit, input hashes and
+cross-run row alignment have not been independently verified for this supplement.
+
 ## Team workflow
 
 | Workstream | Branch from integrated v2 | Deliverable |
