@@ -10,6 +10,22 @@ Forecast the number of recorded charging session starts per ChargePlace Scotland
 
 The [published results](reports/benchmark_v21/released/README.md) use the [publication-aware protocol](docs/v2_modeling/alignment.md). The September 1 fit selected settings using 42,370 matched July labels. The 40,220 matched August labels became available September 2 and serve only as delayed diagnostics. September is a retrospective test.
 
+## Exploratory data analysis
+
+Open [ChargeCast_EDA.ipynb](notebooks/ChargeCast_EDA.ipynb) to explore missing counts,
+device usage and the September test sample. The notebook includes three charts
+and uses the CSV files in this repository. No model training is needed.
+
+To rerun the notebook locally, use Python 3.12 from the repository root.
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install "notebook>=7,<8"
+python -m notebook notebooks/ChargeCast_EDA.ipynb
+```
+
+Select **Run All Cells** to regenerate the charts.
+
 ## Dashboard
 
 [Modeling protocol](docs/v2_modeling/README.md) · [Full reproduction](#reproduce-the-results) · [Repository guide](#repository-guide)
@@ -109,6 +125,7 @@ differences in the original experiment. These commands start from frozen feature
 | `data/raw/` | Original input workbooks and CSVs (Git LFS) |
 | `data/processed/lifecycle_v2_1/` | Frozen four-source dataset and feature manifests |
 | `src/models/v21/` | Model implementations and shared benchmark runner |
+| `notebooks/` | Exploratory analysis with saved charts |
 | `tests/` | Synthetic and integration checks |
 | `docs/v2_modeling/` | Evaluation protocol and model selection |
 | `reports/benchmark_v21/` | Published results, research findings and Hurdle Ridge scores |
