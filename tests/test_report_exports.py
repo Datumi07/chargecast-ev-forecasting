@@ -6,17 +6,11 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LEGACY = {
-    "reports/poisson/forecasts.csv",
-    "reports/poisson/device_fit_failures.csv",
-    "reports/poisson/alternative/forecasts.csv",
-    "reports/poisson/alternative/fit_audit.csv",
-}
 
 
 @unittest.skipUnless((ROOT / ".git").exists(), "Requires a Git checkout")
 class ReportExports(unittest.TestCase):
-    def test_only_legacy_exports_are_tracked(self):
+    def test_generated_exports_are_untracked(self):
         tracked = subprocess.check_output(
             ["git", "ls-files", "-z", "--", "reports/"], cwd=ROOT
         )
@@ -26,4 +20,4 @@ class ReportExports(unittest.TestCase):
         )
         self.assertIn(result.returncode, (0, 1))
         ignored = set(result.stdout.decode().split("\0")) - {""}
-        self.assertFalse(ignored - LEGACY, f"Move generated exports to outputs/: {sorted(ignored - LEGACY)}")
+        self.assertFalse(ignored, f"Move generated exports to outputs/: {sorted(ignored)}")

@@ -6,8 +6,8 @@ The starting main snapshot 6cd516d lacks the audited loader. The original experi
 1a7210f already includes it (976a1d7), the original test (e2b6f48), corrected
 manifest line endings and measured P0 artifacts despite the README's pending
 status. The integration rerun uses the later v2 base 7711a78. The
-snapshot arrived in a60f9f8. The old EDA notebook, V1 docs and dashboard
-describe a different population. Keep those and frozen source files intact.
+snapshot arrived in a60f9f8. The earlier notebook, documentation and dashboard describe a different population.
+They remain available in the [historical checkout](https://github.com/Datumi07/chargecast-ev-forecasting/tree/233d84ec4b5b6e235c46a6cb6ebef98af669f530).
 
 Both panels span September 2025 through September 2026 (395 days). V1
 conditioned on all 13 registry months and a matching session. That excludes

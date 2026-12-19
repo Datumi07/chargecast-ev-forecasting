@@ -22,7 +22,7 @@ Inspect predictions without labels separately. Do not infer inactivity from gaps
 
 ## Reproduction
 
-Use Python 3.12, requirements-full.txt and the frozen Git LFS inputs on v2.
+Use Python 3.12, requirements.txt and the frozen Git LFS inputs.
 
     python scripts/run_ci_tests.py
     python -m src.models.v21.lightgbm --output outputs/group_b

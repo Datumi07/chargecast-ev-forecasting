@@ -7,23 +7,9 @@ import pandas as pd
 from streamlit.testing.v1 import AppTest
 
 from src.dashboard_v21 import catalog
-from src.compare_models import load_matched_forecasts
-from src.dashboard_daily import MEAN, planning_inputs, priority, panel
 
 
 class DailyTests(unittest.TestCase):
-    def test_archive(self):
-        data = load_matched_forecasts()[0].rename(columns={"mean7": MEAN})
-        history = panel()
-        for day in pd.to_datetime(data.reported_date).unique():
-            today, prior = planning_inputs(data, day, "lightgbm_fixed")
-            self.assertTrue((pd.to_datetime(prior.reported_date) < day).all())
-            self.assertNotIn("y_true", today)
-            dates = pd.date_range(end=day-pd.Timedelta(days=1), periods=7)
-            means = history.reindex(index=dates, columns=today.index).mean()
-            self.assertTrue((means-today[MEAN]).abs().lt(.000001).all())
-            self.assertTrue(priority(today, MEAN).Change.eq(0).all())
-
     @patch("src.dashboard_v21.load_data")
     def test_daily(self, loader):
         sample = pd.DataFrame({

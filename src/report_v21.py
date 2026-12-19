@@ -173,7 +173,7 @@ def main():
 
         'Focused suite: 11 tests cover the exact session-only backdate, unpublished registry/ticket/coverage, discovery, scenario/window behavior, lifecycle reliability/reappearance/low demand, train-only transformations, entire missing columns, publication selection, shared keys, and temporary export/loader integration.','',
 
-        'Existing V1 feature validation passed. V1/V2 artifacts and original raw files were not overwritten. Actual artifact validator result: '+validation['status']+'.','']+['- '+c for c in validation['checks']]+['',
+        'The baseline preservation and raw fingerprint checks are recorded below. Actual artifact validator result: '+validation['status']+'.','']+['- '+c for c in validation['checks']]+['',
 
         'Automated success is distinct from the scientific assumptions: the daily feed is simulated; source publication latency/timezone and operational uncertainty remain unresolved. No forecasting performance was evaluated. The remaining issues classification gates freeze acceptance.','',
 

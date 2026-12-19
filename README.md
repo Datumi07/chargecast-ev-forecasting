@@ -6,7 +6,7 @@ Forecast the number of recorded charging session starts per ChargePlace Scotland
 
 **Best daily-feed model** · LightGBM with 90-day features reduced RMSE by 8.14% against Mean-7 across 39,512 matched September device-days. This replay assumes daily data delivery. The [dashboard](#dashboard) opens with these published scores.
 
-[Forecasting code](src/models/v21/) · [Published results](reports/benchmark_v21/released/) · [Data and forecast archives](reports/benchmark_v21/README.md) · [Tests](tests/)
+[Forecasting code](src/models/v21/) · [Published results](reports/benchmark_v21/released/) · [Benchmark guide](reports/benchmark_v21/README.md) · [Tests](tests/)
 
 The [published results](reports/benchmark_v21/released/README.md) use the [publication-aware protocol](docs/v2_modeling/alignment.md). The September 1 fit selected settings using 42,370 matched July labels. The 40,220 matched August labels became available September 2 and serve only as delayed diagnostics. September is a retrospective test.
 
@@ -14,7 +14,8 @@ The [published results](reports/benchmark_v21/released/README.md) use the [publi
 
 [Modeling protocol](docs/v2_modeling/README.md) · [Full reproduction](#reproduce-the-results) · [Repository guide](#repository-guide)
 
-From the repository root, use Python 3.12 in a fresh virtual environment.
+Use Python 3.12 in a fresh virtual environment at the repository root.
+One requirements file covers the dashboard, training and diagnostics.
 For published results alone, run the following commands without training.
 
 ```bash
@@ -33,7 +34,6 @@ the following commands in order. Stop on any nonzero exit code.
 
 ```bash
 git lfs pull
-python -m pip install -r requirements-full.txt
 python scripts/restore_v21_sources.py
 python -m src.models.v21.alignment --output outputs/integration/released
 python -m src.models.v21.hurdle --output outputs
@@ -68,7 +68,7 @@ Use Python 3.12 and Git LFS from the repository root.
 ```bash
 git lfs install
 git lfs pull
-python -m pip install -r requirements-full.txt
+python -m pip install -r requirements.txt
 python scripts/restore_v21_sources.py
 python scripts/run_ci_tests.py
 python -m src.models.v21.alignment --output outputs/integration/released
@@ -111,11 +111,18 @@ differences in the original experiment. These commands start from frozen feature
 | `src/models/v21/` | Model implementations and shared benchmark runner |
 | `tests/` | Synthetic and integration checks |
 | `docs/v2_modeling/` | Evaluation protocol and model selection |
-| `reports/benchmark_v21/` | Published aggregate results and an index of earlier experiments |
+| `reports/benchmark_v21/` | Published results, research findings and Hurdle Ridge scores |
 | `app.py`, `src/dashboard_v21.py`, `src/device_brief.py` | Streamlit dashboard and supporting modules |
 
-The [V1 report](reports/report.md), `reproduce.py` and the original forecast
-exports support historical replay. Use the commands above for current results.
+The original snapshot records hashes for the complete development tree, including
+retired files. The default source check requires the audited loader and its tests.
+Use the historical checkout for investigating old sources. A strict full-tree
+audit will report differences in this distribution.
+
+The [data guide](data/README.md) explains why the reference panel and registry
+are retained. The rolling Poisson control in `src/models/poisson.py` is used by
+`legacy_replay.py` and checked by `verify_release.py`. The fixed-origin model
+lives in `src/models/v21/poisson.py`.
 
 ## Hurdle Ridge experiment
 

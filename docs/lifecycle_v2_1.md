@@ -1,24 +1,13 @@
 # ChargeCast Dataset V2.1 freeze specification
 
-V2.1 is a preprocessing and model-readiness release, not a forecasting benchmark.
-V1 and V2 data/reports remain byte-for-byte baselines. Existing ingestion,
-normalization, deduplication identity, dashboard and forecasting algorithms remain
-unchanged. The old V2 feature builder is a legacy baseline with the independently
-reported leakage; use only `model_data_v21.py` for the controlled V2.1 benchmark.
+The benchmark reads the frozen features through `src/model_data_v21.py`.
+Training and dashboard replay do not require rebuilding the raw data.
 
 ## Regeneration and audit commands
 
-From the repository root, install the full requirements, then:
-
-```powershell
-python -m src.prepare_v21 --from-raw
-python -m unittest tests.test_v21
-python -m src.run_v21_tests
-python src/check_features.py
-python -m src.validate_v21
-python -m src.report_v21
-python -m src.freeze_v21
-```
+Install `requirements.txt` and fetch Git LFS inputs. First rebuild the
+[intermediate four-source panel](lifecycle_v2.md#regeneration-and-validation).
+Then use the separate rebuild folder shown below. Never overwrite the snapshot.
 
 The delivered run executed raw normalization first and then
 `python -m src.prepare_v21`; the latter verifies all 52 original hashes before
@@ -221,21 +210,19 @@ has been run. `config/missing_features_v21.json` specifies the shared default
 train-only preprocessing policy; callers can instantiate `MissingPolicy` from
 that JSON or use the scenario manifest policy through `prepare_origin`.
 
-For an independent rebuild without touching the accepted freeze, extract the audit
-and the referenced raw archive into a repository checkout, install the recorded
-environment, and choose a fresh output folder throughout:
+## Independent rebuild
+
+After rebuilding the intermediate panel, choose a fresh output folder and use it
+throughout the audit. Keep the published data directory unchanged.
 
 ```powershell
 python -m src.prepare_v21 --from-raw --output data/processed/lifecycle_v2_1_rebuild
 python -m src.run_v21_tests --output data/processed/lifecycle_v2_1_rebuild
 python -m src.validate_v21 --output data/processed/lifecycle_v2_1_rebuild
 python -m src.report_v21 --output data/processed/lifecycle_v2_1_rebuild
-python -m src.freeze_v21 --output data/processed/lifecycle_v2_1_rebuild --archive chargecast_v2_1_rebuild_audit.zip
 ```
 
-The full test harness records test IDs, skips, logs and environment versions.
-`--extra-packages .audit_deps` was used only in this workspace; normal installations
-do not need it. Saved legacy forecasts in the ZIP are fixtures for unchanged
-existing tests and are not V2.1 forecasts. Profile observation dates/presence and
-zero-sensitivity counts are EDA-only. Streaming gzip headers use fixed timestamps;
-matching Python/library versions are needed for byte-identity across rebuilds.
+The harness records test IDs, skips, logs and environment versions. Creating a
+separate audit ZIP is optional and requires the original `chargecast_raw_data.zip`
+and a branch other than `main`. After validation, use
+`python -m src.freeze_v21 --output data/processed/lifecycle_v2_1_rebuild --archive chargecast_v2_1_rebuild_audit.zip`.

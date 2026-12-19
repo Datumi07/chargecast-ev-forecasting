@@ -1,7 +1,7 @@
 # ChargeCast Dataset V2: four-source reconstruction
 
-V1 source, data, model paths and dashboard remain unchanged. No forecasting
-models are trained by this pipeline. V2 is on `feature/lifecycle-aware-dataset`.
+This intermediate panel supplies reference targets for [feature reconstruction](lifecycle_v2_1.md).
+Use the published frozen features for training and evaluation.
 
 ## Inputs and normalization
 
@@ -35,33 +35,12 @@ past predictors. Missing-ID/timestamp rows are never silently treated as events.
 
 ## Regeneration and validation
 
-From repository root, with the full requirements installed:
+Run from the repository root after installing `requirements.txt` and fetching Git LFS data.
 
-```powershell
-python -m pip install -r requirements-full.txt
+```bash
 python -m src.lifecycle_data --raw data/raw --config config/lifecycle_v2_rules.json
-python -m unittest tests.test_lifecycle_data tests.test_auxiliary_data
-python src/check_features.py
-python -m unittest discover -s tests
 python -m src.validate_lifecycle_artifacts
-python -m src.report_lifecycle_v2
-python -m src.package_v2_audit
 ```
-
-The rules file contains explicit defaults; thresholds and publication delay can
-be overridden with another JSON rules object. The full rebuild consumes all four
-sources. `--core-only` is an explicit synthetic-test mode and is not the delivered
-four-source run. `--baseline-only` produces a V1-only audit. Neither command calls
-`reproduce.py`, which would rebuild V1 and train models.
-
-For a second build after code changes, `--reuse-normalized` reuses core session
-and registry CSVs only after verifying every core raw file SHA256 against the
-ingestion audit. Auxiliary inputs are reread. Raw normalization is otherwise the
-default. Generated datasets are ignored under `data/processed/lifecycle_v2/`;
-reports, data-quality tables, validation results and numbered PNGs are under
-`reports/lifecycle_v2/`. Large row-level audit tables are ignored by Git but are
-included in the independent audit ZIP. The earlier audit ZIP is retained as a
-snapshot of the implementation before raw reconstruction.
 
 ## Targets and device union
 
@@ -150,25 +129,3 @@ coverage and trend summaries. They are not historical features. Low/high use fla
 use empirical quartiles; no group is removed. Sensitivity varies lifecycle
 thresholds at the final fully available cutoff. PNGs 01–10 cover core EDA and
 11–13 cover ticket types, network reconciliation and uptime/demand association.
-
-## Audit fixes and model compatibility
-
-The delivered fixes include strict 30/90 session lookbacks, a final profile cutoff
-that actually includes the final completed export, source-release tracking,
-initial-snapshot predictor history, null-safe month comparisons, four-source
-union retention, and future-invariant ticket snapshots. No external independent
-review findings file was supplied; these fixes address the previously identified
-implementation issues and the additional requirements in this request.
-
-Ridge and Poisson still read V1 directly and construct their own features. Primary
-LightGBM reads the canonical V1 feature folder. Dashboard consumers remain V1.
-Passing the V2 panel to existing lag builders would bypass availability safeguards.
-Future integration must consume the V2 allowlists, apply publication-aware training
-label selection, and fit imputation using training data only for Ridge/Poisson;
-LightGBM can accept missing numeric features. Many short lags are unavailable
-under monthly publication assumptions. Validate realistic publication latency
-before deciding whether these exports support an operational next-day system.
-
-Review the actual comparison, reconciliation discrepancies, unmatched IDs,
-closure inconsistencies, assumptions and sensitivity before any matched-key
-benchmark. No forecasting accuracy improvement is claimed and no models were retrained.

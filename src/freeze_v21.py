@@ -46,10 +46,10 @@ def main():
         if z.testzip() is not None:raise ValueError('Raw archive failed integrity')
     raw_info={'path':raw_zip.name,'size_bytes':raw_zip.stat().st_size,'sha256':digest(raw_zip),'contains':'All 52 original data/raw files; extract alongside this audit package'}
     paths=set(code)
-    for base in ['data/processed','reports/lifecycle_v2',audit.relative_to(ROOT).as_posix(),'reports/data_quality','reports/feature_engineering','notebooks']:
+    for base in ['data/processed','reports/lifecycle_v2',audit.relative_to(ROOT).as_posix()]:
         for p in (ROOT/base).rglob('*'):
             if p.is_file() and p.suffix not in {'.tmp','.zip','.pyc','.pkl','.pickle','.joblib'} and not (set(p.parts)&{'__pycache__','.ipynb_checkpoints','.pytest_cache'}):paths.add(p)
-    for name in ['README.md','requirements.txt','requirements-full.txt','.gitignore','.gitattributes','data/README.md','reproduce.py','app.py','.github/workflows/tests.yml','.streamlit/config.toml','docs/network.png','reports/ridge/forecasts.csv.gz','reports/poisson/forecasts.csv','reports/lightgbm/data/forecasts_september.csv.gz']:
+    for name in ['README.md','requirements.txt','.gitignore','.gitattributes','data/README.md','app.py','.github/workflows/tests.yml','.streamlit/config.toml']:
         paths.add(ROOT/name)
     # Repository tree is an inventory of source/data/report files only, pruning
     # credentials and dependencies rather than recursively inspecting them.
@@ -73,12 +73,11 @@ Original relative paths and bytes are preserved. V1 and V2 baselines are include
 Only use V2.1 scenario exports and model_data_v21 for a new benchmark. Do not mix
 scenario A with B or reuse the legacy V2 masked history. No models were trained.
 Original sources are in the separate chargecast_raw_data.zip identified in Git
-provenance and the top manifest. The old V2 audit ZIP remains an unchanged baseline.
+provenance and the top manifest.
 MANIFEST.json lists every member size and SHA256 (self checksum omitted).
 Virtual environments, dependencies, caches, credentials, Git internals, model
-checkpoints are excluded. Existing saved forecasts are validation fixtures for
-the unchanged dashboard/legacy tests; they are not V2.1 model outputs.
-''','audit/GIT_PROVENANCE.json':(json.dumps({'head':head,'branch':branch,'status':subprocess.check_output(['git','status','--short'],cwd=ROOT).decode(),'raw_archive':raw_info,'freeze_sha256':digest(frozen_path)},indent=2)+'\n').encode(),'audit/REPOSITORY_TREE.txt':('\n'.join(sorted(tree))+'\n').encode(),'audit/COMMANDS.txt':(audit/'regeneration_commands.txt').read_bytes()}
+checkpoints are excluded.
+''','audit/GIT_PROVENANCE.json':(json.dumps({'head':head,'branch':branch,'status':subprocess.check_output(['git','status','--short'],cwd=ROOT).decode(),'raw_archive':raw_info,'freeze_sha256':digest(frozen_path)},indent=2)+'\n').encode(),'audit/REPOSITORY_TREE.txt':('\n'.join(sorted(tree))+'\n').encode(),'audit/REGENERATION.md':(ROOT/'docs/lifecycle_v2_1.md').read_bytes()}
     result=write_archive(args.archive,paths,metadata,[],raw_info)
     print(json.dumps({'dataset_status':freeze['status'],'archive':result,'raw_archive':raw_info,'implementation_report':str(audit/'implementation_report.md'),'validation_report':str(audit/'validation_report.md')},indent=2))
 
