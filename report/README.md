@@ -1,37 +1,39 @@
 # ChargeCast report
 
-From the repository root, use Python 3.12 and install the project dependencies with
-`python -m pip install -r requirements.txt`. For the report alone,
-`python -m pip install PyMuPDF==1.26.6` is sufficient.
+[Read the PDF](report.pdf) or edit the [Overleaf source](main.tex).
+
+## Build
+
+Use Python 3.12 and XeLaTeX on PATH. A full TeX Live installation or MiKTeX
+with the packages listed in main.tex works. From the repository root run
 
 ```sh
 python report/build.py
 ```
 
-The command writes [report.pdf](report.pdf) and works with that file removed.
-No network, raw workbooks, TeX installation or model fitting is required for this step.
-To check the published research summaries separately, run
-`python -m src.models.v21.research_summary --check` with the project dependencies.
+The script compiles main.tex in a temporary folder, repeats XeLaTeX to resolve
+references and replaces report/report.pdf after a successful build. It uses
+the Python standard library. The PDF can be deleted before running the command.
+For Overleaf, select XeLaTeX and set main.tex as the main document.
 
-## Source and scope
+Use Times New Roman for the submission. The build uses the system font or
+the four local files times.ttf, timesbd.ttf, timesi.ttf and timesbi.ttf beside
+main.tex. The standalone font files are excluded from Git. If Times New Roman
+is absent, the build uses Liberation Serif or TeX Gyre Termes. Font substitution
+and TeX versions can change line breaks. Check the 16-page layout before submitting.
 
-This is a fixed-layout Markdown edition reconstructed from the team's final PDF.
-The original XeLaTeX project was unavailable. The report generation paragraph
-describes the current build. The source preserves the existing line breaks.
+## Figures and results
 
-- [report.md](report.md) contains the text runs and table fields in page order.
-  Each fenced block supplies one page. Keep the number of lines per block fixed.
-- [build.py](build.py) reads the 90-day validation and test errors, busy-day
-  statistics and common-sample RMSE for Tables 4, 6 and 7 from the released
-  [daily metrics](../reports/benchmark_v21/released/comparison/daily_feed/baseline/metrics.csv)
-  and [sensitivity table](../reports/benchmark_v21/released/comparison/common_sensitivity.csv).
-  The report retains other values and commentary from the final analysis.
-- The layout files specify text positions, spacing, rules, equations and figure
-  placement. The resource PDF has empty page streams and holds the embedded
-  font subsets, links, vector charts, logo and dashboard screenshot.
-  Figures are fixed publication assets. A new experiment requires updating
-  the figures and commentary as well as the CSV files.
-- The compiler assigns one source line to each layout slot. Edited runs must
-  fit their original position and use characters in the selected font subset.
-  Check the rendered PDF after editing. For a new section or a longer paragraph,
-  update the matching layout too.
+The build uses the included PDF plots, dashboard screenshot and university logo.
+It compiles the written analysis and tables in LaTeX without fitting models.
+To check the released results after installing the project dependencies, run
+`python -m src.models.v21.research_summary --check` at the repository root.
+
+The optional plotting scripts from Overleaf can be run from this directory
+with the project Python dependencies installed.
+
+- `python make_eda_figures.py ..` reads the published CSV files for Figures 1 and 5.
+- `python make_figures.py` draws Figures 2 and 4 from the rounded values in the script.
+- Figure 3 and the dashboard screenshot are supplied as finished artwork.
+
+These scripts overwrite their respective plots. Run the report build again after editing.

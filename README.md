@@ -12,15 +12,15 @@ The [published results](reports/benchmark_v21/released/README.md) use the [publi
 
 ## Final report
 
-[Read the PDF](report/report.pdf) · [Markdown source](report/report.md) · [Build notes](report/README.md)
+[Read the PDF](report/report.pdf) · [LaTeX source](report/main.tex) · [Build notes](report/README.md)
 
-After installing the dependencies in `requirements.txt`, run this command from the repository root.
+Install XeLaTeX (TeX Live or MiKTeX) and run this command from the repository root.
 
 ```sh
 python report/build.py
 ```
 
-It rebuilds the 16-page report from the Markdown text, published benchmark tables and figure assets.
+This compiles the Overleaf source with the included figures. Use Times New Roman to match the submitted PDF.
 
 ## Exploratory data analysis
 

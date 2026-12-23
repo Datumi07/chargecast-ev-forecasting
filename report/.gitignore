@@ -1,0 +1,8 @@
+times*.ttf
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+main.pdf
