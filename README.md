@@ -10,6 +10,18 @@ Forecast the number of recorded charging session starts per ChargePlace Scotland
 
 The [published results](reports/benchmark_v21/released/README.md) use the [publication-aware protocol](docs/v2_modeling/alignment.md). The September 1 fit selected settings using 42,370 matched July labels. The 40,220 matched August labels became available September 2 and serve only as delayed diagnostics. September is a retrospective test.
 
+## Final report
+
+[Read the PDF](report/report.pdf) · [Markdown source](report/report.md) · [Build notes](report/README.md)
+
+After installing the dependencies in `requirements.txt`, run this command from the repository root.
+
+```sh
+python report/build.py
+```
+
+It rebuilds the 16-page report from the Markdown text, published benchmark tables and figure assets.
+
 ## Exploratory data analysis
 
 Open [ChargeCast_EDA.ipynb](notebooks/ChargeCast_EDA.ipynb) to explore missing counts,
