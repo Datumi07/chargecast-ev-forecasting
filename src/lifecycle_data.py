@@ -369,7 +369,7 @@ def main():
     parser.add_argument('--config',type=Path)
     args = parser.parse_args()
     rules = Rules(**json.loads(args.config.read_text())) if args.config else Rules()
-    audit = ROOT/'reports/lifecycle_v2'
+    audit = ROOT/'results/lifecycle_v2'
     audit.mkdir(parents=True,exist_ok=True)
     v1 = pd.read_csv(ROOT/'data/processed/daily_panel.csv.gz',dtype={'com_id':'string','sessions_target':'Int64'},parse_dates=['reported_date']).sort_values(KEY).reset_index(drop=True)
     stats = {'v1':summary(v1),'v2':None,'blocker':None,'rules':asdict(rules)}

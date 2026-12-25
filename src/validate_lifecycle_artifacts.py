@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     folder=ROOT/'data/processed/lifecycle_v2'
-    audit=ROOT/'reports/lifecycle_v2'
+    audit=ROOT/'results/lifecycle_v2'
     from src.lifecycle_data import validate
     rules=json.loads((audit/'comparison.json').read_text())['rules']
     delay=rules['publication_delay_days']

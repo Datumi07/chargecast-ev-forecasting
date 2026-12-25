@@ -135,7 +135,7 @@ class AsOfTests(unittest.TestCase):
         t['usable_event']=pd.Series(dtype=bool);t['ticket_type']=pd.Series(dtype=str)
         t['is_communication_fault']=pd.Series(dtype=bool);t['ticket_id']=pd.Series(dtype=str);t['source_row']=pd.Series(dtype=int)
         with tempfile.TemporaryDirectory() as directory:
-            out=Path(directory)/'data';audit=Path(directory)/'reports';out.mkdir();audit.mkdir()
+            out=Path(directory)/'data';audit=Path(directory)/'results';out.mkdir();audit.mkdir()
             generate(s,r,t,g,['2026-05','2026-06','2026-07'],Policy(),out,audit)
             for scenario in ['daily_feed','monthly_report']:
                 for window in (30,90):

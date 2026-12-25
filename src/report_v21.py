@@ -18,7 +18,7 @@ def main():
 
     import argparse
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,default=ROOT/'data/processed/lifecycle_v2_1');args=parser.parse_args()
-    folder=args.output;audit=ROOT/'reports'/folder.name
+    folder=args.output;audit=ROOT/'results'/folder.name
 
     summary=json.loads((audit/'reconstruction.json').read_text())
 
@@ -32,7 +32,7 @@ def main():
 
     availability=pd.read_csv(audit/'feature_availability.csv')
 
-    baseline=json.loads((ROOT/'reports/lifecycle_v2/comparison.json').read_text())
+    baseline=json.loads((ROOT/'results/lifecycle_v2/comparison.json').read_text())
 
     metrics=['devices','device_days','valid_targets','inferred_zeros','missing_targets']
 

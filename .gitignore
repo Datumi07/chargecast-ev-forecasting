@@ -58,23 +58,23 @@ Thumbs.db
 # Local runs and dataset reconstruction
 outputs/
 /outputs_*/
-/reports/lifecycle_v2*/
-/reports/modeling/
-/reports/poisson/
+/results/lifecycle_v2*/
+/results/modeling/
+/results/poisson/
 .audit_deps/
 /chargecast*_audit*.zip
 /chargecast_raw_data.zip
 
 # Keep detailed experiment exports local. Published comparison tables stay visible.
-/reports/benchmark_v21/**/prediction*.csv*
-/reports/benchmark_v21/**/*_predictions.csv*
-/reports/benchmark_v21/**/rolling_legacy/*.csv.gz
-/reports/benchmark_v21/**/rolling_legacy/validation_*.csv
-/reports/benchmark_v21/**/rolling_legacy/test_*.csv
-/reports/benchmark_v21/alignment/
-/reports/benchmark_v21/released/**/test_metrics.json
-/reports/benchmark_v21/released/**/validation_metrics.json
-/reports/**/validation_*_forecasts.csv*
-/reports/**/forecasts.csv
-/reports/**/fit_audit.csv
-/reports/**/device_fit_failures.csv
+/results/benchmark_v21/**/prediction*.csv*
+/results/benchmark_v21/**/*_predictions.csv*
+/results/benchmark_v21/**/rolling_legacy/*.csv.gz
+/results/benchmark_v21/**/rolling_legacy/validation_*.csv
+/results/benchmark_v21/**/rolling_legacy/test_*.csv
+/results/benchmark_v21/alignment/
+/results/benchmark_v21/released/**/test_metrics.json
+/results/benchmark_v21/released/**/validation_metrics.json
+/results/**/validation_*_forecasts.csv*
+/results/**/forecasts.csv
+/results/**/fit_audit.csv
+/results/**/device_fit_failures.csv

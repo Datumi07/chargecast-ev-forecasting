@@ -6,9 +6,9 @@ Forecast the number of recorded charging session starts per ChargePlace Scotland
 
 **Best daily-feed model** · LightGBM with 90-day features reduced RMSE by 8.14% against Mean-7 across 39,512 matched September device-days. This replay assumes daily data delivery. The [dashboard](#dashboard) opens with these published scores.
 
-[Forecasting code](src/models/v21/) · [Published results](reports/benchmark_v21/released/) · [Benchmark guide](reports/benchmark_v21/README.md) · [Tests](tests/)
+[Forecasting code](src/models/v21/) · [Published results](results/benchmark_v21/released/) · [Benchmark guide](results/benchmark_v21/README.md) · [Tests](tests/)
 
-The [published results](reports/benchmark_v21/released/README.md) use the [publication-aware protocol](docs/v2_modeling/alignment.md). The September 1 fit selected settings using 42,370 matched July labels. The 40,220 matched August labels became available September 2 and serve only as delayed diagnostics. September is a retrospective test.
+The [published results](results/benchmark_v21/released/README.md) use the [publication-aware protocol](docs/v2_modeling/alignment.md). The September 1 fit selected settings using 42,370 matched July labels. The 40,220 matched August labels became available September 2 and serve only as delayed diagnostics. September is a retrospective test.
 
 ## Final report
 
@@ -76,16 +76,16 @@ The full study below also includes sensitivity analyses outside the dashboard.
 
 ## Research questions and model selection
 
-- [Research findings](reports/benchmark_v21/released/analysis/research_findings.md): matched RQ1–RQ3 results, local versus pooled controls, available-history strata, busy-day errors and sensitivity.
-- [Decision table](reports/benchmark_v21/released/analysis/decision_table.csv): validation-ranked settings, September diagnostics and coverage for each scenario/policy; selection never uses test RMSE.
+- [Research findings](results/benchmark_v21/released/analysis/research_findings.md): matched RQ1–RQ3 results, local versus pooled controls, available-history strata, busy-day errors and sensitivity.
+- [Decision table](results/benchmark_v21/released/analysis/decision_table.csv): validation-ranked settings, September diagnostics and coverage for each scenario/policy; selection never uses test RMSE.
 
 Regenerate the aggregate-only summary with `python -m src.models.v21.research_summary`. Use `--release outputs/integration/released` for a separately reproduced release, and `--check` to detect stale summaries. This does not replace the row-level `verify_release` step.
 
 ## What the results support
 
 - **Simulated daily feed.** With 90-day features and all published training, LightGBM achieved September RMSE 1.1421 on 39,512 matched device-days. Next-day delivery and seven days of monitoring after a positive event are assumptions. No live delivery logs verify them.
-- **Monthly reports.** On the [36,085 device-days common to all runs](reports/benchmark_v21/released/comparison/common_sensitivity.csv), 90-day LightGBM RMSE was 1.1525 with simulated daily delivery and 1.2769 with monthly publication. Categorical Ridge achieved 1.2452 under monthly publication. The release delay is assumed in both scenarios.
-- **Limited history.** The [training comparison](reports/benchmark_v21/released/comparison/training_history.csv) varies 30 days, 90 days or all published labels independently of 30/90-day feature lookbacks. Training can draw on other devices and older features. Only 390 matched September rows across 62 devices had 2 to 7 usable days in the preceding month. Devices without history were excluded. These results do not establish genuine cold-start performance.
+- **Monthly reports.** On the [36,085 device-days common to all runs](results/benchmark_v21/released/comparison/common_sensitivity.csv), 90-day LightGBM RMSE was 1.1525 with simulated daily delivery and 1.2769 with monthly publication. Categorical Ridge achieved 1.2452 under monthly publication. The release delay is assumed in both scenarios.
+- **Limited history.** The [training comparison](results/benchmark_v21/released/comparison/training_history.csv) varies 30 days, 90 days or all published labels independently of 30/90-day feature lookbacks. Training can draw on other devices and older features. Only 390 matched September rows across 62 devices had 2 to 7 usable days in the preceding month. Devices without history were excluded. These results do not establish genuine cold-start performance.
 
 The combined benchmark evaluates three LightGBM settings. The historical standalone runner uses four. Use a separate output directory for standalone experiments.
 
@@ -140,7 +140,8 @@ differences in the original experiment. These commands start from frozen feature
 | `notebooks/` | Exploratory analysis with saved charts |
 | `tests/` | Synthetic and integration checks |
 | `docs/v2_modeling/` | Evaluation protocol and model selection |
-| `reports/benchmark_v21/` | Published results, research findings and Hurdle Ridge scores |
+| `report/` | Final PDF, LaTeX source and figure scripts |
+| `results/benchmark_v21/` | Published results, research findings and Hurdle Ridge scores |
 | `app.py`, `src/dashboard_v21.py`, `src/device_brief.py` | Streamlit dashboard and supporting modules |
 
 The original snapshot records hashes for the complete development tree, including
@@ -172,7 +173,7 @@ See `outputs/hurdle_comparison/comparison/daily_feed/baseline/metrics.csv` for
 matched 30/90-day scores and `delayed_metrics.csv` for late validation labels.
 This exploratory run leaves the published model ranking unchanged.
 
-[Hurdle results](reports/benchmark_v21/hurdle/daily_feed/baseline/summary.csv)
+[Hurdle results](results/benchmark_v21/hurdle/daily_feed/baseline/summary.csv)
 
 | Feature days | Selected alpha | July RMSE | September RMSE | September MAE | Busy RMSE | Busy underprediction |
 |---:|---:|---:|---:|---:|---:|---:|

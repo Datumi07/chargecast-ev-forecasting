@@ -362,7 +362,7 @@ def arguments(training_option=False):
     if training_option:
         parser.add_argument("--training-days", type=int, choices=WINDOWS)
     parser.add_argument("--data", default=str(ROOT / "data/processed/lifecycle_v2_1"))
-    parser.add_argument("--output", default=str(ROOT / "reports/benchmark_v21/released"))
+    parser.add_argument("--output", default=str(ROOT / "results/benchmark_v21/released"))
     parser.add_argument("--scenario", choices=["daily_feed", "monthly_report"], default="daily_feed")
     parser.add_argument("--target-policy", choices=["baseline", "conservative"], default="baseline")
     return parser.parse_args()

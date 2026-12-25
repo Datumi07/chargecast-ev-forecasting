@@ -1,6 +1,6 @@
 # Group B · Shared LightGBM V2.1
 
-> **Historical Group B run.** The tables below used all July and August labels. August labels became available after the September 1 fit. The [corrected benchmark](../../reports/benchmark_v21/released/README.md) uses only published validation labels and the three configurations in alignment.py. The standalone module retains the original four configurations. Running it now applies the corrected cutoff and will not reproduce these historical validation scores.
+> **Historical Group B run.** The tables below used all July and August labels. August labels became available after the September 1 fit. The [corrected benchmark](../../results/benchmark_v21/released/README.md) uses only published validation labels and the three configurations in alignment.py. The standalone module retains the original four configurations. Running it now applies the corrected cutoff and will not reproduce these historical validation scores.
 
 The model estimates next-day recorded session starts per device. One regressor
 shares patterns across devices for each feature window. The 30 and 90 days

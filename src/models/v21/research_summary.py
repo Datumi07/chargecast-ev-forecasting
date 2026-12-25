@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_RELEASE = ROOT / "reports/benchmark_v21/released"
+DEFAULT_RELEASE = ROOT / "results/benchmark_v21/released"
 WINDOWS = (30, 90)
 PERIODS = ("validation", "test")
 MODELS = ("lag7", "mean7", "offset_shared", "offset_local", "ridge",

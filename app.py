@@ -215,7 +215,7 @@ with st.sidebar:
             "July labels available by 1 September selected the model. August labels arrived on 2 September. September measures held-out performance. Feature history differs from training duration."
         )
         st.markdown(
-            "[Release tables](https://github.com/Datumi07/chargecast-ev-forecasting/tree/v2/reports/benchmark_v21/released)"
+            "[Release tables](https://github.com/Datumi07/chargecast-ev-forecasting/tree/main/results/benchmark_v21/released)"
         )
         if (model, w) in provenance:
             st.code(provenance[model, w][2][:12])

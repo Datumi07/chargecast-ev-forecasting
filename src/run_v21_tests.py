@@ -16,7 +16,7 @@ def main():
     args=parser.parse_args()
     sys.path.insert(0,str(ROOT))
     if args.extra_packages:sys.path.append(str(args.extra_packages.resolve()))
-    audit=ROOT/'reports'/args.output.name;audit.mkdir(parents=True,exist_ok=True)
+    audit=ROOT/'results'/args.output.name;audit.mkdir(parents=True,exist_ok=True)
     suite=unittest.defaultTestLoader.discover(str(ROOT/'tests'))
     def ids(items):
         for item in items:

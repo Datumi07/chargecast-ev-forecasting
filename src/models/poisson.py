@@ -135,7 +135,7 @@ def main():
     parser.add_argument("--validation-only", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    dest = args.output or ROOT / "reports" / ("poisson_validation" if args.validation_only else "modeling/poisson")
+    dest = args.output or ROOT / "results" / ("poisson_validation" if args.validation_only else "modeling/poisson")
     dest.mkdir(parents=True, exist_ok=True)
     path = ROOT / "data/processed/daily_panel.csv.gz"
     panel = load_panel(path, "2026-08-31")

@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def main():
     import argparse
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,default=ROOT/'data/processed/lifecycle_v2_1');parser.add_argument('--archive',type=Path,default=ROOT/'chargecast_v2_1_final_audit.zip');args=parser.parse_args()
-    folder=args.output;audit=ROOT/'reports'/folder.name
+    folder=args.output;audit=ROOT/'results'/folder.name
     validation=json.loads((audit/'artifact_validation.json').read_text())
     tests=json.loads((audit/'test_results.json').read_text())
     issues=json.loads((audit/'remaining_issues.json').read_text())
@@ -46,7 +46,7 @@ def main():
         if z.testzip() is not None:raise ValueError('Raw archive failed integrity')
     raw_info={'path':raw_zip.name,'size_bytes':raw_zip.stat().st_size,'sha256':digest(raw_zip),'contains':'All 52 original data/raw files; extract alongside this audit package'}
     paths=set(code)
-    for base in ['data/processed','reports/lifecycle_v2',audit.relative_to(ROOT).as_posix()]:
+    for base in ['data/processed','results/lifecycle_v2',audit.relative_to(ROOT).as_posix()]:
         for p in (ROOT/base).rglob('*'):
             if p.is_file() and p.suffix not in {'.tmp','.zip','.pyc','.pkl','.pickle','.joblib'} and not (set(p.parts)&{'__pycache__','.ipynb_checkpoints','.pytest_cache'}):paths.add(p)
     for name in ['README.md','requirements.txt','.gitignore','.gitattributes','data/README.md','app.py','.github/workflows/tests.yml','.streamlit/config.toml']:
@@ -65,7 +65,7 @@ def main():
 
 Dataset acceptance is READY_FOR_CONTROLLED_BENCHMARK under declared scenario and
 source assumptions, not a claim of deployment readiness or accuracy improvement.
-See docs/lifecycle_v2_1.md; reports/lifecycle_v2_1/implementation_report.md,
+See docs/lifecycle_v2_1.md; results/lifecycle_v2_1/implementation_report.md,
 validation_report.md, model_readiness.md and remaining_issues.json.
 FREEZE.json inside data/processed/lifecycle_v2_1 records data/source/raw hashes.
 The model loader verifies frozen feature and manifest hashes on load.

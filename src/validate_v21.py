@@ -49,7 +49,7 @@ def independent_history(s,r,t,dates,cutoff,scenario,policy):
 def main():
     import argparse
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,default=ROOT/'data/processed/lifecycle_v2_1');args=parser.parse_args()
-    folder=args.output;audit=ROOT/'reports'/folder.name
+    folder=args.output;audit=ROOT/'results'/folder.name
     result=json.loads((audit/'reconstruction.json').read_text());policy=result['policy']
     preservation=json.loads((audit/'baseline_preservation.json').read_text())
     for name,expected in preservation.items():

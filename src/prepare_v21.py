@@ -242,14 +242,14 @@ def main():
     ap.add_argument('--output',type=Path,default=ROOT/'data/processed/lifecycle_v2_1')
     ap.add_argument('--from-raw',action='store_true')
     args=ap.parse_args();policy=Policy(**json.loads(args.config.read_text()))
-    out=args.output;audit=ROOT/'reports'/out.name;
+    out=args.output;audit=ROOT/'results'/out.name;
     if (out/'FREEZE.json').exists():raise ValueError('Frozen dataset: choose a new --output to rebuild')
     out.mkdir(parents=True,exist_ok=True);audit.mkdir(parents=True,exist_ok=True)
     preservation=audit/'baseline_preservation.json'
     if not preservation.exists():
         from src.package_v2_audit import digest
         base=[ROOT/'data/processed/daily_panel.csv.gz',ROOT/'data/processed/registry_monthly.csv']
-        for directory in ['data/processed/lifecycle_v2','reports/lifecycle_v2']:
+        for directory in ['data/processed/lifecycle_v2','results/lifecycle_v2']:
             base.extend(path for path in (ROOT/directory).rglob('*') if path.is_file())
         preservation.write_text(json.dumps({path.relative_to(ROOT).as_posix():digest(path) for path in base},indent=2)+'\n')
     if args.from_raw:normalize(args.raw,out,audit,policy.publication_delay_days)

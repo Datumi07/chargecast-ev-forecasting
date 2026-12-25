@@ -16,7 +16,7 @@ for f in ['times.ttf','timesbd.ttf','timesi.ttf','timesbi.ttf']:
     if (output.parent / f).is_file():
         font_manager.fontManager.addfont(str(output.parent / f))
 plt.rcParams.update({'font.family':'Times New Roman' if any(f.name == 'Times New Roman' for f in font_manager.fontManager.ttflist) else 'serif','font.size':10,'axes.titlesize':10.8,'axes.titleweight':'bold','axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'axes.axisbelow':True})
-result=root/'reports/benchmark_v21/released/comparison/daily_feed/baseline'
+result=root/'results/benchmark_v21/released/comparison/daily_feed/baseline'
 panels=pd.read_csv(result/'panels.csv').query("panel == 'v21'")
 monthly=panels.query("month != 'all'").sort_values('month')
 total=panels.query("month == 'all'").iloc[0]

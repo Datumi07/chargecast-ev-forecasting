@@ -106,8 +106,8 @@ class LifecycleTests(unittest.TestCase):
                 module.main()
             output = folder/'lifecycle_v2'
             self.assertTrue((output/'device_profiles_v2.csv').is_file())
-            self.assertEqual(len(list((root/'reports/lifecycle_v2').glob('v2_*.png'))),10)
-            summary = json.loads((root/'reports/lifecycle_v2/comparison.json').read_text())
+            self.assertEqual(len(list((root/'results/lifecycle_v2').glob('v2_*.png'))),10)
+            summary = json.loads((root/'results/lifecycle_v2/comparison.json').read_text())
             self.assertEqual(summary['v2']['devices'],2)
             for w in (30,90):
                 self.assertTrue((output/f'features_{w}d.csv.gz').is_file())

@@ -12,5 +12,5 @@ tests/test_v21.py -text
 
 # Generated tables fold by default in GitHub diffs. Preserve frozen bytes and LFS filters.
 data/processed/**/*.csv linguist-generated=true
-reports/**/*.csv.gz linguist-generated=true
-reports/benchmark_v21/**/*_metrics.json linguist-generated=true
+results/**/*.csv.gz linguist-generated=true
+results/benchmark_v21/**/*_metrics.json linguist-generated=true

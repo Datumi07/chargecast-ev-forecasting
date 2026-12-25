@@ -127,12 +127,12 @@ Use the same shared keys throughout. Never pool scores across scenarios.
 
 ## Reading the outputs
 
-See [results](../../reports/benchmark_v21/released/README.md). Each model
+See [results](../../results/benchmark_v21/released/README.md). Each model
 folder stores matched flags, predictions including unscored history-eligible
 rows, selected settings, trials, feature allowlist, training dates and coverage.
 The integration rerun started from v2 at 7711a78 with the proposed
 changes applied locally. The git_commit field records the base revision.
-The [run record](../../reports/benchmark_v21/released/README.md#integration-provenance)
+The [run record](../../results/benchmark_v21/released/README.md#integration-provenance)
 identifies the fitting snapshot, package versions and run IDs. The
 corrected three-setting grid lives in alignment.py. The upstream Group B
 factory and four-setting standalone grid remain unchanged. The historical

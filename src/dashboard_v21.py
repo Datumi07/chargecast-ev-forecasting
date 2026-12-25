@@ -9,7 +9,7 @@ import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORTS = ROOT / "reports/benchmark_v21"
+REPORTS = ROOT / "results/benchmark_v21"
 RELEASE = REPORTS / "released/comparison/daily_feed/baseline"
 NAMES = {
     "lightgbm": "LightGBM",

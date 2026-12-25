@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class ReportExports(unittest.TestCase):
     def test_generated_exports_are_untracked(self):
         tracked = subprocess.check_output(
-            ["git", "ls-files", "-z", "--", "reports/"], cwd=ROOT
+            ["git", "ls-files", "-z", "--", "results/"], cwd=ROOT
         )
         result = subprocess.run(
             ["git", "-c", f"core.excludesFile={os.devnull}", "check-ignore", "--no-index", "-z", "--stdin"],
